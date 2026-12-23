@@ -243,67 +243,39 @@ function startGame(){document.querySelectorAll('.screen').forEach(s=>s.classList
 function startLevel(){let lvlData;if(currentMode==='tower')lvlData=LEVELS[Math.min(currentLevel,LEVELS.length-1)];else if(currentMode==='vs')lvlData={type:'boss',hp:200,speed:220,dmg:1.3,ai:0.85,name:'БОСС',boss:true};else if(currentMode==='survival'){const idx=Math.min(survivalCount,LEVELS.length-1);lvlData={...LEVELS[idx],hp:80+survivalCount*15,name:LEVELS[idx].name+' '+(survivalCount+1)}}else if(currentMode==='boss')lvlData={type:'boss',hp:300+survivalCount*50,speed:200+survivalCount*10,dmg:1.5+survivalCount*0.2,ai:0.9,name:'БОСС #'+(survivalCount+1),boss:true};else lvlData={type:'brawler',hp:999,speed:150,dmg:0.5,ai:0,name:'ТРЕНАЖЁР'};const charData=CHARACTERS.find(c=>c.id===selectedChar),enemyType=ENEMY_TYPES[lvlData.type]||ENEMY_TYPES.brawler;player=new Fighter(W*0.25,charData.color,charData.name,true,charData.hp,charData.speed,charData.dmg);enemy=new Fighter(W*0.65,enemyType.color,lvlData.name,false,lvlData.hp,lvlData.speed,lvlData.dmg);enemy.aiLevel=lvlData.ai;enemy.style=enemyType.style;enemy.isBoss=lvlData.boss||false;enemy.maxHp=lvlData.hp;enemy.phase=1;player.y=GROUND_Y;enemy.y=GROUND_Y;screenShake=0;slowMo=1;slowMoTimer=0;comboCount=0;comboTimer=0;superCharge=0;roundTimer=currentMode==='survival'||currentMode==='boss'?999:90;roundTimerAccum=0;roundActive=false;document.getElementById('p1-name').innerText=charData.name+(charData.imba?' ⚡':'');document.getElementById('p2-name').innerText=lvlData.name+(enemy.isBoss?' 👑':'');const lvlText=currentMode==='tower'?`УРОВЕНЬ ${currentLevel+1} / ${LEVELS.length}`:currentMode==='survival'?`ВОИН ${survivalCount+1}`:currentMode==='boss'?`БОСС #${survivalCount+1}`:currentMode==='training'?'ТРЕНИРОВКА':'БИТВА';document.getElementById('level-display').innerText=lvlText;document.getElementById('message').style.display='none';document.getElementById('message').classList.remove('show');document.getElementById('combo-display').style.display='none';updateHP();updateSuperBar();updateTimer();showRoundMessage()}
 function showRoundMessage(){const msg=document.getElementById('message'),txt=document.getElementById('msg-text'),sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');if(currentMode==='tower'){txt.innerText=`УРОВЕНЬ ${currentLevel+1}`;sub.innerText=LEVELS[Math.min(currentLevel,LEVELS.length-1)].name}else if(currentMode==='survival'){txt.innerText=`ВОИН ${survivalCount+1}`;sub.innerText='Приготовься!'}else if(currentMode==='boss'){txt.innerText=`БОСС #${survivalCount+1}`;sub.innerText='Он сильнее...'}else{txt.innerText='FIGHT!';sub.innerText=''}txt.style.color='#ffcc00';setTimeout(()=>{txt.innerText='FIGHT!';txt.style.color='#ff3333';sub.innerText='';setTimeout(()=>{msg.style.display='none';msg.classList.remove('show');roundActive=true},800)},1200)}
 class Fighter{constructor(x,color,name,isPlayer,hp,speed,dmg){this.x=x;this.y=0;this.w=50;this.h=100;this.color=color;this.name=name;this.isPlayer=isPlayer;this.hp=hp;this.maxHp=hp;this.vx=0;this.vy=0;this.speed=speed;this.jumpForce=-580;this.gravity=1500;this.onGround=true;this.facing=isPlayer?1:-1;this.state='idle';this.timer=0;this.hasHitThisSwing=false;this.animTime=0;this.dmgMult=dmg;this.aiLevel=0.5;this.hitStun=0;this.style='aggressive';this.isBoss=false;this.phase=1;this.dashCooldown=0}jump(){if(this.onGround&&(this.state==='idle'||this.state==='run')){this.vy=this.jumpForce;this.onGround=false;this.state='jump'}}dash(dir){if(this.dashCooldown>0||this.state==='hit'||this.state==='dead')return;this.vx=dir*this.speed*2.5;this.dashCooldown=1.5;this.state='dash';this.timer=0.25;playSound('dash')}update(dt){if(this.state==='dead'){this.vy+=this.gravity*dt;this.y+=this.vy*dt;if(this.y>=GROUND_Y){this.y=GROUND_Y;this.vy=0}return}this.animTime+=dt;if(this.hitStun>0){this.hitStun-=dt;return}if(this.dashCooldown>0)this.dashCooldown-=dt;if(!this.onGround){this.vy+=this.gravity*dt;this.y+=this.vy*dt;if(this.y>=GROUND_Y){this.y=GROUND_Y;this.vy=0;this.onGround=true;if(this.state==='jump')this.state='idle'}}this.timer-=dt;if(this.timer<=0&&['punch','kick','uppercut','hit','dash'].includes(this.state))this.state=this.onGround?'idle':'jump';this.x+=this.vx*dt;if(this.state!=='dash')this.vx*=0.9;if(this.x<0){this.x=0;this.vx=0}if(this.x>W-this.w){this.x=W-this.w;this.vx=0}}draw(ctx){const drawX=this.x;ctx.save();if(this.facing===-1){ctx.translate(drawX+this.w,this.y-this.h);ctx.scale(-1,1);ctx.translate(-drawX,-(this.y-this.h))}ctx.fillStyle='rgba(0,0,0,0.5)';ctx.beginPath();ctx.ellipse(drawX+this.w/2,GROUND_Y+3,35,10,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1a1a1a';const legOffset=this.state==='run'?Math.sin(this.animTime*15)*10:0;if(this.state==='kick'&&this.onGround){ctx.fillRect(drawX+10,this.y-40,14,40);ctx.fillRect(drawX+40,this.y-35,55,16)}else if(!this.onGround){ctx.fillRect(drawX+10,this.y-35,14,25);ctx.fillRect(drawX+28,this.y-30,14,20)}else{ctx.fillRect(drawX+10,this.y-40+legOffset,14,40-legOffset);ctx.fillRect(drawX+28,this.y-40-legOffset,14,40+legOffset)}ctx.fillStyle=this.color;ctx.fillRect(drawX+5,this.y-90,40,55);ctx.fillStyle='#ffdbac';ctx.beginPath();ctx.arc(drawX+25,this.y-105,20,0,Math.PI*2);ctx.fill();ctx.fillStyle='#000';ctx.fillRect(drawX+27,this.y-112,7,5);ctx.fillRect(drawX+37,this.y-112,7,5);ctx.fillStyle='#ffdbac';ctx.fillRect(drawX-5,this.y-85,12,40);if(this.state==='punch'){const p=1-(this.timer/0.4),ext=Math.sin(p*Math.PI)*55;ctx.fillRect(drawX+40,this.y-85,ext,14);ctx.fillStyle=this.color;ctx.fillRect(drawX+40+ext-5,this.y-88,20,22)}else if(this.state==='uppercut'){const p=1-(this.timer/0.45),ext=Math.sin(p*Math.PI)*50;ctx.save();ctx.translate(drawX+40,this.y-85);ctx.rotate(-Math.PI/3);ctx.fillRect(0,0,ext,14);ctx.fillStyle=this.color;ctx.fillRect(ext-5,-5,20,22);ctx.restore()}else if(this.state==='block'){ctx.save();ctx.translate(drawX+35,this.y-80);ctx.rotate(-Math.PI/3);ctx.fillRect(0,0,14,45);ctx.restore()}else{const armSwing=this.state==='run'?Math.sin(this.animTime*15)*12:0;ctx.fillRect(drawX+35,this.y-85+armSwing,14,40)}if(this.name==='ИМБА'){ctx.strokeStyle='rgba(255,0,102,0.6)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(drawX+this.w/2,this.y-50,70,0,Math.PI*2);ctx.stroke()}ctx.restore()}attack(type){if(this.state!=='idle'&&this.state!=='run'&&this.state!=='jump')return;this.state=type;this.timer=type==='uppercut'?0.45:0.4;if(this.onGround)this.vx=0;this.hasHitThisSwing=false;playSound(type)}takeDamage(amount,attacker){if(this.state==='block')amount*=0.15;else{playSound('hit');if(attacker&&attacker.isPlayer){comboCount++;comboTimer=1.5;superCharge=Math.min(100,superCharge+15);if(comboCount>stats.maxCombo)stats.maxCombo=comboCount;updateComboDisplay();updateSuperBar()}screenShake=8}this.hp-=amount;if(this.hp<=0){this.hp=0;this.state='dead';this.vy=-350;this.onGround=false;screenShake=25;slowMo=0.2;slowMoTimer=1.5;playSound('ko')}else{this.state='hit';this.timer=0.3;this.hitStun=0.2;this.x-=this.facing*35}}}
-function addTouchHandler(id,actionStart,actionEnd){const el=document.getElementById(id);el.addEventListener('touchstart',e=>{e.preventDefault();if(actionStart)actionStart()},{passive:false});el.addEventListener('touchend',e=>{e.preventDefault();if(actionEnd)actionEnd()},{passive:false});el.addEventListener('mousedown',e=>{e.preventDefault();if(actionStart)actionStart()});el.addEventListener('mouseup',e=>{e.preventDefault();if(actionEnd)actionEnd()})}
-// Универсальные обработчики для iOS/Android/PC
-function bindBtn(id, onStart, onEnd) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    
-    // Pointer events (работают везде)
-    el.addEventListener('pointerdown', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        if (onStart) onStart();
-    }, {passive: false});
-    
-    el.addEventListener('pointerup', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        if (onEnd) onEnd();
-    }, {passive: false});
-    
-    el.addEventListener('pointerleave', e => {
-        if (onEnd) onEnd();
+// НОВЫЕ ОБРАБОТЧИКИ ДЛЯ iOS/PWA
+function setupButtons() {
+    const buttons = {
+        'btn-left': { 
+            start: () => { const now = Date.now(); if (now - lastTapTime.left < 300) { if (player) player.dash(-1); lastTapTime.left = 0; } else { keys.left = true; lastTapTime.left = now; } },
+            end: () => { keys.left = false; }
+        },
+        'btn-right': {
+            start: () => { const now = Date.now(); if (now - lastTapTime.right < 300) { if (player) player.dash(1); lastTapTime.right = 0; } else { keys.right = true; lastTapTime.right = now; } },
+            end: () => { keys.right = false; }
+        },
+        'btn-jump': { start: () => { if (player && isPlaying) player.jump(); }, end: null },
+        'btn-punch': { start: () => { if (player && isPlaying && roundActive) { if (keys.down) player.attack('uppercut'); else player.attack('punch'); } }, end: null },
+        'btn-kick': { start: () => { if (player && isPlaying && roundActive) player.attack('kick'); }, end: null },
+        'btn-upper': { start: () => { if (player && isPlaying && roundActive) player.attack('uppercut'); }, end: null },
+        'btn-dash': { start: () => { if (!player || !isPlaying || !roundActive) return; const dir = keys.left ? -1 : (keys.right ? 1 : player.facing); player.dash(dir); }, end: null },
+        'btn-block': {
+            start: () => { if (player && isPlaying && roundActive && (player.state === 'idle' || player.state === 'run' || player.state === 'jump')) player.state = 'block'; },
+            end: () => { if (player && player.state === 'block') player.state = player.onGround ? 'idle' : 'jump'; }
+        }
+    };
+    Object.entries(buttons).forEach(([id, handlers]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (handlers.start) handlers.start(); }, { passive: false });
+        el.addEventListener('pointerup', e => { e.preventDefault(); e.stopPropagation(); if (handlers.end) handlers.end(); }, { passive: false });
+        el.addEventListener('pointerleave', e => { if (handlers.end) handlers.end(); });
+        el.addEventListener('touchstart', e => { e.preventDefault(); if (handlers.start) handlers.start(); }, { passive: false });
+        el.addEventListener('touchend', e => { e.preventDefault(); if (handlers.end) handlers.end(); }, { passive: false });
     });
 }
-
-// Привязка кнопок
-bindBtn('btn-left', 
-    () => { const now = Date.now(); if (now - lastTapTime.left < 300) { if (player) player.dash(-1); lastTapTime.left = 0; } else { keys.left = true; lastTapTime.left = now; } },
-    () => { keys.left = false; }
-);
-
-bindBtn('btn-right',
-    () => { const now = Date.now(); if (now - lastTapTime.right < 300) { if (player) player.dash(1); lastTapTime.right = 0; } else { keys.right = true; lastTapTime.right = now; } },
-    () => { keys.right = false; }
-);
-
-bindBtn('btn-jump', () => { if (player && isPlaying) player.jump(); }, null);
-
-bindBtn('btn-punch', 
-    () => { if (player && isPlaying && roundActive) { if (keys.down) player.attack('uppercut'); else player.attack('punch'); } },
-    null
-);
-
-bindBtn('btn-kick', 
-    () => { if (player && isPlaying && roundActive) player.attack('kick'); },
-    null
-);
-
-bindBtn('btn-upper', 
-    () => { if (player && isPlaying && roundActive) player.attack('uppercut'); },
-    null
-);
-
-bindBtn('btn-dash', 
-    () => { if (!player || !isPlaying || !roundActive) return; const dir = keys.left ? -1 : (keys.right ? 1 : player.facing); player.dash(dir); },
-    null
-);
-
-bindBtn('btn-block',
-    () => { if (player && isPlaying && roundActive && (player.state === 'idle' || player.state === 'run' || player.state === 'jump')) player.state = 'block'; },
-    () => { if (player && player.state === 'block') player.state = player.onGround ? 'idle' : 'jump'; }
-);document.addEventListener('keydown',e=>{if(!isPlaying||!player)return;const k=e.key.toLowerCase();if(k==='w'||k==='arrowup'){keys.up=true;if(roundActive)player.jump()}if(k==='s'||k==='arrowdown')keys.down=true;if(k==='a'||k==='arrowleft'){const now=Date.now();if(now-lastTapTime.left<300){player.dash(-1);lastTapTime.left=0}else{keys.left=true;lastTapTime.left=now}}if(k==='d'||k==='arrowright'){const now=Date.now();if(now-lastTapTime.right<300){player.dash(1);lastTapTime.right=0}else{keys.right=true;lastTapTime.right=now}}if(k===' '){e.preventDefault();if(roundActive)player.jump()}if(k==='j'){if(roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch')}}if(k==='k'){if(roundActive)player.attack('kick')}if(k==='l'){if(roundActive){const dir=keys.left?-1:(keys.right?1:player.facing);player.dash(dir)}}});
+setupButtons();
+document.addEventListener('keydown',e=>{if(!isPlaying||!player)return;const k=e.key.toLowerCase();if(k==='w'||k==='arrowup'){keys.up=true;if(roundActive)player.jump()}if(k==='s'||k==='arrowdown')keys.down=true;if(k==='a'||k==='arrowleft'){const now=Date.now();if(now-lastTapTime.left<300){player.dash(-1);lastTapTime.left=0}else{keys.left=true;lastTapTime.left=now}}if(k==='d'||k==='arrowright'){const now=Date.now();if(now-lastTapTime.right<300){player.dash(1);lastTapTime.right=0}else{keys.right=true;lastTapTime.right=now}}if(k===' '){e.preventDefault();if(roundActive)player.jump()}if(k==='j'){if(roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch')}}if(k==='k'){if(roundActive)player.attack('kick')}if(k==='l'){if(roundActive){const dir=keys.left?-1:(keys.right?1:player.facing);player.dash(dir)}}});
 document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='w'||k==='arrowup')keys.up=false;if(k==='s'||k==='arrowdown')keys.down=false;if(k==='a'||k==='arrowleft')keys.left=false;if(k==='d'||k==='arrowright')keys.right=false});
 function updateAI(dt){if(enemy.state==='dead'||enemy.state==='hit'||!roundActive)return;const dist=player.x-enemy.x,absDist=Math.abs(dist);enemy.facing=dist>0?1:-1;const ai=enemy.aiLevel*(0.7+settings.difficulty*0.3);if(absDist>80){enemy.vx=enemy.speed*0.6*enemy.facing;if(enemy.state==='idle'||enemy.state==='block')enemy.state='run'}else{enemy.vx=0;if(enemy.state==='run')enemy.state='idle';if(Math.random()<0.04*ai){if(Math.random()>0.4)enemy.attack('punch');else enemy.attack('kick')}}}
 function checkCollisions(){if(!roundActive)return;[[player,enemy],[enemy,player]].forEach(([att,def])=>{if(['punch','kick','uppercut'].includes(att.state)){if(att.timer>0.1&&att.timer<0.3){let range=85,dmg=7;if(att.state==='kick'){range=100;dmg=14}else if(att.state==='uppercut'){range=70;dmg=12}const hitSide=(att.facing===1&&def.x>att.x)||(att.facing===-1&&def.x<att.x);if(hitSide&&Math.abs(att.x-def.x)<range&&Math.abs((att.y-50)-(def.y-50))<80){if(!att.hasHitThisSwing){def.takeDamage(dmg*att.dmgMult,att);att.hasHitThisSwing=true;if(att.isPlayer&&superCharge>=100){superCharge=0;updateSuperBar();slowMo=0.3;slowMoTimer=0.5;screenShake=30}updateHP();checkWin()}}}else att.hasHitThisSwing=false}})}
