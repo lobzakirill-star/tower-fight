@@ -51,10 +51,10 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;position:fixed;
 .loc-name{color:#fff;font-size:14px;font-weight:bold}
 .loc-desc{color:#aaa;font-size:10px;margin-top:3px}
 .loc-bonus{color:#ffcc00;font-size:9px;margin-top:5px;font-weight:bold}
-.back-btn{position:absolute;top:15px;left:15px;z-index:10;background:rgba(0,0,0,0.6);border:2px solid #fff;color:#fff;padding:8px 15px;border-radius:20px;cursor:pointer;font-weight:bold;font-size:12px;touch-action:manipulation}
+.back-btn{position:absolute;top:20px;left:20px;z-index:10;background:rgba(0,0,0,0.7);border:2px solid #fff;color:#fff;padding:10px 18px;border-radius:20px;cursor:pointer;font-weight:bold;font-size:13px;touch-action:manipulation}
 .back-btn:active{transform:scale(0.95)}
-.top-bar{position:absolute;top:15px;right:15px;z-index:10}
-.coin-display{background:rgba(0,0,0,0.6);border:2px solid #ffcc00;padding:6px 12px;border-radius:15px;color:#ffcc00;font-weight:bold;font-size:12px}
+.top-bar{position:absolute;top:20px;right:20px;z-index:10}
+.coin-display{background:rgba(0,0,0,0.7);border:2px solid #ffcc00;padding:8px 14px;border-radius:15px;color:#ffcc00;font-weight:bold;font-size:13px}
 .settings-container,.stats-container,.tutorial-container{background:rgba(0,0,0,0.6);border:2px solid rgba(255,255,255,0.2);border-radius:15px;padding:20px;max-width:90%;width:100%;position:relative;z-index:2;max-height:70vh;overflow-y:auto}
 .tutorial-container{border-color:#ffcc00}
 .setting-row{display:flex;justify-content:space-between;align-items:center;margin:10px 0;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
@@ -79,24 +79,23 @@ input[type="range"]{width:100px;height:6px;background:#333;border-radius:3px}
 #game-container{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000}
 #game-container.active{display:block}
 #ui-wrap{position:absolute;top:0;left:0;width:100%;height:100%}
-#ui-wrap.rotated{width:100vh;height:100vw;transform:rotate(90deg);transform-origin:top left;position:absolute;top:0;left:100vw}
 canvas{display:block;width:100%;height:100%}
 .hud-top{position:absolute;top:15px;left:20px;right:20px;display:flex;justify-content:space-between;z-index:10}
 .hp-box{width:42%}
-.name-tag{color:white;font-weight:bold;font-size:13px;margin-bottom:4px;text-shadow:2px 2px 0 #000;letter-spacing:1px}
-.hp-bar-bg{width:100%;height:18px;background:#222;border:2px solid #fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.5)}
+.name-tag{color:white;font-weight:bold;font-size:14px;margin-bottom:5px;text-shadow:2px 2px 0 #000;letter-spacing:1px}
+.hp-bar-bg{width:100%;height:20px;background:#222;border:2px solid #fff;border-radius:5px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.5)}
 .hp-fill{height:100%;background:linear-gradient(90deg,#ffcc00,#ff3300);width:100%;transition:width 0.2s}
 .boss-hp{text-align:right}
 .boss-hp .hp-fill{background:linear-gradient(90deg,#ff3300,#ffcc00)}
-#timer{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.85);border:2px solid #ffcc00;border-radius:10px;padding:5px 18px;color:#ffcc00;font-size:22px;font-weight:bold;z-index:10;box-shadow:0 0 15px rgba(255,204,0,0.4)}
-#level-display{position:absolute;top:42px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;z-index:10;text-shadow:2px 2px 0 #000;letter-spacing:2px}
-#combo-display{position:absolute;top:62px;left:50%;transform:translateX(-50%);color:#ffcc00;font-size:26px;font-weight:bold;text-shadow:3px 3px 0 #000,0 0 15px #ff6600;z-index:10;display:none}
-#super-bar-wrap{position:absolute;bottom:110px;left:50%;transform:translateX(-50%);width:160px;height:10px;background:rgba(0,0,0,0.7);border:2px solid #fff;border-radius:5px;z-index:15;box-shadow:0 2px 8px rgba(0,0,0,0.5)}
+#timer{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.85);border:2px solid #ffcc00;border-radius:10px;padding:6px 20px;color:#ffcc00;font-size:24px;font-weight:bold;z-index:10;box-shadow:0 0 15px rgba(255,204,0,0.4)}
+#level-display{position:absolute;top:45px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;z-index:10;text-shadow:2px 2px 0 #000;letter-spacing:2px}
+#combo-display{position:absolute;top:68px;left:50%;transform:translateX(-50%);color:#ffcc00;font-size:28px;font-weight:bold;text-shadow:3px 3px 0 #000,0 0 15px #ff6600;z-index:10;display:none}
+#super-bar-wrap{position:absolute;bottom:130px;left:50%;transform:translateX(-50%);width:180px;height:12px;background:rgba(0,0,0,0.7);border:2px solid #fff;border-radius:6px;z-index:15;box-shadow:0 2px 8px rgba(0,0,0,0.5)}
 #super-bar{height:100%;width:0%;background:linear-gradient(90deg,#ff00ff,#ffff00);transition:width 0.2s}
-#super-label{position:absolute;bottom:125px;left:50%;transform:translateX(-50%);color:#ffcc00;font-size:11px;font-weight:bold;z-index:15;letter-spacing:2px;text-shadow:1px 1px 0 #000}
-.controls-area{position:absolute;bottom:25px;width:100%;display:flex;justify-content:space-between;padding:0 25px;z-index:20}
-.d-pad,.actions{display:flex;gap:12px}
-.game-btn{width:65px;height:65px;border-radius:50%;border:3px solid rgba(255,255,255,0.9);background:rgba(0,0,0,0.6);color:white;font-size:22px;display:flex;justify-content:center;align-items:center;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 12px rgba(0,0,0,0.5);backdrop-filter:blur(4px)}
+#super-label{position:absolute;bottom:148px;left:50%;transform:translateX(-50%);color:#ffcc00;font-size:12px;font-weight:bold;z-index:15;letter-spacing:2px;text-shadow:1px 1px 0 #000}
+.controls-area{position:absolute;bottom:30px;width:100%;display:flex;justify-content:space-between;padding:0 30px;z-index:20}
+.d-pad,.actions{display:flex;gap:15px}
+.game-btn{width:70px;height:70px;border-radius:50%;border:3px solid rgba(255,255,255,0.9);background:rgba(0,0,0,0.6);color:white;font-size:24px;display:flex;justify-content:center;align-items:center;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 12px rgba(0,0,0,0.5);backdrop-filter:blur(4px)}
 .game-btn:active{background:rgba(255,255,255,0.3);transform:scale(0.9);box-shadow:0 2px 6px rgba(0,0,0,0.5)}
 .btn-atk{background:rgba(255,50,50,0.7);border-color:#ff5555}
 .btn-kick{background:rgba(50,150,255,0.7);border-color:#55aaff}
@@ -113,7 +112,7 @@ canvas{display:block;width:100%;height:100%}
 .modal{background:#1a1a2e;border:3px solid #ffcc00;border-radius:15px;padding:25px;max-width:90%;width:350px;text-align:center;box-shadow:0 0 30px rgba(255,204,0,0.3)}
 .modal-title{color:#ffcc00;font-size:20px;margin-bottom:12px}
 .modal-text{color:#fff;font-size:14px;margin-bottom:15px;line-height:1.4}
-@media (max-width:600px){.char-card{width:140px;padding:10px}.loc-card{width:160px;padding:10px}.game-btn{width:60px;height:60px;font-size:20px}}
+@media (max-width:600px){.char-card{width:140px;padding:10px}.loc-card{width:160px;padding:10px}.game-btn{width:65px;height:65px;font-size:22px}.controls-area{padding:0 20px;bottom:20px}}
 </style>
 </head>
 <body>
@@ -240,7 +239,7 @@ function showModal(title,text){document.getElementById('modal-title').innerText=
 function closeModal(){document.getElementById('modal').classList.remove('active');}
 function startMode(mode){currentMode=mode;if(mode==='training'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';startGame();}else{showScreen('char-select');}}
 function confirmStartFight(){if(!selectedChar||!selectedLoc){showModal('OShIBKA','Vyb boyca i arenu');return;}startGame();}
-function resize(){var wrap=document.getElementById('ui-wrap');var portraitMobile=window.innerHeight>window.innerWidth&&window.innerWidth<900;if(portraitMobile){wrap.classList.add('rotated');canvas.width=window.innerHeight;canvas.height=window.innerWidth;}else{wrap.classList.remove('rotated');canvas.width=window.innerWidth;canvas.height=window.innerHeight;}W=canvas.width;H=canvas.height;GROUND_Y=H-80;if(player)player.y=GROUND_Y;if(enemy)enemy.y=GROUND_Y;}
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;W=canvas.width;H=canvas.height;GROUND_Y=H-100;if(player)player.y=GROUND_Y;if(enemy)enemy.y=GROUND_Y;}
 function startGame(){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});document.getElementById('game-container').classList.add('active');resize();if(currentMode==='tower')currentLevel=0;if(currentMode==='survival'||currentMode==='boss')survivalCount=0;startLevel();isPlaying=true;lastTime=performance.now();initAudio();requestAnimationFrame(gameLoop);}
 function startLevel(){var lvlData;if(currentMode==='tower')lvlData=LEVELS[Math.min(currentLevel,LEVELS.length-1)];else if(currentMode==='vs')lvlData={type:'boss',hp:200,speed:220,dmg:1.3,ai:0.85,name:'BOSS',boss:true};else if(currentMode==='survival'){var idx=Math.min(survivalCount,LEVELS.length-1);lvlData={type:LEVELS[idx].type,hp:80+survivalCount*15,speed:LEVELS[idx].speed,dmg:LEVELS[idx].dmg,ai:LEVELS[idx].ai,name:LEVELS[idx].name+' '+(survivalCount+1)};}else if(currentMode==='boss')lvlData={type:'boss',hp:300+survivalCount*50,speed:200+survivalCount*10,dmg:1.5+survivalCount*0.2,ai:0.9,name:'BOSS #'+(survivalCount+1),boss:true};else lvlData={type:'brawler',hp:999,speed:150,dmg:0.5,ai:0,name:'TRENAZHER'};var charData=CHARACTERS.filter(function(c){return c.id===selectedChar;})[0];var enemyType=ENEMY_TYPES[lvlData.type]||ENEMY_TYPES.brawler;player=new Fighter(W*0.25,charData.color,charData.name,true,charData.hp,charData.speed,charData.dmg);enemy=new Fighter(W*0.65,enemyType.color,lvlData.name,false,lvlData.hp,lvlData.speed,lvlData.dmg);enemy.aiLevel=lvlData.ai;enemy.style=enemyType.style;enemy.isBoss=lvlData.boss||false;enemy.maxHp=lvlData.hp;enemy.phase=1;player.y=GROUND_Y;enemy.y=GROUND_Y;screenShake=0;slowMo=1;slowMoTimer=0;comboCount=0;comboTimer=0;superCharge=0;particles=[];roundTimer=(currentMode==='survival'||currentMode==='boss')?999:90;roundTimerAccum=0;roundActive=false;document.getElementById('p1-name').innerText=charData.name+(charData.imba?' *':'');document.getElementById('p2-name').innerText=lvlData.name+(enemy.isBoss?' #':'');var lvlText;if(currentMode==='tower')lvlText='UROVEN '+(currentLevel+1)+' / '+LEVELS.length;else if(currentMode==='survival')lvlText='VOIN '+(survivalCount+1);else if(currentMode==='boss')lvlText='BOSS #'+(survivalCount+1);else if(currentMode==='training')lvlText='TRENIROVKA';else lvlText='BITVA';document.getElementById('level-display').innerText=lvlText;document.getElementById('message').style.display='none';document.getElementById('message').classList.remove('show');document.getElementById('combo-display').style.display='none';updateHP();updateSuperBar();updateTimer();showRoundMessage();}
 function showRoundMessage(){var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');if(currentMode==='tower'){txt.innerText='UROVEN '+(currentLevel+1);sub.innerText=LEVELS[Math.min(currentLevel,LEVELS.length-1)].name;}else if(currentMode==='survival'){txt.innerText='VOIN '+(survivalCount+1);sub.innerText='Prigotovsys!';}else if(currentMode==='boss'){txt.innerText='BOSS #'+(survivalCount+1);sub.innerText='On silnee...';}else{txt.innerText='FIGHT!';sub.innerText='';}txt.style.color='#ffcc00';setTimeout(function(){txt.innerText='FIGHT!';txt.style.color='#ff3333';sub.innerText='';setTimeout(function(){msg.style.display='none';msg.classList.remove('show');roundActive=true;},800);},1200);}
