@@ -472,7 +472,9 @@ ctx.strokeStyle='rgba(255,255,255,0.1)';ctx.lineWidth=1;for(var i=0;i<W;i+=60){c
 function gameLoop(timestamp){if(!isPlaying)return;var rawDt=(timestamp-lastTime)/1000;lastTime=timestamp;if(slowMoTimer>0){slowMoTimer-=rawDt;if(slowMoTimer<=0)slowMo=1;}var dt=Math.min(0.05,rawDt)*slowMo;if(roundActive&&currentMode!=='survival'&&currentMode!=='boss'&&currentMode!=='training'){roundTimerAccum+=rawDt;if(roundTimerAccum>=1){roundTimerAccum-=1;roundTimer--;updateTimer();if(roundTimer<=0)checkWin();}}if(comboTimer>0){comboTimer-=rawDt;if(comboTimer<=0){comboCount=0;updateComboDisplay();}}if(player.state!=='hit'&&player.state!=='dead'&&player.state!=='punch'&&player.state!=='kick'&&player.state!=='uppercut'&&player.state!=='dash'&&player.state!=='ult'&&player.state!=='special'&&roundActive){if(keys.left){player.vx=-player.speed;if(player.state!=='block')player.state='run';}else if(keys.right){player.vx=player.speed;if(player.state!=='block')player.state='run';}else{player.vx=0;if(player.state==='run')player.state=player.onGround?'idle':'jump';}if(player.state!=='block')player.facing=(enemy.x>player.x)?1:-1;}updateAI(dt);player.update(dt);enemy.update(dt);updateParticles(dt);checkCollisions();ctx.save();if(screenShake>0){var sx=(Math.random()-0.5)*screenShake;var sy=(Math.random()-0.5)*screenShake;ctx.translate(sx,sy);screenShake*=0.85;if(screenShake<0.5)screenShake=0;}drawBackground();drawParticles();if(player.y<enemy.y){player.draw(ctx);enemy.draw(ctx);}else{enemy.draw(ctx);player.draw(ctx);}ctx.restore();requestAnimationFrame(gameLoop);}
 window.addEventListener('resize',resize);window.addEventListener('orientationchange',function(){setTimeout(resize,200);});document.getElementById('tut-prev').disabled=true;
 if('serviceWorker' in navigator){
+  var swReg=null;
   navigator.serviceWorker.register('service-worker.js').then(function(reg){
+    swReg=reg;
     reg.addEventListener('updatefound', function(){
       var newWorker = reg.installing;
       newWorker.addEventListener('statechange', function(){
@@ -483,6 +485,11 @@ if('serviceWorker' in navigator){
         }
       });
     });
+    setInterval(function(){
+      if(swReg){
+        swReg.update().catch(function(){});
+      }
+    }, 30000);
   }).catch(function(){});
   window.addEventListener('load', function(){
     navigator.serviceWorker.getRegistrations().then(function(registrations){
