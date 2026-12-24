@@ -499,6 +499,25 @@ if('serviceWorker' in navigator){
     });
   });
 }
+function forceUpdate(){
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.getRegistrations().then(function(regs){
+      if(regs.length===0){
+        showModal('NET KESHA','Igra ne v PWA rezime. Otkroy cherez ikonku na rabochem stole.');
+        return;
+      }
+      Promise.all(regs.map(function(r){return r.update();})).then(function(){
+        setTimeout(function(){
+          if(confirm('Proverka vypolnena. Perезagruzit?')){
+            window.location.reload(true);
+          }
+        },500);
+      });
+    });
+  } else {
+    window.location.reload(true);
+  }
+}
 </script>
 </body>
 </html>
