@@ -140,10 +140,9 @@ canvas{display:block;width:100%;height:100%}
 .booster-indicator{background:rgba(0,0,0,0.7);border:2px solid #ffcc00;border-radius:15px;padding:4px 10px;color:#ffcc00;font-size:11px;font-weight:bold}
 .pause-btn{position:absolute;top:12px;right:20px;z-index:20;background:rgba(0,0,0,0.7);border:2px solid #fff;color:#fff;width:40px;height:40px;border-radius:10px;font-size:18px;display:flex;justify-content:center;align-items:center;cursor:pointer;touch-action:manipulation}
 .pause-btn:active{transform:scale(0.9)}
-.boost-choice{display:flex;gap:15px;justify-content:center;margin:20px 0}
-.boost-card{background:rgba(255,255,255,0.1);border:3px solid #ffcc00;border-radius:15px;padding:20px;width:150px;cursor:pointer;text-align:center;transition:transform 0.2s}
+.boost-choice{display:flex;gap:15px;justify-content:center;margin:20px 0;flex-wrap:wrap}
+.boost-card{background:rgba(255,255,255,0.1);border:3px solid #ffcc00;border-radius:15px;padding:20px;width:150px;cursor:pointer;text-align:center}
 .boost-card:active{transform:scale(0.95)}
-.boost-card:hover{background:rgba(255,204,0,0.2)}
 .boost-icon{font-size:40px;margin-bottom:10px}
 .boost-name{color:#ffcc00;font-size:14px;font-weight:bold;margin-bottom:5px}
 .boost-desc{color:#fff;font-size:11px}
@@ -167,11 +166,11 @@ canvas{display:block;width:100%;height:100%}
 <button class="back-btn" onclick="showScreen('main-menu')">НАЗАД</button>
 <div class="section-title">ВЫБЕРИ РЕЖИМ</div>
 <div class="menu-buttons">
-<button class="btn gold" onclick="startMode('tower')">🏆 АРКАДА</button>
-<button class="btn" onclick="startMode('survival')">💀 ВЫЖИВАНИЕ</button>
-<button class="btn" onclick="startMode('boss')">👹 БОСС-РАШ</button>
-<button class="btn secondary" onclick="startMode('training')">🎯 ТРЕНИРОВКА</button>
-<button class="btn secondary" style="opacity:0.5" disabled>🥊 МУЛЬТИПЛЕЕР (СКОРО)</button>
+<button class="btn gold" onclick="startMode('tower')">АРКАДА</button>
+<button class="btn" onclick="startMode('survival')">ВЫЖИВАНИЕ</button>
+<button class="btn" onclick="startMode('boss')">БОСС-РАШ</button>
+<button class="btn secondary" onclick="startMode('training')">ТРЕНИРОВКА</button>
+<button class="btn secondary" style="opacity:0.5" disabled>МУЛЬТИПЛЕЕР (СКОРО)</button>
 </div>
 </div>
 <div id="char-select" class="screen">
@@ -232,9 +231,9 @@ canvas{display:block;width:100%;height:100%}
 <button class="back-btn" onclick="showScreen('main-menu')">НАЗАД</button>
 <div class="section-title">ОБУЧЕНИЕ</div>
 <div class="tutorial-container">
-<div class="tutorial-step active" data-step="1"><div class="tutorial-title">УПРАВЛЕНИЕ</div><div class="tutorial-text"><b>Кнопки:</b><br>&lt; &gt; - движение<br>^ - прыжок (двойной = рывок)<br>Щ - блок<br>У - удар (вниз = апперкот)<br>Н - пинок<br>Р - рывок<br>УЛ - ульта<br>С - СПЕЦ<br><br>⏸ - ПАУЗА (сверху справа)</div></div>
+<div class="tutorial-step active" data-step="1"><div class="tutorial-title">УПРАВЛЕНИЕ</div><div class="tutorial-text"><b>Кнопки:</b><br>&lt; &gt; - движение<br>^ - прыжок (двойной = рывок)<br>Щ - блок<br>У - удар (вниз = апперкот)<br>Н - пинок<br>Р - рывок<br>УЛ - ульта<br>С - СПЕЦ<br>ПАУЗА - сверху справа</div></div>
 <div class="tutorial-step" data-step="2"><div class="tutorial-title">СПЕЦПРИЁМЫ</div><div class="tutorial-text"><b>ИМБА:</b> Энерго-взрыв<br><b>БОЕЦ:</b> Комбо x3<br><b>НИНДЗЯ:</b> Телепорт<br><b>ГРОМИЛА:</b> Землетрясение<br><b>ТЕНЬ:</b> Игнор блока<br><b>ЧЕМПИОН:</b> Удар+лечение<br><b>ЛУЧНИК:</b> Залп стрел<br><b>МАГ:</b> Телепорт+удар</div></div>
-<div class="tutorial-step" data-step="3"><div class="tutorial-title">РЕЖИМЫ</div><div class="tutorial-text">🏆 Аркада - 6 уровней<br>💀 Выживание - бесконечные волны зомби<br>👹 Босс-раш - 5 боссов подряд<br>🎯 Тренировка - без урона<br><br>💀 ФИНИШЕР: при HP врага &lt;20% обычный удар наносит x5!</div></div>
+<div class="tutorial-step" data-step="3"><div class="tutorial-title">РЕЖИМЫ</div><div class="tutorial-text">Аркада - 6 уровней<br>Выживание - волны зомби, бусты каждые 5 волн, рекорд<br>Босс-раш - 5 боссов подряд<br>Тренировка - без урона<br>ФИНИШЕР: при HP врага &lt;20% удар наносит x5!</div></div>
 <div class="tutorial-nav">
 <button class="btn small secondary" id="tut-prev" onclick="changeTutorialStep(-1)">НАЗАД</button>
 <span style="color:#ffcc00;font-size:12px" id="tut-counter">1 / 3</span>
@@ -244,7 +243,7 @@ canvas{display:block;width:100%;height:100%}
 </div>
 <div id="game-container"><div id="ui-wrap">
 <canvas id="gameCanvas"></canvas>
-<div class="pause-btn" id="pause-btn" onclick="togglePause()">⏸</div>
+<div class="pause-btn" id="pause-btn" onclick="togglePause()">II</div>
 <div class="active-boosters" id="active-boosters"></div>
 <div class="hud-top">
 <div class="hp-box"><div class="name-tag" id="p1-name">ИГРОК</div><div class="hp-bar-bg"><div class="hp-fill" id="p1-hp"></div></div></div>
@@ -271,7 +270,7 @@ canvas{display:block;width:100%;height:100%}
 </div></div>
 <div id="boost-select-overlay" class="modal-overlay"><div class="modal">
 <div class="modal-title">ВЫБЕРИ БУСТ</div>
-<div class="modal-text">Ты прошёл 5 волн! Выбери один буст:</div>
+<div class="modal-text">Волна пройдена! Выбери один буст:</div>
 <div class="boost-choice" id="boost-choice"></div>
 </div></div>
 <div class="modal-overlay" id="modal"><div class="modal"><div class="modal-title" id="modal-title">ВНИМАНИЕ</div><div class="modal-text" id="modal-text">Текст</div><button class="btn small" onclick="closeModal()">OK</button></div></div>
@@ -306,12 +305,12 @@ var BOOSTERS=[
 {id:'damage_boost',name:'+50% URON',cost:200,desc:'+50% urona na 1 boy',emoji:'D',type:'damage'}
 ];
 var SURVIVAL_BOOSTS=[
-{id:'hp_up',name:'+50 HP',desc:'Maksimum HP +50',emoji:'❤️',apply:function(p){p.maxHp+=50;p.hp+=50;}},
-{id:'dmg_up',name:'+20% URON',desc:'Uron +20%',emoji:'⚔️',apply:function(p){p.dmgMult*=1.2;}},
-{id:'spd_up',name:'+15% SKOROST',desc:'Skorost +15%',emoji:'💨',apply:function(p){p.speed*=1.15;}},
-{id:'regen',name:'REGEN',desc:'+2 HP/sek',emoji:'💚',apply:function(p){p.regenRate=(p.regenRate||0)+2;}},
-{id:'crit',name:'+25% KRIT',desc:'Shans krit udara +25%',emoji:'💥',apply:function(p){p.critChance=(p.critChance||0)+0.25;}},
-{id:'cooldown',name:'-20% CD',desc:'Kuldau spec -20%',emoji:'⏱️',apply:function(p){p.cooldownMult=(p.cooldownMult||1)*0.8;}}
+{id:'hp_up',name:'+50 HP',desc:'Maksimum HP +50',emoji:'+',apply:function(p){p.maxHp+=50;p.hp+=50;}},
+{id:'dmg_up',name:'+20% URON',desc:'Uron +20%',emoji:'!',apply:function(p){p.dmgMult*=1.2;}},
+{id:'spd_up',name:'+15% SKR',desc:'Skorost +15%',emoji:'>',apply:function(p){p.speed*=1.15;}},
+{id:'regen',name:'REGEN',desc:'+2 HP/sek',emoji:'H',apply:function(p){p.regenRate=(p.regenRate||0)+2;}},
+{id:'crit',name:'+25% KRIT',desc:'Shans krit +25%',emoji:'*',apply:function(p){p.critChance=(p.critChance||0)+0.25;}},
+{id:'cooldown',name:'-20% CD',desc:'Kuldau -20%',emoji:'C',apply:function(p){p.cooldownMult=(p.cooldownMult||1)*0.8;}}
 ];
 var LOCATIONS=[
 {id:'arena',name:'ARENA',desc:'Klassika',bg:['#1a1a3e','#4a2a5e','#e94560'],bonus:'Net'},
@@ -345,9 +344,9 @@ var ACHIEVEMENTS=[
 {id:'use_special',name:'SPETSNAZ',desc:'Ispolzuy specialniy priem',icon:'Z',check:function(s){return (s.specialsUsed||0)>=1}},
 {id:'shop_buy',name:'POKUPATEL',desc:'Kupi chto-nibud v magazine',icon:'P',check:function(s){return (s.shopPurchases||0)>=1}},
 {id:'finisher',name:'KAZNITEL',desc:'Sdelay finisher',icon:'X',check:function(s){return (s.finishers||0)>=1}},
-{id:'survive10',name:'VYZHIVSHIY',desc:'Dostigni volny 10 v vyjivanii',icon:'V',check:function(s){return (s.survivalRecord||0)>=10}}
+{id:'survive10',name:'VYZHIVSHIY',desc:'Dostigni volny 10',icon:'V',check:function(s){return (s.survivalRecord||0)>=10}}
 ];
-var selectedChar=null,selectedLoc=null,currentMode='tower',currentLevel=0,survivalCount=0,survivalWave=0,survivalEnemies=[],survivalBoosts=[],survivalKillStreak=0,player,enemy,screenShake=0,slowMo=1,slowMoTimer=0,roundTimer=120,roundTimerAccum=0,roundActive=false,comboCount=0,comboTimer=0,superCharge=0,ultCharge=0,specialCharge=0,specialsUsed=0,keys={left:false,right:false,up:false,down:false},isPlaying=false,isPaused=false,lastTime=0,W,H,GROUND_Y,lastTapTime={left:0,right:0},tutorialStep=1,currentShopTab='skins';
+var selectedChar=null,selectedLoc=null,currentMode='tower',currentLevel=0,survivalCount=0,survivalWave=0,survivalEnemies=[],survivalBoosts=[],player,enemy,screenShake=0,slowMo=1,slowMoTimer=0,roundTimer=120,roundTimerAccum=0,roundActive=false,comboCount=0,comboTimer=0,superCharge=0,ultCharge=0,specialCharge=0,enemyUltCharge=0,enemySpecialCharge=0,specialsUsed=0,keys={left:false,right:false,up:false,down:false},isPlaying=false,isPaused=false,lastTime=0,W,H,GROUND_Y,lastTapTime={left:0,right:0},tutorialStep=1,currentShopTab='skins';
 var particles=[];
 var settings={volume:70,difficulty:1},stats={total:0,wins:0,losses:0,maxCombo:0,coins:100,levelsCleared:0,achievements:[],specialsUsed:0,shopPurchases:0,lastDailyReward:null,ownedSkins:[],equippedSkin:null,ownedBoosters:{double_coins:0,shield:0,damage_boost:0},finishers:0,survivalRecord:0};
 function loadProgress(){try{var s=localStorage.getItem('tf_settings');if(s)settings=JSON.parse(s);var st=localStorage.getItem('tf_stats');if(st){var parsed=JSON.parse(st);for(var k in parsed)stats[k]=parsed[k];}var c=localStorage.getItem('tf_chars');if(c){var u=JSON.parse(c);CHARACTERS.forEach(function(x){if(u.indexOf(x.id)>=0)x.unlocked=true;});}var sk=localStorage.getItem('tf_skins');if(sk){var os=JSON.parse(sk);stats.ownedSkins=os;}var eq=localStorage.getItem('tf_equipped_skin');if(eq)stats.equippedSkin=eq;var bt=localStorage.getItem('tf_boosters');if(bt){var ob=JSON.parse(bt);for(var k in ob)stats.ownedBoosters[k]=ob[k];}}catch(e){}}
@@ -362,7 +361,7 @@ function switchShopTab(tab){currentShopTab=tab;document.querySelectorAll('.shop-
 function renderShop(){document.getElementById('shop-coin-count').innerText=stats.coins;renderShopContent();}
 function renderShopContent(){var content=document.getElementById('shop-content');content.innerHTML='';
 if(currentShopTab==='skins'){
-SKINS.forEach(function(skin){var owned=(stats.ownedSkins||[]).indexOf(skin.id)>=0;var equipped=stats.equippedSkin===skin.id;var card=document.createElement('div');card.className='shop-card';var tag=owned?(equipped?'<div class="owned-tag">EQUIPPED</div>':'<div class="owned-tag">OWNED</div>'):'<div class="lock-icon">LOCK</div>';var price=owned?'':('<div class="shop-price">'+skin.cost+' MONET</div>');var eqText=equipped?'<div class="shop-equipped">NADET</div>':(owned?'<div class="shop-owned">KUPILENO</div>':'');card.innerHTML=tag+'<div class="shop-preview" style="background:linear-gradient(135deg,'+skin.color+','+skin.color+'88)">'+skin.emoji+'</div><div class="shop-name">'+skin.name+'</div><div class="shop-desc">'+skin.desc+'</div>'+eqText+price;
+SKINS.forEach(function(skin){var owned=(stats.ownedSkins||[]).indexOf(skin.id)>=0;var equipped=stats.equippedSkin===skin.id;var card=document.createElement('div');card.className='shop-card';var tag=owned?(equipped?'<div class="owned-tag">EQ</div>':'<div class="owned-tag">OK</div>'):'<div class="lock-icon">LOCK</div>';var price=owned?'':('<div class="shop-price">'+skin.cost+' MONET</div>');var eqText=equipped?'<div class="shop-equipped">NADET</div>':(owned?'<div class="shop-owned">KUPILENO</div>':'');card.innerHTML=tag+'<div class="shop-preview" style="background:linear-gradient(135deg,'+skin.color+','+skin.color+'88)">'+skin.emoji+'</div><div class="shop-name">'+skin.name+'</div><div class="shop-desc">'+skin.desc+'</div>'+eqText+price;
 if(!owned){card.addEventListener('click',function(){buySkin(skin);});}
 else if(!equipped){card.addEventListener('click',function(){equipSkin(skin);});}
 content.appendChild(card);});}
@@ -373,13 +372,13 @@ content.appendChild(card);});}
 else if(currentShopTab==='daily'){
 var today=new Date().toDateString();var lastDaily=stats.lastDailyReward;var canClaim=!lastDaily||lastDaily!==today;
 var dailyDiv=document.createElement('div');dailyDiv.style.textAlign='center';dailyDiv.style.padding='20px';
-dailyDiv.innerHTML='<div style="font-size:60px;margin-bottom:20px">🎁</div><div style="font-size:24px;color:#ffcc00;margin-bottom:15px">EZHE-DNEVNAYA NAGRADA</div><div style="font-size:16px;color:#fff;margin-bottom:20px">Poluchi 50 monet kazhdiy den!</div><div style="font-size:14px;color:#aaa;margin-bottom:20px">Posledniy raz: '+(lastDaily||'Nikogda')+'</div>'+(canClaim?'<button class="btn gold" id="claim-daily">POLUCHIT 50 MONET</button>':'<div style="color:#2ecc71;font-size:16px">Uzhe polucheno segodnya!</div>');
+dailyDiv.innerHTML='<div style="font-size:60px;margin-bottom:20px">?</div><div style="font-size:24px;color:#ffcc00;margin-bottom:15px">EZHE-DNEVNAYA NAGRADA</div><div style="font-size:16px;color:#fff;margin-bottom:20px">Poluchi 50 monet kazhdiy den!</div><div style="font-size:14px;color:#aaa;margin-bottom:20px">Posledniy raz: '+(lastDaily||'Nikogda')+'</div>'+(canClaim?'<button class="btn gold" id="claim-daily">POLUCHIT 50 MONET</button>':'<div style="color:#2ecc71;font-size:16px">Uzhe polucheno segodnya!</div>');
 content.appendChild(dailyDiv);
 if(canClaim){setTimeout(function(){var btn=document.getElementById('claim-daily');if(btn){btn.addEventListener('click',function(){claimDaily();});}},100);}}}
 function buySkin(skin){if(stats.coins>=skin.cost){if(confirm('Kupit skin '+skin.name+' za '+skin.cost+' monet?')){stats.coins-=skin.cost;if(!stats.ownedSkins)stats.ownedSkins=[];stats.ownedSkins.push(skin.id);stats.shopPurchases=(stats.shopPurchases||0)+1;saveProgress();playSound('buy');showModal('KUPLENO!','Skin '+skin.name+' kuplen!');renderShop();checkAchievements();}}else{showModal('NE HVATAET','Nuzhno '+skin.cost+' monet. U tebya: '+stats.coins);}}
-function equipSkin(skin){stats.equippedSkin=skin.id;saveProgress();playSound('click');showModal('NADETO!','Skin '+skin.name+' nadet na '+skin.charId);renderShopContent();}
+function equipSkin(skin){stats.equippedSkin=skin.id;saveProgress();playSound('click');showModal('NADETO!','Skin '+skin.name+' nadet');renderShopContent();}
 function buyBooster(b){if(stats.coins>=b.cost){if(confirm('Kupit '+b.name+' za '+b.cost+' monet?')){stats.coins-=b.cost;if(!stats.ownedBoosters[b.id])stats.ownedBoosters[b.id]=0;stats.ownedBoosters[b.id]++;stats.shopPurchases=(stats.shopPurchases||0)+1;saveProgress();playSound('buy');showModal('KUPLENO!','Polucheno: '+b.name+' (x'+stats.ownedBoosters[b.id]+')');renderShopContent();checkAchievements();}}else{showModal('NE HVATAET','Nuzhno '+b.cost+' monet. U tebya: '+stats.coins);}}
-function claimDaily(){var today=new Date().toDateString();if(stats.lastDailyReward===today)return;stats.lastDailyReward=today;stats.coins+=50;saveProgress();playSound('super');showModal('NAGRADA!','Polucheno 50 monet! Zavtra vozvrashchaysya!');renderShopContent();checkAchievements();}
+function claimDaily(){var today=new Date().toDateString();if(stats.lastDailyReward===today)return;stats.lastDailyReward=today;stats.coins+=50;saveProgress();playSound('super');showModal('NAGRADA!','Polucheno 50 monet!');renderShopContent();checkAchievements();}
 function getEquippedSkin(charId){if(!stats.equippedSkin)return null;var skin=SKINS.filter(function(s){return s.id===stats.equippedSkin&&s.charId===charId;})[0];return skin||null;}
 function renderCharSelect(){var grid=document.getElementById('char-grid');grid.innerHTML='';document.getElementById('coin-count').innerText=stats.coins;CHARACTERS.forEach(function(c){var card=document.createElement('div');card.className='char-card'+(selectedChar===c.id?' selected':'')+(!c.unlocked?' char-locked':'')+(c.imba?' char-imba':'');var lock=!c.unlocked?'<div class="lock-icon">LOCK</div>':'';var tag=c.imba?'<div class="imba-tag">IMBA</div>':'';var price=!c.unlocked?'<div style="margin-top:8px;color:#ffcc00;font-size:12px;font-weight:bold">COST '+c.cost+'</div>':'';var skin=getEquippedSkin(c.id);var skinInfo=skin?'<div class="char-bonus">SKIN: '+skin.name+'</div>':'';card.innerHTML=lock+tag+'<div class="char-preview" style="background:linear-gradient(135deg,'+(skin?skin.color:c.color)+','+(skin?skin.color:c.color)+'88)">'+c.emoji+'</div><div class="char-name">'+c.name+'</div><div class="char-desc">'+c.desc+'</div><div class="stat-row"><span>HP</span><div class="stat-bar"><div class="stat-fill" style="width:'+(c.stats.hp*20)+'%"></div></div></div><div class="stat-row"><span>SKR</span><div class="stat-bar"><div class="stat-fill" style="width:'+(c.stats.spd*20)+'%"></div></div></div><div class="stat-row"><span>URN</span><div class="stat-bar"><div class="stat-fill" style="width:'+(c.stats.dmg*20)+'%"></div></div></div><div class="char-bonus">BONUS: '+c.bonus+'</div><div class="char-special">SPEC: '+c.special+'</div>'+skinInfo+price;card.addEventListener('click',function(){selectChar(c);});grid.appendChild(card);});}
 function selectChar(c){if(!c.unlocked){if(stats.coins>=c.cost){if(confirm('Kupit '+c.name+' za '+c.cost+' monet?')){stats.coins-=c.cost;c.unlocked=true;saveProgress();playSound('super');showModal('KUPLENO!',c.name+' dostupen! Ostalos: '+stats.coins);renderCharSelect();}}else{showModal('NE HVATAET','Nuzhno '+c.cost+' monet. U tebya: '+stats.coins);}return;}selectedChar=c.id;renderCharSelect();document.getElementById('to-loc-btn').disabled=false;playSound('click');}
@@ -395,66 +394,38 @@ document.getElementById('tut-next').onclick=function(){if(tutorialStep===3)showS
 function showModal(title,text){document.getElementById('modal-title').innerText=title;document.getElementById('modal-text').innerText=text;document.getElementById('modal').classList.add('active');}
 function closeModal(){document.getElementById('modal').classList.remove('active');}
 function togglePause(){if(!isPlaying)return;isPaused=!isPaused;document.getElementById('pause-overlay').classList.toggle('active',isPaused);playSound('pause');}
-function restartFight(){isPaused=false;document.getElementById('pause-overlay').classList.remove('active');startLevel();}
-function toMenuFromPause(){isPaused=false;isPlaying=false;document.getElementById('pause-overlay').classList.remove('active');document.getElementById('game-container').classList.remove('active');showScreen('main-menu');}
+function restartFight(){isPaused=false;document.getElementById('pause-overlay').classList.remove('active');if(currentMode==='survival'){survivalWave=0;survivalBoosts=[];}startLevel();}
+function toMenuFromPause(){isPaused=false;isPlaying=false;document.getElementById('pause-overlay').classList.remove('active');document.getElementById('game-container').classList.remove('active');document.getElementById('wave-display').style.display='none';showScreen('main-menu');}
 function startMode(mode){currentMode=mode;if(mode==='training'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';startGame();}else if(mode==='survival'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';survivalWave=0;survivalBoosts=[];startGame();}else if(mode==='boss'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';currentLevel=0;startGame();}else{showScreen('char-select');}}
 function confirmStartFight(){if(!selectedChar||!selectedLoc){showModal('OShIBKA','Vyb boyca i arenu');return;}startGame();}
 function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;W=canvas.width;H=canvas.height;GROUND_Y=H-100;if(player)player.y=GROUND_Y;if(enemy)enemy.y=GROUND_Y;}
 function startGame(){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});document.getElementById('game-container').classList.add('active');resize();if(currentMode==='tower')currentLevel=0;if(currentMode==='survival')survivalWave=0;if(currentMode==='boss')currentLevel=0;startLevel();isPlaying=true;isPaused=false;lastTime=performance.now();initAudio();requestAnimationFrame(gameLoop);}
-function startLevel(){
-var lvlData;
+function startLevel(){var lvlData;
 if(currentMode==='tower'){lvlData=LEVELS[Math.min(currentLevel,LEVELS.length-1)];}
-else if(currentMode==='survival'){
-survivalWave++;
-var waveNum=survivalWave;
-var zombieCount=2+Math.floor(waveNum/2);
-var zombieHp=80+waveNum*15;
-var zombieDmg=0.8+waveNum*0.1;
-var zombieSpeed=150+waveNum*5;
-lvlData={type:'zombie',hp:zombieHp,speed:zombieSpeed,dmg:zombieDmg,ai:0.5,name:'ZOMBI',wave:waveNum,count:zombieCount};
-document.getElementById('wave-display').style.display='block';
-document.getElementById('wave-display').innerText='VOLNA '+waveNum;
-if(waveNum%5===0){showBoostChoice();return;}
-}
-else if(currentMode==='boss'){
-if(currentLevel>=BOSS_RASH.length){
-stats.levelsCleared=Math.max(stats.levelsCleared,5);
-var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');
-msg.style.display='block';msg.classList.add('show');
-txt.innerText='BOSS RASH PROYDEN!';txt.style.color='#ffcc00';sub.innerText='Najmi OK';
-msg.onclick=function(){msg.onclick=null;toMenu();};
-return;
-}
-lvlData=BOSS_RASH[currentLevel];
-}
-else if(currentMode==='training'){lvlData={type:'brawler',hp:999,speed:150,dmg:0.5,ai:0,name:'TRENAZHER'};}
-else{lvlData=LEVELS[0];}
-var charData=CHARACTERS.filter(function(c){return c.id===selectedChar;})[0];
-var enemyType=ENEMY_TYPES[lvlData.type]||ENEMY_TYPES.brawler;
-var skin=getEquippedSkin(charData.id);
-var charColor=skin?skin.color:charData.color;
+else if(currentMode==='survival'){survivalWave++;lvlData={type:'zombie',hp:80+survivalWave*15,speed:150+survivalWave*5,dmg:0.8+survivalWave*0.1,ai:0.5,name:'ZOMBI',boss:false};}
+else if(currentMode==='boss'){if(currentLevel>=BOSS_RASH.length){stats.levelsCleared=Math.max(stats.levelsCleared,5);var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');txt.innerText='BOSS RASH PROYDEN!';txt.style.color='#ffcc00';sub.innerText='Najmi OK';msg.onclick=function(){msg.onclick=null;toMenu();};return;}lvlData=BOSS_RASH[currentLevel];}
+else{lvlData={type:'brawler',hp:999,speed:150,dmg:0.5,ai:0,name:'TRENAZHER'};}
+var charData=CHARACTERS.filter(function(c){return c.id===selectedChar;})[0];var enemyType=ENEMY_TYPES[lvlData.type]||ENEMY_TYPES.brawler;var skin=getEquippedSkin(charData.id);var charColor=skin?skin.color:charData.color;
 player=new Fighter(W*0.25,charColor,charData.name,true,charData.hp,charData.speed,charData.dmg,charData.id);
-enemy=new Fighter(W*0.65,enemyType.color,lvlData.name,false,lvlData.hp,lvlData.speed,lvlData.dmg,'enemy');
-enemy.aiLevel=lvlData.ai;enemy.style=enemyType.style;enemy.isBoss=lvlData.boss||false;enemy.maxHp=lvlData.hp;enemy.phase=1;
-player.y=GROUND_Y;enemy.y=GROUND_Y;
-screenShake=0;slowMo=1;slowMoTimer=0;comboCount=0;comboTimer=0;superCharge=0;ultCharge=0;specialCharge=0;particles=[];
+player.y=GROUND_Y;
+survivalEnemies=[];
+if(currentMode==='survival'){var zombieCount=2+Math.floor(survivalWave/2);for(var i=0;i<zombieCount;i++){var zx=W*0.65+(i%4)*70;if(zx>W-50)zx=W-50-(i%4)*70;var z=new Fighter(zx,enemyType.color,'ZOMBI',false,lvlData.hp,lvlData.speed,lvlData.dmg,'zombie');z.aiLevel=lvlData.ai;z.style=enemyType.style;z.y=GROUND_Y;survivalEnemies.push(z);}enemy=survivalEnemies[0];}
+else{enemy=new Fighter(W*0.65,enemyType.color,lvlData.name,false,lvlData.hp,lvlData.speed,lvlData.dmg,'enemy');enemy.aiLevel=lvlData.ai;enemy.style=enemyType.style;enemy.isBoss=lvlData.boss||false;enemy.maxHp=lvlData.hp;enemy.phase=1;enemy.y=GROUND_Y;}
+screenShake=0;slowMo=1;slowMoTimer=0;comboCount=0;comboTimer=0;superCharge=0;ultCharge=0;specialCharge=0;enemyUltCharge=0;enemySpecialCharge=0;particles=[];
 roundTimer=(currentMode==='survival'||currentMode==='boss')?999:120;roundTimerAccum=0;roundActive=false;
 var activeBoosters=[];
 if((stats.ownedBoosters||{}).double_coins>0){activeBoosters.push('X2 MONETI');stats.ownedBoosters.double_coins--;}
 if((stats.ownedBoosters||{}).shield>0){activeBoosters.push('SCHIT');stats.ownedBoosters.shield--;}
 if((stats.ownedBoosters||{}).damage_boost>0){activeBoosters.push('+50% URON');stats.ownedBoosters.damage_boost--;player.dmgMult*=1.5;}
-survivalBoosts.forEach(function(b){activeBoosters.push(b.name);});
+survivalBoosts.forEach(function(b){activeBoosters.push(b.name);b.apply(player);});
 saveProgress();
 var boostersDiv=document.getElementById('active-boosters');boostersDiv.innerHTML='';activeBoosters.forEach(function(b){var ind=document.createElement('div');ind.className='booster-indicator';ind.innerText=b;boostersDiv.appendChild(ind);});
 document.getElementById('p1-name').innerText=charData.name+(charData.imba?' *':'');
 document.getElementById('p2-name').innerText=lvlData.name+(enemy.isBoss?' #':'');
-var lvlText;
-if(currentMode==='tower')lvlText='UROVEN '+(currentLevel+1)+' / '+LEVELS.length;
-else if(currentMode==='survival')lvlText='VOLNA '+survivalWave;
-else if(currentMode==='boss')lvlText='BOSS '+(currentLevel+1)+' / '+BOSS_RASH.length;
-else if(currentMode==='training')lvlText='TRENIROVKA';
-else lvlText='BITVA';
+var lvlText;if(currentMode==='tower')lvlText='UROVEN '+(currentLevel+1)+' / '+LEVELS.length;else if(currentMode==='survival')lvlText='VOLNA '+survivalWave;else if(currentMode==='boss')lvlText='BOSS '+(currentLevel+1)+' / '+BOSS_RASH.length;else if(currentMode==='training')lvlText='TRENIROVKA';else lvlText='BITVA';
 document.getElementById('level-display').innerText=lvlText;
+document.getElementById('wave-display').style.display=(currentMode==='survival')?'block':'none';
+document.getElementById('wave-display').innerText='VOLNA '+survivalWave;
 document.getElementById('message').style.display='none';document.getElementById('message').classList.remove('show');
 document.getElementById('combo-display').style.display='none';
 updateHP();updateSuperBar();updateUltBar();updateSpecialBar();updateTimer();showRoundMessage();}
@@ -465,36 +436,14 @@ else if(currentMode==='boss'){txt.innerText='BOSS '+(currentLevel+1);sub.innerTe
 else{txt.innerText='FIGHT!';sub.innerText='';}
 txt.style.color='#ffcc00';
 setTimeout(function(){txt.innerText='FIGHT!';txt.style.color='#ff3333';sub.innerText='';setTimeout(function(){msg.style.display='none';msg.classList.remove('show');roundActive=true;},800);},1200);}
-function showBoostChoice(){
-var overlay=document.getElementById('boost-select-overlay');
-var choice=document.getElementById('boost-choice');
-choice.innerHTML='';
-var available=SURVIVAL_BOOSTS.slice();
-var chosen=[];
-for(var i=0;i<3&&available.length>0;i++){
-var idx=Math.floor(Math.random()*available.length);
-chosen.push(available[idx]);
-available.splice(idx,1);
-}
-chosen.forEach(function(boost){
-var card=document.createElement('div');
-card.className='boost-card';
-card.innerHTML='<div class="boost-icon">'+boost.emoji+'</div><div class="boost-name">'+boost.name+'</div><div class="boost-desc">'+boost.desc+'</div>';
-card.addEventListener('click',function(){
-boost.apply(player);
-survivalBoosts.push(boost);
-overlay.classList.remove('active');
-startLevel();
-});
-choice.appendChild(card);
-});
-overlay.classList.add('active');
-}
-function Fighter(x,color,name,isPlayer,hp,speed,dmg,charId){this.x=x;this.y=0;this.w=50;this.h=100;this.color=color;this.name=name;this.isPlayer=isPlayer;this.charId=charId||'enemy';this.hp=hp;this.maxHp=hp;this.vx=0;this.vy=0;this.speed=speed;this.jumpForce=-580;this.gravity=1500;this.onGround=true;this.facing=isPlayer?1:-1;this.state='idle';this.timer=0;this.hasHitThisSwing=false;this.animTime=0;this.dmgMult=dmg;this.aiLevel=0.5;this.hitStun=0;this.style='aggressive';this.isBoss=false;this.phase=1;this.dashCooldown=0;this.breathOffset=0;this.ultCooldown=0;this.specialCooldown=0;this.comboHits=0;this.teleportCooldown=0;this.regenTimer=0;this.regenRate=0;this.critChance=0;this.cooldownMult=1;}
+function showBoostChoice(){var overlay=document.getElementById('boost-select-overlay');var choice=document.getElementById('boost-choice');choice.innerHTML='';var available=SURVIVAL_BOOSTS.slice();var chosen=[];for(var i=0;i<3&&available.length>0;i++){var idx=Math.floor(Math.random()*available.length);chosen.push(available[idx]);available.splice(idx,1);}
+chosen.forEach(function(boost){var card=document.createElement('div');card.className='boost-card';card.innerHTML='<div class="boost-icon">'+boost.emoji+'</div><div class="boost-name">'+boost.name+'</div><div class="boost-desc">'+boost.desc+'</div>';card.addEventListener('click',function(){survivalBoosts.push(boost);overlay.classList.remove('active');roundActive=false;startLevel();});choice.appendChild(card);});
+overlay.classList.add('active');}
+function Fighter(x,color,name,isPlayer,hp,speed,dmg,charId){this.x=x;this.y=0;this.w=50;this.h=100;this.color=color;this.name=name;this.isPlayer=isPlayer;this.charId=charId||'enemy';this.hp=hp;this.maxHp=hp;this.vx=0;this.vy=0;this.speed=speed;this.jumpForce=-580;this.gravity=1500;this.onGround=true;this.facing=isPlayer?1:-1;this.state='idle';this.timer=0;this.hasHitThisSwing=false;this.animTime=0;this.dmgMult=dmg;this.aiLevel=0.5;this.hitStun=0;this.style='aggressive';this.isBoss=false;this.phase=1;this.dashCooldown=0;this.breathOffset=0;this.ultCooldown=0;this.specialCooldown=0;this.comboHits=0;this.teleportCooldown=0;this.regenTimer=0;this.regenRate=0;this.critChance=0;this.cooldownMult=1;this.hat='';}
 Fighter.prototype.jump=function(){if(this.onGround&&(this.state==='idle'||this.state==='run')){this.vy=this.jumpForce;this.onGround=false;this.state='jump';for(var i=0;i<6;i++){particles.push({x:this.x+this.w/2,y:this.y,vx:(Math.random()-0.5)*100,vy:Math.random()*50,life:0.4,color:'#aaa',size:4,grav:200});}}};
 Fighter.prototype.dash=function(dir){if(this.dashCooldown>0||this.state==='hit'||this.state==='dead')return;this.vx=dir*this.speed*3.0;this.dashCooldown=1.2;this.state='dash';this.timer=0.2;playSound('dash');for(var i=0;i<8;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:-dir*Math.random()*100,vy:(Math.random()-0.5)*50,life:0.4,color:'#66ccff',size:4,grav:0});}};
-Fighter.prototype.ult=function(){if(ultCharge<100||this.ultCooldown>0||this.state==='dead')return;ultCharge=0;this.ultCooldown=5*this.cooldownMult;this.state='ult';this.timer=0.8;playSound('ult');screenShake=20;slowMo=0.3;slowMoTimer=1;for(var i=0;i<30;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:this.facing*(Math.random()*200+100),vy:(Math.random()-0.5)*200,life:1,color:'#ff0066',size:6,grav:100});}updateUltBar();};
-Fighter.prototype.special=function(){if(specialCharge<100||this.specialCooldown>0||this.state==='dead')return;specialCharge=0;this.specialCooldown=8*this.cooldownMult;this.state='special';this.timer=0.6;playSound('special');specialsUsed++;stats.specialsUsed=(stats.specialsUsed||0)+1;checkAchievements();
+Fighter.prototype.ult=function(){if(this.isPlayer?ultCharge<100:enemyUltCharge<100||this.ultCooldown>0||this.state==='dead')return;if(this.isPlayer){ultCharge=0;}else{enemyUltCharge=0;}this.ultCooldown=5*this.cooldownMult;this.state='ult';this.timer=0.8;playSound('ult');screenShake=20;slowMo=0.3;slowMoTimer=1;for(var i=0;i<30;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:this.facing*(Math.random()*200+100),vy:(Math.random()-0.5)*200,life:1,color:'#ff0066',size:6,grav:100});}updateUltBar();};
+Fighter.prototype.special=function(){if(this.isPlayer?specialCharge<100:enemySpecialCharge<100||this.specialCooldown>0||this.state==='dead')return;if(this.isPlayer){specialCharge=0;}else{enemySpecialCharge=0;}this.specialCooldown=8*this.cooldownMult;this.state='special';this.timer=0.6;playSound('special');if(this.isPlayer){specialsUsed++;stats.specialsUsed=(stats.specialsUsed||0)+1;checkAchievements();}
 if(this.charId==='custom'){for(var i=0;i<40;i++){var angle=(Math.PI*2/40)*i;particles.push({x:this.x+this.w/2,y:this.y-50,vx:Math.cos(angle)*200,vy:Math.sin(angle)*200,life:1,color:'#ff0066',size:8,grav:0});}screenShake=30;slowMo=0.2;slowMoTimer=1.5;}
 else if(this.charId==='blue'){this.comboHits=2;}
 else if(this.charId==='red'){var target=this.isPlayer?enemy:player;this.x=target.x+(target.facing===1?-60:60);this.y=target.y;for(var i=0;i<20;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:(Math.random()-0.5)*150,vy:(Math.random()-0.5)*150,life:0.6,color:'#e74c3c',size:5,grav:0});}}
@@ -524,7 +473,7 @@ c.fillStyle='#ffdbac';c.beginPath();c.arc(drawX+25,this.y-105,20,0,Math.PI*2);c.
 c.fillStyle='rgba(0,0,0,0.15)';c.beginPath();c.arc(drawX+25,this.y-100,20,0,Math.PI);c.fill();
 c.fillStyle=this.color==='#e74c3c'?'#000':'#2c1810';c.beginPath();c.arc(drawX+25,this.y-110,20,Math.PI,Math.PI*2);c.fill();
 c.fillRect(drawX+5,this.y-115,40,8);c.fillRect(drawX+10,this.y-115,8,12);c.fillRect(drawX+20,this.y-115,8,10);
-c.fillStyle=this.color==='#27ae60'?'#ffcc00':(this.isBoss?'#ff0066':'red');c.fillRect(drawX+5,this.y-115,40,6);
+c.fillStyle=this.color==='#27ae60'||this.color==='#556b2f'?'#ffcc00':(this.isBoss?'#ff0066':'red');c.fillRect(drawX+5,this.y-115,40,6);
 var tailWave=Math.sin(this.animTime*5)*3;c.fillRect(drawX-15,this.y-115+tailWave,20,6);
 c.fillStyle='#fff';c.fillRect(drawX+27,this.y-112,7,5);c.fillRect(drawX+37,this.y-112,7,5);
 c.fillStyle='#000';var blink=Math.sin(this.animTime*2)>0.95?0:3;c.fillRect(drawX+30,this.y-111,4,blink);c.fillRect(drawX+40,this.y-111,4,blink);
@@ -549,54 +498,60 @@ else if(this.hat==='hood'){c.fillStyle=this.color;c.beginPath();c.arc(drawX+25,t
 else if(this.hat==='wizard'){c.fillStyle='#4a0080';c.beginPath();c.moveTo(drawX+25,this.y-140);c.lineTo(drawX+5,this.y-105);c.lineTo(drawX+45,this.y-105);c.closePath();c.fill();c.fillStyle='#ffcc00';c.beginPath();c.arc(drawX+25,this.y-130,3,0,Math.PI*2);c.fill();}
 if(this.state==='hit'){c.globalAlpha=0.5;c.fillStyle='white';c.fillRect(drawX-10,this.y-this.h-10,this.w+20,this.h+20);c.globalAlpha=1.0;}
 if(this.isBoss&&this.phase===2){c.strokeStyle='rgba(255,0,100,'+(0.5+Math.sin(this.animTime*8)*0.3)+')';c.lineWidth=3;c.beginPath();c.arc(drawX+this.w/2,this.y-50,65,0,Math.PI*2);c.stroke();}
-if(superCharge>=100&&this.isPlayer){c.strokeStyle='rgba(255,255,0,'+(0.5+Math.sin(this.animTime*10)*0.3)+')';c.lineWidth=3;c.beginPath();c.arc(drawX+this.w/2,this.y-50,60,0,Math.PI*2);c.stroke();}
 if(this.name==='IMBA'){c.strokeStyle='rgba(255,0,102,0.6)';c.lineWidth=2;c.beginPath();c.arc(drawX+this.w/2,this.y-50,70,0,Math.PI*2);c.stroke();c.strokeStyle='rgba(255,204,0,0.4)';c.beginPath();c.arc(drawX+this.w/2,this.y-50,80,0,Math.PI*2);c.stroke();}
 c.restore();};
 Fighter.prototype.getSpecialColor=function(){if(this.charId==='custom')return '#ff0066';if(this.charId==='blue')return '#3498db';if(this.charId==='red')return '#e74c3c';if(this.charId==='green')return '#8B4513';if(this.charId==='purple')return '#9b59b6';if(this.charId==='gold')return '#ffcc00';if(this.charId==='orange')return '#ff8c00';if(this.charId==='cyan')return '#00ced1';return '#00ffcc';};
 Fighter.prototype.darkenColor=function(color,percent){var num=parseInt(color.replace('#',''),16);var amt=Math.round(2.55*percent);var R=Math.max(0,(num>>16)-amt);var G=Math.max(0,(num>>8&0x00FF)-amt);var B=Math.max(0,(num&0x0000FF)-amt);return '#'+(0x1000000+R*0x10000+G*0x100+B).toString(16).slice(1);};
 Fighter.prototype.attack=function(type){if(this.state!=='idle'&&this.state!=='run'&&this.state!=='jump')return;this.state=type;this.timer=type==='uppercut'?0.45:0.4;if(this.onGround)this.vx=0;this.hasHitThisSwing=false;playSound(type);for(var i=0;i<6;i++){particles.push({x:this.x+(this.facing===1?this.w:0),y:this.y-80,vx:this.facing*(Math.random()*150+50),vy:(Math.random()-0.5)*100,life:0.4,color:'#fa0',size:3,grav:200});}};
-Fighter.prototype.takeDamage=function(amount,attacker,ignoreBlock,isFinisher){if(this.state==='block'&&!ignoreBlock){amount*=0.15;playSound('block');for(var i=0;i<5;i++){particles.push({x:this.x+this.w/2,y:this.y-60,vx:(Math.random()-0.5)*100,vy:(Math.random()-0.5)*100,life:0.3,color:'#55ffaa',size:3,grav:100});}}else{playSound(isFinisher?'ko':'hit');if(attacker&&attacker.isPlayer){comboCount++;comboTimer=1.5;superCharge=Math.min(100,superCharge+15);ultCharge=Math.min(100,ultCharge+10);specialCharge=Math.min(100,specialCharge+8);if(comboCount>stats.maxCombo)stats.maxCombo=comboCount;updateComboDisplay();updateSuperBar();updateUltBar();updateSpecialBar();}else{ultCharge=Math.min(100,ultCharge+5);specialCharge=Math.min(100,specialCharge+3);updateUltBar();updateSpecialBar();}screenShake=isFinisher?20:8;for(var i=0;i<(isFinisher?20:8);i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:(Math.random()-0.5)*200,vy:(Math.random()-0.5)*200-50,life:0.6,color:isFinisher?'#ff0066':'#f00',size:isFinisher?5:3,grav:300});}}this.hp-=amount;if(this.hp<=0){this.hp=0;this.state='dead';this.vy=-350;this.onGround=false;screenShake=25;slowMo=0.2;slowMoTimer=1.5;playSound('ko');}else{this.state='hit';this.timer=0.3;this.hitStun=0.2;this.x-=this.facing*35;}};
+Fighter.prototype.takeDamage=function(amount,attacker,ignoreBlock,isFinisher){if(this.state==='block'&&!ignoreBlock){amount*=0.15;playSound('block');for(var i=0;i<5;i++){particles.push({x:this.x+this.w/2,y:this.y-60,vx:(Math.random()-0.5)*100,vy:(Math.random()-0.5)*100,life:0.3,color:'#55ffaa',size:3,grav:100});}}else{playSound(isFinisher?'ko':'hit');if(attacker&&attacker.isPlayer){comboCount++;comboTimer=1.5;superCharge=Math.min(100,superCharge+15);ultCharge=Math.min(100,ultCharge+10);specialCharge=Math.min(100,specialCharge+8);if(comboCount>stats.maxCombo)stats.maxCombo=comboCount;updateComboDisplay();updateSuperBar();updateUltBar();updateSpecialBar();enemyUltCharge=Math.min(100,enemyUltCharge+8);enemySpecialCharge=Math.min(100,enemySpecialCharge+5);}else{enemyUltCharge=Math.min(100,enemyUltCharge+5);enemySpecialCharge=Math.min(100,enemySpecialCharge+3);}screenShake=isFinisher?20:8;for(var i=0;i<(isFinisher?20:8);i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:(Math.random()-0.5)*200,vy:(Math.random()-0.5)*200-50,life:0.6,color:isFinisher?'#ff0066':'#f00',size:isFinisher?5:3,grav:300});}}this.hp-=amount;if(this.hp<=0){this.hp=0;this.state='dead';this.vy=-350;this.onGround=false;screenShake=25;slowMo=0.2;slowMoTimer=1.5;playSound('ko');}else{this.state='hit';this.timer=0.3;this.hitStun=0.2;this.x-=this.facing*35;}};
 function setupButtons(){var buttons={'btn-left':{start:function(){var now=Date.now();if(now-lastTapTime.left<300){if(player)player.dash(-1);lastTapTime.left=0;}else{keys.left=true;lastTapTime.left=now;}},end:function(){keys.left=false;}},'btn-right':{start:function(){var now=Date.now();if(now-lastTapTime.right<300){if(player)player.dash(1);lastTapTime.right=0;}else{keys.right=true;lastTapTime.right=now;}},end:function(){keys.right=false;}},'btn-jump':{start:function(){if(player&&isPlaying)player.jump();},end:null},'btn-punch':{start:function(){if(player&&isPlaying&&roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch');}},end:null},'btn-kick':{start:function(){if(player&&isPlaying&&roundActive)player.attack('kick');},end:null},'btn-upper':{start:function(){if(player&&isPlaying&&roundActive)player.attack('uppercut');},end:null},'btn-dash':{start:function(){if(!player||!isPlaying||!roundActive)return;var dir=keys.left?-1:(keys.right?1:player.facing);player.dash(dir);},end:null},'btn-block':{start:function(){if(player&&isPlaying&&roundActive&&(player.state==='idle'||player.state==='run'||player.state==='jump'))player.state='block';},end:function(){if(player&&player.state==='block')player.state=player.onGround?'idle':'jump';}},'btn-ult':{start:function(){if(player&&isPlaying&&roundActive)player.ult();},end:null},'btn-special':{start:function(){if(player&&isPlaying&&roundActive)player.special();},end:null}};Object.keys(buttons).forEach(function(id){var el=document.getElementById(id);if(!el)return;var h=buttons[id];el.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();if(h.start)h.start();},{passive:false});el.addEventListener('pointerup',function(e){e.preventDefault();e.stopPropagation();if(h.end)h.end();},{passive:false});el.addEventListener('pointerleave',function(e){if(h.end)h.end();});el.addEventListener('touchstart',function(e){e.preventDefault();if(h.start)h.start();},{passive:false});el.addEventListener('touchend',function(e){e.preventDefault();if(h.end)h.end();},{passive:false});});}
 setupButtons();
 document.addEventListener('keydown',function(e){if(!isPlaying||!player)return;var k=e.key.toLowerCase();if(k==='w'||k==='arrowup'){keys.up=true;if(roundActive)player.jump();}if(k==='s'||k==='arrowdown')keys.down=true;if(k==='a'||k==='arrowleft'){var now=Date.now();if(now-lastTapTime.left<300){player.dash(-1);lastTapTime.left=0;}else{keys.left=true;lastTapTime.left=now;}}if(k==='d'||k==='arrowright'){var now2=Date.now();if(now2-lastTapTime.right<300){player.dash(1);lastTapTime.right=0;}else{keys.right=true;lastTapTime.right=now2;}}if(k===' '){e.preventDefault();if(roundActive)player.jump();}if(k==='j'){if(roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch');}}if(k==='k'){if(roundActive)player.attack('kick');}if(k==='l'){if(roundActive){var dir=keys.left?-1:(keys.right?1:player.facing);player.dash(dir);}}if(k==='u'){if(roundActive)player.ult();}if(k==='c'){if(roundActive)player.special();}if(k==='p'||k==='escape'){togglePause();}});
 document.addEventListener('keyup',function(e){var k=e.key.toLowerCase();if(k==='w'||k==='arrowup')keys.up=false;if(k==='s'||k==='arrowdown')keys.down=false;if(k==='a'||k==='arrowleft')keys.left=false;if(k==='d'||k==='arrowright')keys.right=false;});
-function updateAI(dt){if(enemy.state==='dead'||enemy.state==='hit'||!roundActive)return;var dist=player.x-enemy.x;var absDist=Math.abs(dist);enemy.facing=dist>0?1:-1;var ai=enemy.aiLevel*(0.8+settings.difficulty*0.2);
-if(enemy.style==='zombie'){if(absDist>60){enemy.vx=enemy.speed*0.5*enemy.facing;if(enemy.state==='idle')enemy.state='run';}else{enemy.vx=0;if(enemy.state==='run')enemy.state='idle';if(Math.random()<0.08*ai){enemy.attack('punch');}}}
-else if(enemy.style==='ranged'){if(absDist>150){enemy.vx=-enemy.speed*0.5*enemy.facing;if(enemy.state==='idle')enemy.state='run';}else if(absDist<100){enemy.vx=enemy.speed*0.6*enemy.facing;if(enemy.state==='idle')enemy.state='run';}else{enemy.vx=0;if(enemy.state==='run')enemy.state='idle';if(Math.random()<0.05*ai){for(var i=0;i<3;i++){particles.push({x:enemy.x+enemy.w/2,y:enemy.y-60,vx:enemy.facing*(200+Math.random()*100),vy:(Math.random()-0.5)*50,life:0.6,color:'#ff8c00',size:4,grav:100});}var dmg=10;if(player.state==='block')dmg*=0.15;player.hp-=dmg;updateHP();if(player.hp<=0){player.hp=0;player.state='dead';player.vy=-350;player.onGround=false;screenShake=25;slowMo=0.2;slowMoTimer=1.5;playSound('ko');checkWin();}}}}
-else if(enemy.style==='teleport'){if(enemy.teleportCooldown<=0&&Math.random()<0.02*ai&&absDist<200){enemy.x=player.x+(Math.random()>0.5?120:-120);enemy.x=Math.max(0,Math.min(W-enemy.w,enemy.x));enemy.teleportCooldown=3;for(var i=0;i<15;i++){particles.push({x:enemy.x+enemy.w/2,y:enemy.y-50,vx:(Math.random()-0.5)*100,vy:(Math.random()-0.5)*100,life:0.5,color:'#00ced1',size:4,grav:0});}}
-if(absDist>80){enemy.vx=enemy.speed*0.5*enemy.facing;if(enemy.state==='idle')enemy.state='run';}else{enemy.vx=0;if(enemy.state==='run')enemy.state='idle';if(Math.random()<0.06*ai){if(Math.random()>0.4)enemy.attack('punch');else enemy.attack('kick');}}}
-else{if(absDist>100){enemy.vx=enemy.speed*0.7*enemy.facing;if(enemy.state==='idle'||enemy.state==='block')enemy.state='run';}
-else if(absDist<60){if(Math.random()<0.1*ai){enemy.vx=-enemy.speed*0.5*enemy.facing;enemy.state='run';}else{enemy.vx=0;if(enemy.state==='run')enemy.state='idle';if(Math.random()<0.08*ai){if(Math.random()>0.3)enemy.attack('punch');else enemy.attack('kick');}}}
-else{enemy.vx=0;if(enemy.state==='run')enemy.state='idle';if(Math.random()<0.06*ai){if(Math.random()>0.4)enemy.attack('punch');else enemy.attack('kick');}
-if(player.state==='punch'||player.state==='kick'||player.state==='uppercut'){if(Math.random()<0.4*ai)enemy.state='block';}else{if(enemy.state==='block'&&Math.random()<0.15)enemy.state='idle';}
-if(Math.random()<0.02*ai&&enemy.onGround)enemy.jump();}}
-if(enemy.isBoss&&enemy.phase===2&&Math.random()<0.03&&enemy.teleportCooldown<=0){enemy.x=player.x+(Math.random()>0.5?150:-150);enemy.x=Math.max(0,Math.min(W-enemy.w,enemy.x));enemy.teleportCooldown=4;}
-if(ultCharge>=100&&enemy.ultCooldown<=0&&Math.random()<0.01*ai){enemy.ult();}
-if(specialCharge>=100&&enemy.specialCooldown<=0&&Math.random()<0.008*ai){enemy.special();}}
-function checkCollisions(){if(!roundActive)return;var pairs=[[player,enemy],[enemy,player]];pairs.forEach(function(pair){var att=pair[0];var def=pair[1];if(att.state==='punch'||att.state==='kick'||att.state==='uppercut'){if(att.timer>0.1&&att.timer<0.3){var range=85;var dmg=7;if(att.state==='kick'){range=100;dmg=14;}else if(att.state==='uppercut'){range=70;dmg=12;}
+function updateEnemyAI(e,dt){if(e.state==='dead'||e.state==='hit'||!roundActive)return;var dist=player.x-e.x;var absDist=Math.abs(dist);e.facing=dist>0?1:-1;var ai=e.aiLevel*(0.8+settings.difficulty*0.2);
+if(e.style==='zombie'){if(absDist>60){e.vx=e.speed*0.6*e.facing;if(e.state==='idle')e.state='run';}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.06*ai)e.attack('punch');}}
+else if(e.style==='ranged'){if(absDist>150){e.vx=e.speed*0.5*e.facing;if(e.state==='idle')e.state='run';}else if(absDist<100){e.vx=-e.speed*0.6*e.facing;if(e.state==='idle')e.state='run';}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.05*ai){for(var i=0;i<3;i++){particles.push({x:e.x+e.w/2,y:e.y-60,vx:e.facing*(200+Math.random()*100),vy:(Math.random()-0.5)*50,life:0.6,color:'#ff8c00',size:4,grav:100});}var dmg=10;if(player.state==='block')dmg*=0.15;player.hp-=dmg;updateHP();if(player.hp<=0){player.hp=0;player.state='dead';player.vy=-350;player.onGround=false;screenShake=25;slowMo=0.2;slowMoTimer=1.5;playSound('ko');checkWin();}}}}
+else if(e.style==='teleport'){if(e.teleportCooldown<=0&&Math.random()<0.02*ai&&absDist<200){e.x=player.x+(Math.random()>0.5?120:-120);e.x=Math.max(0,Math.min(W-e.w,e.x));e.teleportCooldown=3;for(var i=0;i<15;i++){particles.push({x:e.x+e.w/2,y:e.y-50,vx:(Math.random()-0.5)*100,vy:(Math.random()-0.5)*100,life:0.5,color:'#00ced1',size:4,grav:0});}}
+if(absDist>80){e.vx=e.speed*0.5*e.facing;if(e.state==='idle')e.state='run';}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.06*ai){if(Math.random()>0.4)e.attack('punch');else e.attack('kick');}}}
+else{if(absDist>100){e.vx=e.speed*0.7*e.facing;if(e.state==='idle'||e.state==='block')e.state='run';}
+else if(absDist<60){if(Math.random()<0.1*ai){e.vx=-e.speed*0.5*e.facing;e.state='run';}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.08*ai){if(Math.random()>0.3)e.attack('punch');else e.attack('kick');}}}
+else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.06*ai){if(Math.random()>0.4)e.attack('punch');else e.attack('kick');}
+if(player.state==='punch'||player.state==='kick'||player.state==='uppercut'){if(Math.random()<0.4*ai)e.state='block';}else{if(e.state==='block'&&Math.random()<0.15)e.state='idle';}
+if(Math.random()<0.02*ai&&e.onGround)e.jump();}}
+if(e.isBoss&&e.phase===2&&Math.random()<0.03&&e.teleportCooldown<=0){e.x=player.x+(Math.random()>0.5?150:-150);e.x=Math.max(0,Math.min(W-e.w,e.x));e.teleportCooldown=4;}
+if(e.charId!=='zombie'){
+if(enemyUltCharge>=100&&e.ultCooldown<=0&&Math.random()<0.01*ai){enemyUltCharge=0;e.ult();}
+if(enemySpecialCharge>=100&&e.specialCooldown<=0&&Math.random()<0.008*ai){enemySpecialCharge=0;e.special();}}}
+function processAttack(att,def){if(def.state==='dead')return;
+if(att.state==='punch'||att.state==='kick'||att.state==='uppercut'){if(att.timer>0.1&&att.timer<0.3){var range=85;var dmg=7;if(att.state==='kick'){range=100;dmg=14;}else if(att.state==='uppercut'){range=70;dmg=12;}
 if(att.isPlayer&&att.charId==='blue'&&att.comboHits>=2){dmg*=3;att.comboHits=0;}
 var isFinisher=att.isPlayer&&def.hp>0&&def.hp/def.maxHp<0.2;
 if(isFinisher){dmg*=5;screenShake=25;slowMo=0.3;slowMoTimer=1;playSound('finisher');stats.finishers=(stats.finishers||0)+1;checkAchievements();for(var i=0;i<30;i++){particles.push({x:def.x+def.w/2,y:def.y-50,vx:(Math.random()-0.5)*300,vy:(Math.random()-0.5)*300,life:1,color:'#ff0066',size:6,grav:200});}}
 var hitSide=(att.facing===1&&def.x>att.x)||(att.facing===-1&&def.x<att.x);if(hitSide&&Math.abs(att.x-def.x)<range&&Math.abs((att.y-50)-(def.y-50))<80){if(!att.hasHitThisSwing){def.takeDamage(dmg*att.dmgMult,att,false,isFinisher);att.hasHitThisSwing=true;if(att.isPlayer){att.comboHits=(att.comboHits||0)+1;}if(att.isPlayer&&superCharge>=100){superCharge=0;updateSuperBar();slowMo=0.3;slowMoTimer=0.5;screenShake=30;}updateHP();checkWin();}}}else{att.hasHitThisSwing=false;}}
 else if(att.state==='ult'){if(att.timer>0.3&&att.timer<0.6){var ultRange=150;var ultDmg=50;var hitSide=(att.facing===1&&def.x>att.x)||(att.facing===-1&&def.x<att.x);if(hitSide&&Math.abs(att.x-def.x)<ultRange&&Math.abs((att.y-50)-(def.y-50))<100){if(!att.hasHitThisSwing){def.takeDamage(ultDmg*att.dmgMult,att,false,false);att.hasHitThisSwing=true;screenShake=40;slowMo=0.2;slowMoTimer=2;updateHP();checkWin();}}}else{att.hasHitThisSwing=false;}}
-else if(att.state==='special'){if(att.timer>0.2&&att.timer<0.5){var specRange=120;var specDmg=35;var ignoreBlock=(att.charId==='purple');var hitSide=(att.facing===1&&def.x>att.x)||(att.facing===-1&&def.x<att.x);if(hitSide&&Math.abs(att.x-def.x)<specRange&&Math.abs((att.y-50)-(def.y-50))<90){if(!att.hasHitThisSwing){def.takeDamage(specDmg*att.dmgMult,att,ignoreBlock,false);att.hasHitThisSwing=true;screenShake=25;slowMo=0.3;slowMoTimer=1;updateHP();checkWin();}}}else{att.hasHitThisSwing=false;}}});}
+else if(att.state==='special'){if(att.timer>0.2&&att.timer<0.5){var specRange=120;var specDmg=35;var ignoreBlock=(att.charId==='purple');var hitSide=(att.facing===1&&def.x>att.x)||(att.facing===-1&&def.x<att.x);if(hitSide&&Math.abs(att.x-def.x)<specRange&&Math.abs((att.y-50)-(def.y-50))<90){if(!att.hasHitThisSwing){def.takeDamage(specDmg*att.dmgMult,att,ignoreBlock,false);att.hasHitThisSwing=true;screenShake=25;slowMo=0.3;slowMoTimer=1;updateHP();checkWin();}}}else{att.hasHitThisSwing=false;}}}
+function checkCollisions(){if(!roundActive)return;
+if(currentMode==='survival'){survivalEnemies.forEach(function(z){if(z.state!=='dead'){processAttack(player,z);processAttack(z,player);}});}
+else{processAttack(player,enemy);processAttack(enemy,player);}}
 function updateParticles(dt){for(var i=particles.length-1;i>=0;i--){var p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.grav||200)*dt;p.life-=dt;if(p.life<=0)particles.splice(i,1);}}
 function drawParticles(){particles.forEach(function(p){ctx.globalAlpha=Math.max(0,p.life*2);ctx.fillStyle=p.color;ctx.fillRect(p.x-p.size/2,p.y-p.size/2,p.size,p.size);});ctx.globalAlpha=1.0;}
-function updateHP(){var p1=document.getElementById('p1-hp');var p2=document.getElementById('p2-hp');p1.style.width=(player.hp/player.maxHp*100)+'%';p2.style.width=(enemy.hp/enemy.maxHp*100)+'%';p1.classList.toggle('low',player.hp/player.maxHp<0.2);p2.classList.toggle('low',enemy.hp/enemy.maxHp<0.2);}
+function updateHP(){var p1=document.getElementById('p1-hp');var p2=document.getElementById('p2-hp');p1.style.width=(player.hp/player.maxHp*100)+'%';p1.classList.toggle('low',player.hp/player.maxHp<0.2);
+if(currentMode==='survival'){var target=null;var minD=999999;survivalEnemies.forEach(function(z){var d=Math.abs(z.x-player.x);if(z.state!=='dead'&&d<minD){minD=d;target=z;}});if(target){p2.style.width=(target.hp/target.maxHp*100)+'%';p2.classList.toggle('low',target.hp/target.maxHp<0.2);}else{p2.style.width='0%';}}
+else{p2.style.width=(enemy.hp/enemy.maxHp*100)+'%';p2.classList.toggle('low',enemy.hp/enemy.maxHp<0.2);}}
 function updateComboDisplay(){var el=document.getElementById('combo-display');var cnt=document.getElementById('combo-count');if(comboCount>=2){el.style.display='block';cnt.innerText=comboCount;}else{el.style.display='none';}}
 function updateSuperBar(){document.getElementById('super-bar').style.width=superCharge+'%';}
 function updateUltBar(){document.getElementById('ult-bar').style.width=ultCharge+'%';var ultBtn=document.getElementById('btn-ult');if(ultCharge>=100){ultBtn.classList.add('ready');}else{ultBtn.classList.remove('ready');}}
 function updateSpecialBar(){document.getElementById('special-bar').style.width=specialCharge+'%';var specBtn=document.getElementById('btn-special');if(specialCharge>=100){specBtn.classList.add('ready');}else{specBtn.classList.remove('ready');}}
 function updateTimer(){document.getElementById('timer').innerText=roundTimer===999?'INF':Math.ceil(roundTimer);}
-function checkWin(){if(player.hp<=0||enemy.hp<=0||(roundTimer<=0&&currentMode!=='survival'&&currentMode!=='boss'&&currentMode!=='training')){roundActive=false;stats.total++;
+function checkWin(){
+if(currentMode==='survival'){
+if(player.hp<=0){roundActive=false;stats.total++;stats.losses++;if(survivalWave>stats.survivalRecord)stats.survivalRecord=survivalWave;var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');txt.innerText='PORAZHENIE';txt.style.color='#ff3333';sub.innerText='Volna: '+survivalWave+' | Rekord: '+stats.survivalRecord;msg.onclick=function(){msg.onclick=null;toMenu();};saveProgress();checkAchievements();return;}
+var alive=survivalEnemies.filter(function(z){return z.state!=='dead';});
+if(alive.length===0&&roundActive){stats.wins++;stats.coins+=10+survivalWave*2;if(survivalWave>stats.survivalRecord)stats.survivalRecord=survivalWave;saveProgress();checkAchievements();if(survivalWave%5===0){showBoostChoice();}else{setTimeout(function(){startLevel();},1000);}}
+return;}
+if(player.hp<=0||enemy.hp<=0||(roundTimer<=0&&currentMode!=='boss'&&currentMode!=='training')){roundActive=false;stats.total++;
 var shieldActive=(stats.ownedBoosters||{}).shield>0;
 if(player.hp<=0&&shieldActive){stats.ownedBoosters.shield--;player.hp=player.maxHp*0.3;player.state='idle';roundActive=true;showModal('SCHIT!','Schit aktivirovan! HP vosstanovleno!');saveProgress();return;}
-if(currentMode==='survival'&&player.hp<=0){
-if(survivalWave>stats.survivalRecord){stats.survivalRecord=survivalWave;showModal('NOVYY REKORD!','Volna: '+survivalWave);}
-stats.coins+=survivalWave*5*(1+survivalKillStreak*0.1);
-setTimeout(function(){toMenu();},2000);
-return;
-}
 setTimeout(function(){var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');if(player.hp<=0){txt.innerText='PORAZHENIE';txt.style.color='#ff3333';sub.innerText='Najmi OK';stats.losses++;msg.onclick=function(){msg.onclick=null;toMenu();};}else{handleVictory('POBEDA!');}saveProgress();checkAchievements();},1500);}}
 function handleVictory(text){stats.wins++;var coinsEarned=30+currentLevel*10;if((stats.ownedBoosters||{}).double_coins>0){coinsEarned*=2;stats.ownedBoosters.double_coins--;}stats.coins+=coinsEarned;
 if(currentMode==='tower'){if(currentLevel+1>=LEVELS.length){stats.levelsCleared=Math.max(stats.levelsCleared,6);var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');txt.innerText='BASHNYA PROYDENA!';txt.style.color='#ffcc00';sub.innerText='Najmi OK';msg.onclick=function(){msg.onclick=null;toMenu();};}else{var msg2=document.getElementById('message');var txt2=document.getElementById('msg-text');var sub2=document.getElementById('msg-sub');msg2.style.display='block';msg2.classList.add('show');txt2.innerText=text;txt2.style.color='#4cd137';sub2.innerText='Sleduyushiy...';setTimeout(function(){currentLevel++;msg2.style.display='none';msg2.classList.remove('show');startLevel();},2000);}}
@@ -618,52 +573,16 @@ ctx.strokeStyle='rgba(255,255,255,0.1)';ctx.lineWidth=1;for(var i=0;i<W;i+=60){c
 function gameLoop(timestamp){if(!isPlaying)return;
 if(isPaused){requestAnimationFrame(gameLoop);return;}
 var rawDt=(timestamp-lastTime)/1000;lastTime=timestamp;if(slowMoTimer>0){slowMoTimer-=rawDt;if(slowMoTimer<=0)slowMo=1;}var dt=Math.min(0.05,rawDt)*slowMo;
-if(currentMode==='survival'&&survivalEnemies.length===0&&roundActive){
-var waveNum=survivalWave;
-var zombieCount=2+Math.floor(waveNum/2);
-for(var i=0;i<zombieCount;i++){
-var zx=W*0.7+i*60;
-var zombieHp=80+waveNum*15;
-var zombieDmg=0.8+waveNum*0.1;
-var zombieSpeed=150+waveNum*5;
-survivalEnemies.push(new Fighter(zx,'#556b2f','ZOMBI',false,zombieHp,zombieSpeed,zombieDmg,'zombie'));
-survivalEnemies[survivalEnemies.length-1].aiLevel=0.5;
-survivalEnemies[survivalEnemies.length-1].style='zombie';
-survivalEnemies[survivalEnemies.length-1].y=GROUND_Y;
-}
-}
 if(roundActive&&currentMode!=='survival'&&currentMode!=='boss'&&currentMode!=='training'){roundTimerAccum+=rawDt;if(roundTimerAccum>=1){roundTimerAccum-=1;roundTimer--;updateTimer();if(roundTimer<=0)checkWin();}}
 if(comboTimer>0){comboTimer-=rawDt;if(comboTimer<=0){comboCount=0;updateComboDisplay();}}
-if(player.state!=='hit'&&player.state!=='dead'&&player.state!=='punch'&&player.state!=='kick'&&player.state!=='uppercut'&&player.state!=='dash'&&player.state!=='ult'&&player.state!=='special'&&roundActive){if(keys.left){player.vx=-player.speed;if(player.state!=='block')player.state='run';}else if(keys.right){player.vx=player.speed;if(player.state!=='block')player.state='run';}else{player.vx=0;if(player.state==='run')player.state=player.onGround?'idle':'jump';}if(player.state!=='block')player.facing=(enemy.x>player.x)?1:-1;}
-if(currentMode==='survival'){
-for(var i=survivalEnemies.length-1;i>=0;i--){
-var z=survivalEnemies[i];
-if(z.state!=='dead'){
-updateAI.call({enemy:z,player:player},dt);
-z.update(dt);
-}
-}
-for(var i=survivalEnemies.length-1;i>=0;i--){
-var z=survivalEnemies[i];
-if(z.state==='dead'){
-survivalEnemies.splice(i,1);
-survivalKillStreak++;
-stats.coins+=5*(1+survivalKillStreak*0.1);
-}
-}
-if(survivalEnemies.length===0&&roundActive){
-survivalKillStreak=0;
-setTimeout(function(){startLevel();},1000);
-}
-}
-else{updateAI(dt);player.update(dt);enemy.update(dt);}
+if(player.state!=='hit'&&player.state!=='dead'&&player.state!=='punch'&&player.state!=='kick'&&player.state!=='uppercut'&&player.state!=='dash'&&player.state!=='ult'&&player.state!=='special'&&roundActive){if(keys.left){player.vx=-player.speed;if(player.state!=='block')player.state='run';}else if(keys.right){player.vx=player.speed;if(player.state!=='block')player.state='run';}else{player.vx=0;if(player.state==='run')player.state=player.onGround?'idle':'jump';}if(player.state!=='block')player.facing=(player.x<nearestEnemyX())?1:-1;}
+if(currentMode==='survival'){survivalEnemies.forEach(function(z){updateEnemyAI(z,dt);z.update(dt);});player.update(dt);}
+else{updateEnemyAI(enemy,dt);enemy.update(dt);player.update(dt);}
 updateParticles(dt);checkCollisions();ctx.save();if(screenShake>0){var sx=(Math.random()-0.5)*screenShake;var sy=(Math.random()-0.5)*screenShake;ctx.translate(sx,sy);screenShake*=0.85;if(screenShake<0.5)screenShake=0;}drawBackground();drawParticles();
-if(currentMode==='survival'){
-player.draw(ctx);
-survivalEnemies.forEach(function(z){z.draw(ctx);});
-}
+if(currentMode==='survival'){player.draw(ctx);survivalEnemies.forEach(function(z){z.draw(ctx);});}
 else{if(player.y<enemy.y){player.draw(ctx);enemy.draw(ctx);}else{enemy.draw(ctx);player.draw(ctx);}}
 ctx.restore();requestAnimationFrame(gameLoop);}
+function nearestEnemyX(){if(currentMode==='survival'){var best=999999,bx=player.x;survivalEnemies.forEach(function(z){if(z.state!=='dead'){var d=Math.abs(z.x-player.x);if(d<best){best=d;bx=z.x;}}});return bx;}return enemy.x;}
 window.addEventListener('resize',resize);window.addEventListener('orientationchange',function(){setTimeout(resize,200);});document.getElementById('tut-prev').disabled=true;
 if('serviceWorker' in navigator){
   var swReg=null;
@@ -680,9 +599,7 @@ if('serviceWorker' in navigator){
       });
     });
     setInterval(function(){
-      if(swReg){
-        swReg.update().catch(function(){});
-      }
+      if(swReg){swReg.update().catch(function(){});}
     }, 30000);
   }).catch(function(){});
   window.addEventListener('load', function(){
