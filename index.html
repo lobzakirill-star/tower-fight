@@ -444,6 +444,11 @@ function closeModal(){document.getElementById('modal').classList.remove('active'
 function togglePause(){if(!isPlaying)return;isPaused=!isPaused;document.getElementById('pause-overlay').classList.toggle('active',isPaused);playSound('pause');}
 function restartFight(){isPaused=false;document.getElementById('pause-overlay').classList.remove('active');if(currentMode==='survival'){survivalWave=0;survivalBoosts=[];}startLevel();}
 function toMenuFromPause(){isPaused=false;isPlaying=false;document.getElementById('pause-overlay').classList.remove('active');document.getElementById('game-container').classList.remove('active');document.getElementById('wave-display').style.display='none';showScreen('main-menu');}
+// ===== МУЛЬТИПЛЕЕР С СИНХРОНИЗАЦИЕЙ =====
+var selectedChar=null,selectedChar2=null,selectedLoc=null;
+var isHost=false,isClient=false,peer=null,conn=null,multiplayerMode=false;
+var playerReady=false,opponentReady=false;
+
 function createRoom(){
   var shortCode='';
   var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -451,28 +456,235 @@ function createRoom(){
   var peerId='tf-'+shortCode;
   if(!peer){
     peer=new Peer(peerId);
-    peer.on('open',function(id){showRoomCode(shortCode);});
+    peer.on('open',function(id){
+      showRoomCode(shortCode);
+    });
     peer.on('error',function(err){
       if(err.type==='unavailable-id'){createRoom();}
       else{showModal('❌ ОШИБКА','Не удалось создать комнату');}
     });
   }else{showRoomCode(shortCode);}
 }
-function showRoomCode(code){document.getElementById('room-info').style.display='block';document.getElementById('room-code-display').innerText=code;document.getElementById('connection-status').innerText='Ожидание игрока...';isHost=true;peer.on('connection',function(c){conn=c;conn.on('open',function(){document.getElementById('connection-status').innerText='✅ Игрок подключён!';setTimeout(function(){showScreen('char-select');},1000);});conn.on('data',function(data){handleData(data);});});}
-function cancelRoom(){document.getElementById('room-info').style.display='none';if(peer){peer.destroy();peer=null;}isHost=false;}
-function showJoinRoom(){document.getElementById('join-info').style.display='block';}
-function cancelJoin(){document.getElementById('join-info').style.display='none';}
-function joinRoom(){var code=document.getElementById('room-code-input').value.trim().toUpperCase();if(code.length<5){showModal('❌ ОШИБКА','Введи 5 символов!');return;}if(!peer){peer=new Peer();peer.on('open',function(){connectToRoom(code);});peer.on('error',function(err){showModal('❌ ОШИБКА','Ошибка: '+err.type);});}else{connectToRoom(code);}}
+
+function showRoomCode(code){
+  document.getElementById('room-info').style.display='block';
+  document.getElementById('room-code-display').innerText=code;
+  document.getElementById('connection-status').innerText='Ожидание игрока...';
+  isHost=true;
+  multiplayerMode=true;
+  selectedChar=null;
+  selectedChar2=null;
+  selectedLoc=null;
+  playerReady=false;
+  opponentReady=false;
+  
+  peer.on('connection',function(c){
+    conn=c;
+    conn.on('open',function(){
+      document.getElementById('connection-status').innerText='✅ Игрок подключён!';
+      setTimeout(function(){showScreen('char-select');},1000);
+    });
+    conn.on('data',function(data){handleData(data);});
+    conn.on('close',function(){
+      showModal('⚠️ ВНИМАНИЕ','Игрок отключился');
+      toMenu();
+    });
+  });
+}
+
+function cancelRoom(){
+  document.getElementById('room-info').style.display='none';
+  if(peer){peer.destroy();peer=null;}
+  isHost=false;
+  multiplayerMode=false;
+  selectedChar=null;
+  selectedChar2=null;
+}
+
+function showJoinRoom(){
+  document.getElementById('join-info').style.display='block';
+}
+
+function cancelJoin(){
+  document.getElementById('join-info').style.display='none';
+}
+
+function joinRoom(){
+  var code=document.getElementById('room-code-input').value.trim().toUpperCase();
+  if(code.length<5){showModal('❌ ОШИБКА','Введи 5 символов!');return;}
+  if(!peer){
+    peer=new Peer();
+    peer.on('open',function(){connectToRoom(code);});
+    peer.on('error',function(err){showModal('❌ ОШИБКА','Ошибка: '+err.type);});
+  }else{connectToRoom(code);}
+}
+
 function connectToRoom(code){
   var fullId='tf-'+code.toUpperCase();
   conn=peer.connect(fullId);
-  conn.on('open',function(){isClient=true;document.getElementById('join-info').style.display='none';showScreen('char-select');});
+  conn.on('open',function(){
+    isClient=true;
+    multiplayerMode=true;
+    selectedChar=null;
+    selectedChar2=null;
+    selectedLoc=null;
+    playerReady=false;
+    opponentReady=false;
+    document.getElementById('join-info').style.display='none';
+    showScreen('char-select');
+  });
   conn.on('data',function(data){handleData(data);});
   conn.on('error',function(err){showModal('❌ ОШИБКА','Ошибка соединения. Проверь код!');});
+  conn.on('close',function(){
+    showModal('⚠️ ВНИМАНИЕ','Соединение разорвано');
+    toMenu();
+  });
 }
-function handleData(data){if(data.type==='char_select'){if(isHost){if(!selectedChar)selectedChar=data.charId;else if(!selectedChar2)selectedChar2=data.charId;}else{selectedChar2=data.charId;}renderCharSelect();if(selectedChar&&selectedChar2)document.getElementById('to-loc-btn').disabled=false;}else if(data.type==='loc_select'){selectedLoc=data.locId;renderLocSelect();document.getElementById('start-fight-btn').disabled=false;}else if(data.type==='start_game'){startGame();}else if(data.type==='game_state'){updateGameState(data.state);}}
-function send(data){if(conn&&conn.open)conn.send(data);}
-function updateGameState(state){if(!player2)return;player2.x=state.x;player2.y=state.y;player2.hp=state.hp;player2.state=state.state;player2.facing=state.facing;}
+
+function handleData(data){
+  if(data.type==='char_select'){
+    if(isHost){
+      selectedChar2=data.charId;
+    }else{
+      selectedChar=data.charId;
+    }
+    opponentReady=true;
+    renderCharSelect();
+    checkBothReady();
+  }
+  else if(data.type==='loc_select'){
+    selectedLoc=data.locId;
+    renderLocSelect();
+    document.getElementById('start-fight-btn').disabled=false;
+  }
+  else if(data.type==='start_game'){
+    startGame();
+  }
+  else if(data.type==='game_state'){
+    updateGameState(data.state);
+  }
+}
+
+function send(data){
+  if(conn&&conn.open)conn.send(data);
+}
+
+function updateGameState(state){
+  if(!player2)return;
+  player2.x=state.x;
+  player2.y=state.y;
+  player2.hp=state.hp;
+  player2.state=state.state;
+  player2.facing=state.facing;
+}
+
+function checkBothReady(){
+  if(playerReady&&opponentReady){
+    setTimeout(function(){showScreen('loc-select');},500);
+  }
+}
+
+function selectChar(c){
+  if(!c.unlocked){
+    if(stats.coins>=c.cost){
+      if(confirm('Купить '+c.name+' за '+c.cost+' монет?')){
+        stats.coins-=c.cost;
+        c.unlocked=true;
+        saveProgress();
+        playSound('super');
+        showModal('🎉 КУПЛЕНО!',c.name+' доступен! Осталось: '+stats.coins);
+        renderCharSelect();
+      }
+    }else{
+      showModal('❌ НЕ ХВАТАЕТ','Нужно '+c.cost+' монет. У тебя: '+stats.coins);
+    }
+    return;
+  }
+  
+  if(multiplayerMode){
+    if(!selectedChar){
+      selectedChar=c.id;
+      playerReady=true;
+      send({type:'char_select',charId:c.id});
+      renderCharSelect();
+      document.getElementById('char-select-title').innerText='✅ ВЫБРАЛ! ЖДЁМ СОПЕРНИКА...';
+    }
+  }else{
+    selectedChar=c.id;
+    renderCharSelect();
+    document.getElementById('to-loc-btn').disabled=false;
+  }
+  playSound('click');
+}
+
+function selectLoc(l){
+  selectedLoc=l.id;
+  if(multiplayerMode){
+    send({type:'loc_select',locId:l.id});
+    renderLocSelect();
+    document.getElementById('start-fight-btn').disabled=false;
+    document.getElementById('start-fight-btn').innerText='⏳ ЖДЁМ СОПЕРНИКА...';
+    document.getElementById('start-fight-btn').disabled=true;
+    setTimeout(function(){
+      document.getElementById('start-fight-btn').disabled=false;
+      document.getElementById('start-fight-btn').innerText='В БОЙ!';
+    },1000);
+  }else{
+    renderLocSelect();
+    document.getElementById('start-fight-btn').disabled=false;
+  }
+  playSound('click');
+}
+
+function confirmStartFight(){
+  if(!selectedChar||!selectedLoc){
+    showModal('❌ ОШИБКА','Выбери бойца и арену!');
+    return;
+  }
+  if(multiplayerMode&&!selectedChar2){
+    showModal('❌ ОШИБКА','Соперник ещё не выбрал бойца!');
+    return;
+  }
+  if(multiplayerMode)send({type:'start_game'});
+  startGame();
+}
+
+function backFromCharSelect(){
+  if(multiplayerMode){
+    showScreen('multiplayer');
+  }else{
+    showScreen('modes');
+  }
+}
+
+function startMode(mode){
+  currentMode=mode;
+  multiplayerMode=false;
+  selectedChar=null;
+  selectedChar2=null;
+  selectedLoc=null;
+  playerReady=false;
+  opponentReady=false;
+  
+  if(mode==='training'){
+    selectedChar=selectedChar||'custom';
+    selectedLoc=selectedLoc||'arena';
+    startGame();
+  }else if(mode==='survival'){
+    selectedChar=selectedChar||'custom';
+    selectedLoc=selectedLoc||'arena';
+    survivalWave=0;
+    survivalBoosts=[];
+    startGame();
+  }else if(mode==='boss'){
+    selectedChar=selectedChar||'custom';
+    selectedLoc=selectedLoc||'arena';
+    currentLevel=0;
+    startGame();
+  }else{
+    showScreen('char-select');
+  }
+}
 function backFromCharSelect(){if(multiplayerMode){showScreen('multiplayer');}else{showScreen('modes');}}
 function startMode(mode){currentMode=mode;multiplayerMode=false;if(mode==='training'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';startGame();}else if(mode==='survival'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';survivalWave=0;survivalBoosts=[];startGame();}else if(mode==='boss'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';currentLevel=0;startGame();}else{showScreen('char-select');}}
 function confirmStartFight(){if(!selectedChar||!selectedLoc){showModal('❌ ОШИБКА','Выбери бойца и арену!');return;}if(multiplayerMode&&!selectedChar2){showModal('❌ ОШИБКА','Игрок 2 должен выбрать бойца!');return;}if(multiplayerMode)send({type:'start_game'});startGame();}
