@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>TOWER FIGHT</title>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,8 +14,8 @@
 <link rel="icon" href="icon.png" type="image/png">
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;background:#000;overflow:hidden;position:fixed;top:0;left:0;font-family:'Arial Black',Arial,sans-serif;color:#fff}
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;position:fixed;top:0;left:0;right:0;bottom:0;font-family:'Arial Black',Arial,sans-serif;color:#fff;touch-action:none;-webkit-touch-callout:none}
 .screen{position:fixed;top:0;left:0;width:100%;height:100%;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px;overflow-y:auto}
 .screen.active{display:flex}
 .animated-bg{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#1a0033 0%,#0f0f2e 50%,#2e001a 100%);z-index:0}
@@ -88,7 +88,7 @@ input[type="range"]{width:100px;height:6px;background:#333;border-radius:3px}
 .tutorial-title{color:#ffcc00;font-size:20px;margin-bottom:12px;text-align:center}
 .tutorial-text{color:#fff;font-size:14px;line-height:1.5;margin-bottom:15px}
 .tutorial-nav{display:flex;justify-content:space-between;margin-top:15px}
-#game-container{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000}
+#game-container{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);box-sizing:border-box}
 #game-container.active{display:block}
 #ui-wrap{position:absolute;top:0;left:0;width:100%;height:100%}
 canvas{display:block;width:100%;height:100%}
@@ -104,7 +104,7 @@ canvas{display:block;width:100%;height:100%}
 #level-display{position:absolute;top:32px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;z-index:10;text-shadow:2px 2px 0 #000;letter-spacing:2px}
 #wave-display{position:absolute;top:50px;left:50%;transform:translateX(-50%);color:#ff0066;font-size:14px;font-weight:bold;z-index:10;text-shadow:2px 2px 0 #000;display:none}
 #combo-display{position:absolute;top:55px;left:50%;transform:translateX(-50%);color:#ffcc00;font-size:24px;font-weight:bold;text-shadow:3px 3px 0 #000,0 0 15px #ff6600;z-index:10;display:none}
-.game-btn{position:absolute;width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,0.9);color:white;font-size:28px;display:flex;justify-content:center;align-items:center;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 12px rgba(0,0,0,0.5),0 0 15px rgba(255,255,255,0.2);backdrop-filter:blur(4px);z-index:20;user-select:none}
+.game-btn{position:absolute;width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,0.9);color:white;font-size:28px;display:flex;justify-content:center;align-items:center;cursor:pointer;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;box-shadow:0 4px 12px rgba(0,0,0,0.5),0 0 15px rgba(255,255,255,0.2);backdrop-filter:blur(4px);z-index:20}
 .game-btn:active{transform:scale(0.9)}
 .game-btn.btn-punch{background:rgba(255,50,50,0.7);border-color:#ff5555}
 .game-btn.btn-kick{background:rgba(50,150,255,0.7);border-color:#55aaff}
@@ -449,250 +449,33 @@ function showBoostChoice(){var overlay=document.getElementById('boost-select-ove
 function Fighter(x,color,name,isPlayer,hp,speed,dmg,charId,skin){this.x=x;this.y=0;this.w=50;this.h=100;this.color=color;this.name=name;this.isPlayer=isPlayer;this.charId=charId||'enemy';this.hp=hp;this.maxHp=hp;this.vx=0;this.vy=0;this.speed=speed;this.jumpForce=-580;this.gravity=1500;this.onGround=true;this.facing=isPlayer?1:-1;this.state='idle';this.timer=0;this.hasHitThisSwing=false;this.animTime=0;this.dmgMult=dmg;this.aiLevel=0.5;this.hitStun=0;this.style='aggressive';this.isBoss=false;this.phase=1;this.dashCooldown=0;this.breathOffset=0;this.ultCooldown=0;this.specialCooldown=0;this.comboHits=0;this.teleportCooldown=0;this.regenTimer=0;this.regenRate=0;this.critChance=0;this.cooldownMult=1;this.hat='';this.glowIntensity=0;this.rageMode=false;this.rageTimer=0;this.skin=skin||null;this.skinEffect=skin?skin.effect:null;}
 Fighter.prototype.getBerserkMultiplier=function(){if(this.charId!=='brown')return{dmg:1,def:0};var hpPercent=this.hp/this.maxHp;var missingHP=1-hpPercent;var dmgMult=1+missingHP*2.5;var defMult=missingHP*0.7;return{dmg:dmgMult,def:defMult};};
 Fighter.prototype.jump=function(){if(this.onGround&&(this.state==='idle'||this.state==='run')){this.vy=this.jumpForce;this.onGround=false;this.state='jump';for(var i=0;i<8;i++){particles.push({x:this.x+this.w/2,y:this.y,vx:(Math.random()-0.5)*120,vy:Math.random()*60,life:0.5,color:'#aaa',size:5,grav:200,glow:true});}}};
-Fighter.prototype.dash=function(dir){if(this.dashCooldown>0||this.state==='hit'||this.state==='dead')return;this.vx=dir*this.speed*3.0;this.dashCooldown=1.2;this.state='dash';this.timer=0.2;playSound('dash');for(var i=0;i<12;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:-dir*Math.random()*120,vy:(Math.random()-0.5)*60,life:0.5,color:'#66ccff',size:5,grav:0,glow:true});}};
+Fighter.prototype.dash=function(dir){if(this.dashCooldown>0||this.state==='hit'||this.state==='dead')return;this.vx=dir*this.speed*3.0;this.dashCooldown=1.2;this.state='dash';this.timer=0.2;if(this.isPlayer){keys.left=false;keys.right=false;}playSound('dash');for(var i=0;i<12;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:-dir*Math.random()*120,vy:(Math.random()-0.5)*60,life:0.5,color:'#66ccff',size:5,grav:0,glow:true});}};
 Fighter.prototype.ult=function(){if((this.isPlayer?ultCharge<MAX_CHARGE:enemyUltCharge<MAX_CHARGE)||this.ultCooldown>0||this.state==='dead')return;if(this.isPlayer){ultCharge=0;}else{enemyUltCharge=0;}this.ultCooldown=5*this.cooldownMult;this.state='ult';this.timer=0.8;playSound('ult');screenShake=20;slowMo=0.3;slowMoTimer=1;this.glowIntensity=1;for(var i=0;i<40;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:this.facing*(Math.random()*250+100),vy:(Math.random()-0.5)*250,life:1.2,color:'#ff0066',size:7,grav:100,glow:true});}updateChargeIndicators();};
 Fighter.prototype.special=function(){if((this.isPlayer?superCharge<MAX_CHARGE:enemySpecialCharge<MAX_CHARGE)||this.specialCooldown>0||this.state==='dead')return;if(this.isPlayer){superCharge=0;}else{enemySpecialCharge=0;}this.specialCooldown=8*this.cooldownMult;this.state='special';this.timer=0.6;playSound('special');if(this.isPlayer){specialsUsed++;stats.specialsUsed=(stats.specialsUsed||0)+1;checkAchievements();}if(this.charId==='custom'){for(var i=0;i<50;i++){var angle=(Math.PI*2/50)*i;particles.push({x:this.x+this.w/2,y:this.y-50,vx:Math.cos(angle)*250,vy:Math.sin(angle)*250,life:1.2,color:'#ff0066',size:9,grav:0,glow:true});}screenShake=30;slowMo=0.2;slowMoTimer=1.5;}else if(this.charId==='blue'){this.comboHits=2;}else if(this.charId==='red'){var target=this.isPlayer?(multiplayerMode?player2:enemy):player;this.x=target.x+(target.facing===1?-60:60);this.y=target.y;for(var i=0;i<25;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:(Math.random()-0.5)*180,vy:(Math.random()-0.5)*180,life:0.7,color:'#e74c3c',size:6,grav:0,glow:true});}}else if(this.charId==='green'){screenShake=25;slowMo=0.4;slowMoTimer=1;for(var i=0;i<30;i++){particles.push({x:this.x+this.w/2,y:this.y,vx:(Math.random()-0.5)*120,vy:-Math.random()*180,life:0.9,color:'#8B4513',size:7,grav:300,glow:true});}}else if(this.charId==='purple'){for(var i=0;i<20;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:this.facing*(Math.random()*120+60),vy:(Math.random()-0.5)*60,life:0.6,color:'#9b59b6',size:5,grav:0,glow:true});}}else if(this.charId==='gold'){this.hp=Math.min(this.maxHp,this.hp+30);updateHP();for(var i=0;i<25;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:(Math.random()-0.5)*120,vy:-Math.random()*120,life:0.9,color:'#ffcc00',size:6,grav:50,glow:true});}}else if(this.charId==='orange'){for(var i=0;i<10;i++){var angle=(Math.PI/8)*(i-4.5);particles.push({x:this.x+this.w/2,y:this.y-60,vx:this.facing*(Math.cos(angle)*350+120),vy:Math.sin(angle)*120-60,life:0.9,color:'#ff8c00',size:6,grav:150,glow:true});}screenShake=15;}else if(this.charId==='cyan'){var target=this.isPlayer?(multiplayerMode?player2:enemy):player;this.x=target.x+(target.facing===1?-80:80);this.y=target.y;for(var i=0;i<30;i++){var angle=(Math.PI*2/30)*i;particles.push({x:this.x+this.w/2,y:this.y-50,vx:Math.cos(angle)*180,vy:Math.sin(angle)*180,life:0.8,color:'#00ced1',size:6,grav:0,glow:true});}screenShake=20;slowMo=0.4;slowMoTimer=0.8;}else if(this.charId==='brown'){this.hp=Math.max(1,this.hp-this.maxHp*0.3);this.rageMode=true;this.rageTimer=5;updateHP();for(var i=0;i<30;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:(Math.random()-0.5)*200,vy:(Math.random()-0.5)*200,life:1,color:'#ff0000',size:6,grav:0,glow:true});}screenShake=20;}updateChargeIndicators();};
 Fighter.prototype.update=function(dt){if(this.state==='dead'){this.vy+=this.gravity*dt;this.y+=this.vy*dt;if(this.y>=GROUND_Y){this.y=GROUND_Y;this.vy=0;}return;}this.animTime+=dt;this.breathOffset=Math.sin(this.animTime*3)*2;if(this.glowIntensity>0)this.glowIntensity=Math.max(0,this.glowIntensity-dt*2);if(this.rageMode){this.rageTimer-=dt;if(this.rageTimer<=0)this.rageMode=false;}if(this.regenRate>0&&this.hp<this.maxHp){this.regenTimer+=dt;if(this.regenTimer>=1){this.regenTimer=0;this.hp=Math.min(this.maxHp,this.hp+this.regenRate);if(this.isPlayer)updateHP();}}if(this.hitStun>0){this.hitStun-=dt;return;}if(this.dashCooldown>0)this.dashCooldown-=dt;if(this.ultCooldown>0)this.ultCooldown-=dt;if(this.specialCooldown>0)this.specialCooldown-=dt;if(this.teleportCooldown>0)this.teleportCooldown-=dt;if(!this.onGround){this.vy+=this.gravity*dt;this.y+=this.vy*dt;if(this.y>=GROUND_Y){this.y=GROUND_Y;this.vy=0;this.onGround=true;if(this.state==='jump')this.state='idle';for(var i=0;i<5;i++){particles.push({x:this.x+this.w/2,y:this.y,vx:(Math.random()-0.5)*100,vy:-Math.random()*40,life:0.4,color:'#888',size:4,grav:200,glow:false});}}}this.timer-=dt;if(this.timer<=0&&(this.state==='punch'||this.state==='kick'||this.state==='uppercut'||this.state==='hit'||this.state==='dash'||this.state==='ult'||this.state==='special'))this.state=this.onGround?'idle':'jump';this.x+=this.vx*dt;if(this.state!=='dash')this.vx*=0.9;if(this.x<0){this.x=0;this.vx=0;}if(this.x>W-this.w){this.x=W-this.w;this.vx=0;}};
-
-// ===== УЛУЧШЕННАЯ ОТРИСОВКА ПЕРСОНАЖЕЙ =====
-Fighter.prototype.draw=function(c){
-  var drawX=this.x;
-  var baseY=this.y-this.h+this.breathOffset;
-  c.save();
-  if(this.facing===-1){c.translate(drawX+this.w,baseY);c.scale(-1,1);c.translate(-drawX,-baseY);}
-  
-  // Тень
-  var shadowScale=this.onGround?1:Math.max(0.3,1-(GROUND_Y-this.y)/300);
-  c.fillStyle='rgba(0,0,0,0.5)';c.shadowBlur=10;c.shadowColor='rgba(0,0,0,0.8)';
-  c.beginPath();c.ellipse(drawX+this.w/2,GROUND_Y+3,38*shadowScale,12*shadowScale,0,0,Math.PI*2);c.fill();c.shadowBlur=0;
-  
-  // Эффект скина (свечение/частицы)
-  if(this.skinEffect==='fire'){c.shadowBlur=20;c.shadowColor='#ff4500';}
-  else if(this.skinEffect==='ice'){c.shadowBlur=20;c.shadowColor='#00ccff';}
-  else if(this.skinEffect==='gold'){c.shadowBlur=20;c.shadowColor='#ffd700';}
-  else if(this.skinEffect==='radio'){c.shadowBlur=20;c.shadowColor='#39ff14';}
-  else if(this.skinEffect==='cosmic'){c.shadowBlur=20;c.shadowColor='#9400d3';}
-  else if(this.skinEffect==='rage'){c.shadowBlur=20;c.shadowColor='#ff0000';}
-  
-  // НОГИ (с коленями)
-  c.fillStyle='#1a1a1a';
-  var legOffset=this.state==='run'?Math.sin(this.animTime*15)*12:0;
-  if(this.state==='kick'&&this.onGround){
-    // Ударная нога
-    c.fillRect(drawX+10,this.y-40,14,40);
-    c.fillRect(drawX+40,this.y-35,60,18);
-    // Ботинок
-    c.fillStyle='#333';c.fillRect(drawX+95,this.y-37,10,22);
-  }else if(!this.onGround){
-    // В прыжке
-    c.fillRect(drawX+10,this.y-35,14,25);
-    c.fillRect(drawX+28,this.y-30,14,20);
-  }else{
-    // Обычные ноги
-    c.fillRect(drawX+10,this.y-40+legOffset,14,40-legOffset);
-    c.fillRect(drawX+28,this.y-40-legOffset,14,40+legOffset);
-    // Ботинки
-    c.fillStyle='#333';
-    c.fillRect(drawX+8,this.y-2,18,4);
-    c.fillRect(drawX+26,this.y-2,18,4);
-  }
-  
-  // ТЕЛО (с плечами и поясом)
-  var bodyGrad=c.createLinearGradient(drawX+5,this.y-90,drawX+5,this.y-35);
-  bodyGrad.addColorStop(0,this.color);
-  bodyGrad.addColorStop(1,this.darkenColor(this.color,40));
-  c.fillStyle=bodyGrad;
-  c.shadowBlur=15;c.shadowColor=this.color;
-  // Плечи (шире тела)
-  c.fillRect(drawX,this.y-90,50,15);
-  // Торс
-  c.fillRect(drawX+5,this.y-75,40,30);
-  c.shadowBlur=0;
-  c.strokeStyle='rgba(0,0,0,0.4)';c.lineWidth=2;c.strokeRect(drawX+5,this.y-90,40,55);
-  // Пояс
-  c.fillStyle='#222';c.fillRect(drawX+5,this.y-45,40,10);
-  // Пряжка
-  c.fillStyle='#ffcc00';c.shadowBlur=10;c.shadowColor='#ffcc00';c.fillRect(drawX+22,this.y-47,6,14);c.shadowBlur=0;
-  
-  // РУКИ (с локтями и кистями)
-  c.fillStyle='#ffdbac';
-  if(this.state==='punch'){
-    var p=1-(this.timer/0.4);
-    var ext=Math.sin(p*Math.PI)*60;
-    // Рука бьёт
-    c.fillRect(drawX+40,this.y-85,ext,14);
-    // Кулак
-    c.fillStyle=this.color;c.shadowBlur=15;c.shadowColor=this.color;
-    c.fillRect(drawX+40+ext-5,this.y-88,22,24);c.shadowBlur=0;
-    c.strokeStyle='#000';c.lineWidth=1;c.strokeRect(drawX+40+ext-5,this.y-88,22,24);
-  }else if(this.state==='uppercut'){
-    var p2=1-(this.timer/0.45);
-    var ext2=Math.sin(p2*Math.PI)*55;
-    c.save();c.translate(drawX+40,this.y-85);c.rotate(-Math.PI/3);
-    c.fillRect(0,0,ext2,14);
-    c.fillStyle=this.color;c.shadowBlur=15;c.shadowColor=this.color;
-    c.fillRect(ext2-5,-5,22,24);c.shadowBlur=0;c.restore();
-  }else if(this.state==='ult'){
-    c.save();c.translate(drawX+40,this.y-85);c.rotate(-Math.PI/4);
-    var ultExt=Math.sin((1-this.timer/0.8)*Math.PI)*90;
-    c.fillRect(0,0,ultExt,22);
-    c.fillStyle='#ff0066';c.shadowBlur=25;c.shadowColor='#ff0066';
-    c.fillRect(ultExt-12,-12,35,45);c.shadowBlur=0;c.restore();
-    c.strokeStyle='rgba(255,0,102,0.9)';c.lineWidth=5;c.shadowBlur=20;c.shadowColor='#ff0066';
-    c.beginPath();c.arc(drawX+this.w/2,this.y-50,95,0,Math.PI*2);c.stroke();c.shadowBlur=0;
-  }else if(this.state==='special'){
-    var specColor=this.getSpecialColor();
-    c.save();c.translate(drawX+40,this.y-85);c.rotate(-Math.PI/6);
-    var specExt=Math.sin((1-this.timer/0.6)*Math.PI)*75;
-    c.fillRect(0,0,specExt,20);
-    c.fillStyle=specColor;c.shadowBlur=20;c.shadowColor=specColor;
-    c.fillRect(specExt-12,-10,28,40);c.shadowBlur=0;c.restore();
-    c.strokeStyle=specColor;c.lineWidth=4;c.shadowBlur=20;c.shadowColor=specColor;
-    c.beginPath();c.arc(drawX+this.w/2,this.y-50,80,0,Math.PI*2);c.stroke();c.shadowBlur=0;
-  }else if(this.state==='block'){
-    c.save();c.translate(drawX+35,this.y-80);c.rotate(-Math.PI/3);
-    c.fillRect(0,0,14,45);c.restore();
-    c.strokeStyle='rgba(100,255,150,0.8)';c.lineWidth=4;c.shadowBlur=15;c.shadowColor='rgba(100,255,150,0.8)';
-    c.beginPath();c.arc(drawX+30,this.y-70,32,-Math.PI/2,Math.PI/2);c.stroke();c.shadowBlur=0;
-  }else{
-    // Обычная рука
-    var armSwing=this.state==='run'?Math.sin(this.animTime*15)*14:0;
-    c.fillRect(drawX+35,this.y-85+armSwing,14,40);
-    // Кисть
-    c.fillStyle='#ffdbac';c.beginPath();c.arc(drawX+42,this.y-45+armSwing,7,0,Math.PI*2);c.fill();
-  }
-  
-  // ГОЛОВА (с лицом и волосами)
-  c.fillStyle='#ffdbac';
-  c.beginPath();c.arc(drawX+25,this.y-105,22,0,Math.PI*2);c.fill();
-  // Тень на лице
-  c.fillStyle='rgba(0,0,0,0.2)';c.beginPath();c.arc(drawX+25,this.y-100,22,0,Math.PI);c.fill();
-  // Волосы
-  c.fillStyle=this.color==='#e74c3c'?'#000':'#2c1810';
-  c.beginPath();c.arc(drawX+25,this.y-110,22,Math.PI,Math.PI*2);c.fill();
-  // Чёлка
-  c.fillRect(drawX+5,this.y-115,40,8);
-  c.fillRect(drawX+10,this.y-115,8,12);
-  c.fillRect(drawX+20,this.y-115,8,10);
-  
-  // ГЛАЗА (выразительные)
-  c.fillStyle='#fff';
-  c.fillRect(drawX+27,this.y-112,7,5);
-  c.fillRect(drawX+37,this.y-112,7,5);
-  // Зрачки
-  c.fillStyle='#000';
-  var blink=Math.sin(this.animTime*2)>0.95?0:3;
-  c.fillRect(drawX+30,this.y-111,4,blink);
-  c.fillRect(drawX+40,this.y-111,4,blink);
-  // Брови (злые)
-  c.strokeStyle='#000';c.lineWidth=3;
-  c.beginPath();c.moveTo(drawX+25,this.y-117);c.lineTo(drawX+34,this.y-114);c.stroke();
-  c.beginPath();c.moveTo(drawX+46,this.y-117);c.lineTo(drawX+37,this.y-114);c.stroke();
-  // Рот
-  c.strokeStyle='#000';c.lineWidth=2;c.beginPath();
-  if(this.state==='hit'||this.state==='dead')c.arc(drawX+33,this.y-95,5,0,Math.PI);
-  else if(this.state==='punch'||this.state==='kick'||this.state==='uppercut'||this.state==='ult'||this.state==='special'){
-    c.moveTo(drawX+28,this.y-95);c.lineTo(drawX+38,this.y-95);
-  }else{
-    c.moveTo(drawX+30,this.y-95);c.quadraticCurveTo(drawX+33,this.y-92,drawX+36,this.y-95);
-  }
-  c.stroke();
-  
-  // ШЛЯПА/ГОЛОВНОЙ УБОР
-  if(this.hat==='crown'){
-    c.fillStyle='#ffcc00';c.shadowBlur=15;c.shadowColor='#ffcc00';
-    c.fillRect(drawX+10,this.y-125,30,10);
-    c.fillRect(drawX+12,this.y-130,6,8);
-    c.fillRect(drawX+22,this.y-132,6,10);
-    c.fillRect(drawX+32,this.y-130,6,8);
-    // Камни на короне
-    c.fillStyle='#ff0066';c.beginPath();c.arc(drawX+15,this.y-127,2,0,Math.PI*2);c.fill();
-    c.fillStyle='#00ffcc';c.beginPath();c.arc(drawX+25,this.y-129,2,0,Math.PI*2);c.fill();
-    c.fillStyle='#ffcc00';c.beginPath();c.arc(drawX+35,this.y-127,2,0,Math.PI*2);c.fill();
-    c.shadowBlur=0;
-  }else if(this.hat==='bandana'){
-    c.fillStyle='#ff0000';c.fillRect(drawX+5,this.y-118,40,6);
-    // Развевающийся хвост
-    c.fillRect(drawX-10,this.y-115+Math.sin(this.animTime*5)*2,15,4);
-  }else if(this.hat==='mask'){
-    c.fillStyle='#000';c.fillRect(drawX+5,this.y-112,40,8);
-    c.fillStyle='#fff';c.fillRect(drawX+27,this.y-111,7,3);c.fillRect(drawX+37,this.y-111,7,3);
-  }else if(this.hat==='helm'){
-    c.fillStyle='#666';c.beginPath();c.arc(drawX+25,this.y-112,24,Math.PI,0);c.fill();
-    c.fillStyle='#888';c.fillRect(drawX+23,this.y-112,4,15);
-    // Рога
-    c.fillStyle='#444';
-    c.beginPath();c.moveTo(drawX+10,this.y-120);c.lineTo(drawX+5,this.y-140);c.lineTo(drawX+15,this.y-125);c.fill();
-    c.beginPath();c.moveTo(drawX+40,this.y-120);c.lineTo(drawX+45,this.y-140);c.lineTo(drawX+35,this.y-125);c.fill();
-  }else if(this.hat==='hood'){
-    c.fillStyle=this.color;c.beginPath();c.arc(drawX+25,this.y-108,26,Math.PI,0);c.fill();
-  }else if(this.hat==='wizard'){
-    c.fillStyle='#4a0080';c.beginPath();c.moveTo(drawX+25,this.y-140);c.lineTo(drawX+5,this.y-105);c.lineTo(drawX+45,this.y-105);c.closePath();c.fill();
-    c.fillStyle='#ffcc00';c.shadowBlur=10;c.shadowColor='#ffcc00';
-    c.beginPath();c.arc(drawX+25,this.y-130,3,0,Math.PI*2);c.fill();c.shadowBlur=0;
-  }else if(this.hat==='berserker'){
-    c.fillStyle='#4a0000';c.beginPath();c.arc(drawX+25,this.y-112,24,Math.PI,0);c.fill();
-    c.fillStyle='#2a0000';
-    c.beginPath();c.moveTo(drawX+10,this.y-120);c.lineTo(drawX+5,this.y-140);c.lineTo(drawX+15,this.y-125);c.fill();
-    c.beginPath();c.moveTo(drawX+40,this.y-120);c.lineTo(drawX+45,this.y-140);c.lineTo(drawX+35,this.y-125);c.fill();
-    // Красные глаза
-    c.fillStyle='#ff0000';c.shadowBlur=10;c.shadowColor='#ff0000';
-    c.fillRect(drawX+27,this.y-111,7,3);c.fillRect(drawX+37,this.y-111,7,3);c.shadowBlur=0;
-  }
-  
-  // Эффект ярости (Берсерк)
-  if(this.rageMode){
-    c.strokeStyle='rgba(255,0,0,'+(0.5+Math.sin(this.animTime*10)*0.3)+')';
-    c.lineWidth=4;c.shadowBlur=25;c.shadowColor='rgba(255,0,0,0.8)';
-    c.beginPath();c.arc(drawX+this.w/2,this.y-50,70,0,Math.PI*2);c.stroke();c.shadowBlur=0;
-  }
-  
-  // Эффект получения урона
-  if(this.state==='hit'){
-    c.globalAlpha=0.6;c.fillStyle='white';c.shadowBlur=20;c.shadowColor='white';
-    c.fillRect(drawX-10,this.y-this.h-10,this.w+20,this.h+20);c.shadowBlur=0;c.globalAlpha=1.0;
-  }
-  
-  // Босс фаза 2
-  if(this.isBoss&&this.phase===2){
-    c.strokeStyle='rgba(255,0,100,'+(0.6+Math.sin(this.animTime*8)*0.3)+')';
-    c.lineWidth=4;c.shadowBlur=20;c.shadowColor='rgba(255,0,100,0.8)';
-    c.beginPath();c.arc(drawX+this.w/2,this.y-50,70,0,Math.PI*2);c.stroke();c.shadowBlur=0;
-  }
-  
-  // Свечение при заряде
-  if(this.glowIntensity>0){
-    c.strokeStyle='rgba(255,255,0,'+this.glowIntensity+')';c.lineWidth=3;
-    c.shadowBlur=30;c.shadowColor='rgba(255,255,0,'+this.glowIntensity+')';
-    c.beginPath();c.arc(drawX+this.w/2,this.y-50,65,0,Math.PI*2);c.stroke();c.shadowBlur=0;
-  }
-  
-  // ИМБА аура
-  if(this.name==='IMBA'){
-    c.strokeStyle='rgba(255,0,102,0.7)';c.lineWidth=3;c.shadowBlur=20;c.shadowColor='rgba(255,0,102,0.8)';
-    c.beginPath();c.arc(drawX+this.w/2,this.y-50,75,0,Math.PI*2);c.stroke();
-    c.strokeStyle='rgba(255,204,0,0.5)';
-    c.beginPath();c.arc(drawX+this.w/2,this.y-50,85,0,Math.PI*2);c.stroke();c.shadowBlur=0;
-  }
-  
-  c.restore();
-};
-
+Fighter.prototype.draw=function(c){var drawX=this.x;var baseY=this.y-this.h+this.breathOffset;c.save();if(this.facing===-1){c.translate(drawX+this.w,baseY);c.scale(-1,1);c.translate(-drawX,-baseY);}var shadowScale=this.onGround?1:Math.max(0.3,1-(GROUND_Y-this.y)/300);c.fillStyle='rgba(0,0,0,0.5)';c.shadowBlur=10;c.shadowColor='rgba(0,0,0,0.8)';c.beginPath();c.ellipse(drawX+this.w/2,GROUND_Y+3,38*shadowScale,12*shadowScale,0,0,Math.PI*2);c.fill();c.shadowBlur=0;if(this.skinEffect==='fire'){c.shadowBlur=20;c.shadowColor='#ff4500';}else if(this.skinEffect==='ice'){c.shadowBlur=20;c.shadowColor='#00ccff';}else if(this.skinEffect==='gold'){c.shadowBlur=20;c.shadowColor='#ffd700';}else if(this.skinEffect==='radio'){c.shadowBlur=20;c.shadowColor='#39ff14';}else if(this.skinEffect==='cosmic'){c.shadowBlur=20;c.shadowColor='#9400d3';}else if(this.skinEffect==='rage'){c.shadowBlur=20;c.shadowColor='#ff0000';}c.fillStyle='#1a1a1a';var legOffset=this.state==='run'?Math.sin(this.animTime*15)*12:0;if(this.state==='kick'&&this.onGround){c.fillRect(drawX+10,this.y-40,14,40);c.fillRect(drawX+40,this.y-35,60,18);c.fillStyle='#333';c.fillRect(drawX+95,this.y-37,10,22);}else if(!this.onGround){c.fillRect(drawX+10,this.y-35,14,25);c.fillRect(drawX+28,this.y-30,14,20);}else{c.fillRect(drawX+10,this.y-40+legOffset,14,40-legOffset);c.fillRect(drawX+28,this.y-40-legOffset,14,40+legOffset);c.fillStyle='#333';c.fillRect(drawX+8,this.y-2,18,4);c.fillRect(drawX+26,this.y-2,18,4);}var bodyGrad=c.createLinearGradient(drawX+5,this.y-90,drawX+5,this.y-35);bodyGrad.addColorStop(0,this.color);bodyGrad.addColorStop(1,this.darkenColor(this.color,40));c.fillStyle=bodyGrad;c.shadowBlur=15;c.shadowColor=this.color;c.fillRect(drawX,this.y-90,50,15);c.fillRect(drawX+5,this.y-75,40,30);c.shadowBlur=0;c.strokeStyle='rgba(0,0,0,0.4)';c.lineWidth=2;c.strokeRect(drawX+5,this.y-90,40,55);c.fillStyle='#222';c.fillRect(drawX+5,this.y-45,40,10);c.fillStyle='#ffcc00';c.shadowBlur=10;c.shadowColor='#ffcc00';c.fillRect(drawX+22,this.y-47,6,14);c.shadowBlur=0;c.fillStyle='#ffdbac';if(this.state==='punch'){var p=1-(this.timer/0.4);var ext=Math.sin(p*Math.PI)*60;c.fillRect(drawX+40,this.y-85,ext,14);c.fillStyle=this.color;c.shadowBlur=15;c.shadowColor=this.color;c.fillRect(drawX+40+ext-5,this.y-88,22,24);c.shadowBlur=0;c.strokeStyle='#000';c.lineWidth=1;c.strokeRect(drawX+40+ext-5,this.y-88,22,24);}else if(this.state==='uppercut'){var p2=1-(this.timer/0.45);var ext2=Math.sin(p2*Math.PI)*55;c.save();c.translate(drawX+40,this.y-85);c.rotate(-Math.PI/3);c.fillRect(0,0,ext2,14);c.fillStyle=this.color;c.shadowBlur=15;c.shadowColor=this.color;c.fillRect(ext2-5,-5,22,24);c.shadowBlur=0;c.restore();}else if(this.state==='ult'){c.save();c.translate(drawX+40,this.y-85);c.rotate(-Math.PI/4);var ultExt=Math.sin((1-this.timer/0.8)*Math.PI)*90;c.fillRect(0,0,ultExt,22);c.fillStyle='#ff0066';c.shadowBlur=25;c.shadowColor='#ff0066';c.fillRect(ultExt-12,-12,35,45);c.shadowBlur=0;c.restore();c.strokeStyle='rgba(255,0,102,0.9)';c.lineWidth=5;c.shadowBlur=20;c.shadowColor='#ff0066';c.beginPath();c.arc(drawX+this.w/2,this.y-50,95,0,Math.PI*2);c.stroke();c.shadowBlur=0;}else if(this.state==='special'){var specColor=this.getSpecialColor();c.save();c.translate(drawX+40,this.y-85);c.rotate(-Math.PI/6);var specExt=Math.sin((1-this.timer/0.6)*Math.PI)*75;c.fillRect(0,0,specExt,20);c.fillStyle=specColor;c.shadowBlur=20;c.shadowColor=specColor;c.fillRect(specExt-12,-10,28,40);c.shadowBlur=0;c.restore();c.strokeStyle=specColor;c.lineWidth=4;c.shadowBlur=20;c.shadowColor=specColor;c.beginPath();c.arc(drawX+this.w/2,this.y-50,80,0,Math.PI*2);c.stroke();c.shadowBlur=0;}else if(this.state==='block'){c.save();c.translate(drawX+35,this.y-80);c.rotate(-Math.PI/3);c.fillRect(0,0,14,45);c.restore();c.strokeStyle='rgba(100,255,150,0.8)';c.lineWidth=4;c.shadowBlur=15;c.shadowColor='rgba(100,255,150,0.8)';c.beginPath();c.arc(drawX+30,this.y-70,32,-Math.PI/2,Math.PI/2);c.stroke();c.shadowBlur=0;}else{var armSwing=this.state==='run'?Math.sin(this.animTime*15)*14:0;c.fillRect(drawX+35,this.y-85+armSwing,14,40);c.fillStyle='#ffdbac';c.beginPath();c.arc(drawX+42,this.y-45+armSwing,7,0,Math.PI*2);c.fill();}c.fillStyle='#ffdbac';c.beginPath();c.arc(drawX+25,this.y-105,22,0,Math.PI*2);c.fill();c.fillStyle='rgba(0,0,0,0.2)';c.beginPath();c.arc(drawX+25,this.y-100,22,0,Math.PI);c.fill();c.fillStyle=this.color==='#e74c3c'?'#000':'#2c1810';c.beginPath();c.arc(drawX+25,this.y-110,22,Math.PI,Math.PI*2);c.fill();c.fillRect(drawX+5,this.y-115,40,8);c.fillRect(drawX+10,this.y-115,8,12);c.fillRect(drawX+20,this.y-115,8,10);c.fillStyle=this.color==='#27ae60'||this.color==='#556b2f'?'#ffcc00':(this.isBoss?'#ff0066':'red');c.shadowBlur=8;c.shadowColor=c.fillStyle;c.fillRect(drawX+5,this.y-115,40,6);c.shadowBlur=0;var tailWave=Math.sin(this.animTime*5)*3;c.fillRect(drawX-15,this.y-115+tailWave,20,6);c.fillStyle='#fff';c.fillRect(drawX+27,this.y-112,7,5);c.fillRect(drawX+37,this.y-112,7,5);c.fillStyle='#000';var blink=Math.sin(this.animTime*2)>0.95?0:3;c.fillRect(drawX+30,this.y-111,4,blink);c.fillRect(drawX+40,this.y-111,4,blink);c.strokeStyle='#000';c.lineWidth=3;c.beginPath();c.moveTo(drawX+25,this.y-117);c.lineTo(drawX+34,this.y-114);c.stroke();c.beginPath();c.moveTo(drawX+46,this.y-117);c.lineTo(drawX+37,this.y-114);c.stroke();c.strokeStyle='#000';c.lineWidth=2;c.beginPath();if(this.state==='hit'||this.state==='dead')c.arc(drawX+33,this.y-95,5,0,Math.PI);else if(this.state==='punch'||this.state==='kick'||this.state==='uppercut'||this.state==='ult'||this.state==='special'){c.moveTo(drawX+28,this.y-95);c.lineTo(drawX+38,this.y-95);}else{c.moveTo(drawX+30,this.y-95);c.quadraticCurveTo(drawX+33,this.y-92,drawX+36,this.y-95);}c.stroke();if(this.hat==='crown'){c.fillStyle='#ffcc00';c.shadowBlur=15;c.shadowColor='#ffcc00';c.fillRect(drawX+10,this.y-125,30,10);c.fillRect(drawX+12,this.y-130,6,8);c.fillRect(drawX+22,this.y-132,6,10);c.fillRect(drawX+32,this.y-130,6,8);c.fillStyle='#ff0066';c.beginPath();c.arc(drawX+15,this.y-127,2,0,Math.PI*2);c.fill();c.fillStyle='#00ffcc';c.beginPath();c.arc(drawX+25,this.y-129,2,0,Math.PI*2);c.fill();c.fillStyle='#ffcc00';c.beginPath();c.arc(drawX+35,this.y-127,2,0,Math.PI*2);c.fill();c.shadowBlur=0;}else if(this.hat==='bandana'){c.fillStyle='#ff0000';c.fillRect(drawX+5,this.y-118,40,6);c.fillRect(drawX-10,this.y-115+Math.sin(this.animTime*5)*2,15,4);}else if(this.hat==='mask'){c.fillStyle='#000';c.fillRect(drawX+5,this.y-112,40,8);c.fillStyle='#fff';c.fillRect(drawX+27,this.y-111,7,3);c.fillRect(drawX+37,this.y-111,7,3);}else if(this.hat==='helm'){c.fillStyle='#666';c.beginPath();c.arc(drawX+25,this.y-112,24,Math.PI,0);c.fill();c.fillStyle='#888';c.fillRect(drawX+23,this.y-112,4,15);c.fillStyle='#444';c.beginPath();c.moveTo(drawX+10,this.y-120);c.lineTo(drawX+5,this.y-140);c.lineTo(drawX+15,this.y-125);c.fill();c.beginPath();c.moveTo(drawX+40,this.y-120);c.lineTo(drawX+45,this.y-140);c.lineTo(drawX+35,this.y-125);c.fill();}else if(this.hat==='hood'){c.fillStyle=this.color;c.beginPath();c.arc(drawX+25,this.y-108,26,Math.PI,0);c.fill();}else if(this.hat==='wizard'){c.fillStyle='#4a0080';c.beginPath();c.moveTo(drawX+25,this.y-140);c.lineTo(drawX+5,this.y-105);c.lineTo(drawX+45,this.y-105);c.closePath();c.fill();c.fillStyle='#ffcc00';c.shadowBlur=10;c.shadowColor='#ffcc00';c.beginPath();c.arc(drawX+25,this.y-130,3,0,Math.PI*2);c.fill();c.shadowBlur=0;}else if(this.hat==='berserker'){c.fillStyle='#4a0000';c.beginPath();c.arc(drawX+25,this.y-112,24,Math.PI,0);c.fill();c.fillStyle='#2a0000';c.beginPath();c.moveTo(drawX+10,this.y-120);c.lineTo(drawX+5,this.y-140);c.lineTo(drawX+15,this.y-125);c.fill();c.beginPath();c.moveTo(drawX+40,this.y-120);c.lineTo(drawX+45,this.y-140);c.lineTo(drawX+35,this.y-125);c.fill();c.fillStyle='#ff0000';c.shadowBlur=10;c.shadowColor='#ff0000';c.fillRect(drawX+27,this.y-111,7,3);c.fillRect(drawX+37,this.y-111,7,3);c.shadowBlur=0;}if(this.rageMode){c.strokeStyle='rgba(255,0,0,'+(0.5+Math.sin(this.animTime*10)*0.3)+')';c.lineWidth=4;c.shadowBlur=25;c.shadowColor='rgba(255,0,0,0.8)';c.beginPath();c.arc(drawX+this.w/2,this.y-50,70,0,Math.PI*2);c.stroke();c.shadowBlur=0;}if(this.state==='hit'){c.globalAlpha=0.6;c.fillStyle='white';c.shadowBlur=20;c.shadowColor='white';c.fillRect(drawX-10,this.y-this.h-10,this.w+20,this.h+20);c.shadowBlur=0;c.globalAlpha=1.0;}if(this.isBoss&&this.phase===2){c.strokeStyle='rgba(255,0,100,'+(0.6+Math.sin(this.animTime*8)*0.3)+')';c.lineWidth=4;c.shadowBlur=20;c.shadowColor='rgba(255,0,100,0.8)';c.beginPath();c.arc(drawX+this.w/2,this.y-50,70,0,Math.PI*2);c.stroke();c.shadowBlur=0;}if(this.glowIntensity>0){c.strokeStyle='rgba(255,255,0,'+this.glowIntensity+')';c.lineWidth=3;c.shadowBlur=30;c.shadowColor='rgba(255,255,0,'+this.glowIntensity+')';c.beginPath();c.arc(drawX+this.w/2,this.y-50,65,0,Math.PI*2);c.stroke();c.shadowBlur=0;}if(this.name==='IMBA'){c.strokeStyle='rgba(255,0,102,0.7)';c.lineWidth=3;c.shadowBlur=20;c.shadowColor='rgba(255,0,102,0.8)';c.beginPath();c.arc(drawX+this.w/2,this.y-50,75,0,Math.PI*2);c.stroke();c.strokeStyle='rgba(255,204,0,0.5)';c.beginPath();c.arc(drawX+this.w/2,this.y-50,85,0,Math.PI*2);c.stroke();c.shadowBlur=0;}c.restore();};
 Fighter.prototype.getSpecialColor=function(){if(this.charId==='custom')return '#ff0066';if(this.charId==='blue')return '#3498db';if(this.charId==='red')return '#e74c3c';if(this.charId==='green')return '#8B4513';if(this.charId==='purple')return '#9b59b6';if(this.charId==='gold')return '#ffcc00';if(this.charId==='orange')return '#ff8c00';if(this.charId==='cyan')return '#00ced1';if(this.charId==='brown')return '#8B0000';return '#00ffcc';};
 Fighter.prototype.darkenColor=function(color,percent){var num=parseInt(color.replace('#',''),16);var amt=Math.round(2.55*percent);var R=Math.max(0,(num>>16)-amt);var G=Math.max(0,(num>>8&0x00FF)-amt);var B=Math.max(0,(num&0x0000FF)-amt);return '#'+(0x1000000+R*0x10000+G*0x100+B).toString(16).slice(1);};
 Fighter.prototype.attack=function(type){if(this.state!=='idle'&&this.state!=='run'&&this.state!=='jump')return;this.state=type;this.timer=type==='uppercut'?0.45:0.4;if(this.onGround)this.vx=0;this.hasHitThisSwing=false;playSound(type);for(var i=0;i<8;i++){particles.push({x:this.x+(this.facing===1?this.w:0),y:this.y-80,vx:this.facing*(Math.random()*180+60),vy:(Math.random()-0.5)*120,life:0.5,color:'#fa0',size:4,grav:200,glow:true});}};
 Fighter.prototype.takeDamage=function(amount,attacker,ignoreBlock){if(this.state==='block'&&!ignoreBlock){var berserkDef=this.getBerserkMultiplier().def;amount*=0.15*(1-berserkDef);playSound('block');for(var i=0;i<6;i++){particles.push({x:this.x+this.w/2,y:this.y-60,vx:(Math.random()-0.5)*120,vy:(Math.random()-0.5)*120,life:0.4,color:'#55ffaa',size:4,grav:100,glow:true});}}else{playSound('hit');if(attacker&&attacker.isPlayer){comboCount++;comboTimer=1.5;if(this.charId!=='brown'||!attacker.rageMode){superCharge=Math.min(MAX_CHARGE,superCharge+1);ultCharge=Math.min(MAX_CHARGE,ultCharge+1);}else{superCharge=MAX_CHARGE;ultCharge=MAX_CHARGE;}if(comboCount>stats.maxCombo)stats.maxCombo=comboCount;updateComboDisplay();updateChargeIndicators();if(!multiplayerMode){enemyUltCharge=Math.min(MAX_CHARGE,enemyUltCharge+1);enemySpecialCharge=Math.min(MAX_CHARGE,enemySpecialCharge+1);}}else if(!multiplayerMode){enemyUltCharge=Math.min(MAX_CHARGE,enemyUltCharge+1);enemySpecialCharge=Math.min(MAX_CHARGE,enemySpecialCharge+1);}screenShake=8;for(var i=0;i<10;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:(Math.random()-0.5)*250,vy:(Math.random()-0.5)*250-50,life:0.7,color:'#f00',size:4,grav:300,glow:true});}floatingTexts.push({x:this.x+this.w/2,y:this.y-80,text:'-'+Math.round(amount),color:'#ff3300',life:1,vy:-80,size:20});}this.hp-=amount;if(this.hp<=0){this.hp=0;this.state='dead';this.vy=-350;this.onGround=false;screenShake=25;slowMo=0.2;slowMoTimer=1.5;playSound('ko');}else{this.state='hit';this.timer=0.3;this.hitStun=0.2;this.x-=this.facing*35;}};
-document.getElementById('btn-left').addEventListener('pointerdown',function(e){e.preventDefault();var now=Date.now();if(now-lastTapTime.left<300){if(player)player.dash(-1);lastTapTime.left=0;}else{keys.left=true;lastTapTime.left=now;}});
-document.getElementById('btn-left').addEventListener('pointerup',function(){keys.left=false;});
+document.getElementById('btn-left').addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();if(e.cancelable)e.cancel();var now=Date.now();if(now-lastTapTime.left<300){if(player){player.dash(-1);player.vx=0;}lastTapTime.left=0;keys.left=false;}else{keys.left=true;lastTapTime.left=now;}});
+document.getElementById('btn-left').addEventListener('pointerup',function(e){keys.left=false;});
+document.getElementById('btn-left').addEventListener('pointercancel',function(e){keys.left=false;});
 document.getElementById('btn-left').addEventListener('pointerleave',function(){keys.left=false;});
-document.getElementById('btn-right').addEventListener('pointerdown',function(e){e.preventDefault();var now=Date.now();if(now-lastTapTime.right<300){if(player)player.dash(1);lastTapTime.right=0;}else{keys.right=true;lastTapTime.right=now;}});
-document.getElementById('btn-right').addEventListener('pointerup',function(){keys.right=false;});
+document.getElementById('btn-right').addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();if(e.cancelable)e.cancel();var now=Date.now();if(now-lastTapTime.right<300){if(player){player.dash(1);player.vx=0;}lastTapTime.right=0;keys.right=false;}else{keys.right=true;lastTapTime.right=now;}});
+document.getElementById('btn-right').addEventListener('pointerup',function(e){keys.right=false;});
+document.getElementById('btn-right').addEventListener('pointercancel',function(e){keys.right=false;});
 document.getElementById('btn-right').addEventListener('pointerleave',function(){keys.right=false;});
-document.getElementById('btn-punch').addEventListener('pointerdown',function(e){e.preventDefault();if(player&&isPlaying&&roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch');}});
-document.getElementById('btn-kick').addEventListener('pointerdown',function(e){e.preventDefault();if(player&&isPlaying&&roundActive)player.attack('kick');});
-document.getElementById('btn-special').addEventListener('pointerdown',function(e){e.preventDefault();if(player&&isPlaying&&roundActive)player.special();});
-document.getElementById('btn-ult').addEventListener('pointerdown',function(e){e.preventDefault();if(player&&isPlaying&&roundActive)player.ult();});
-document.addEventListener('keydown',function(e){if(!isPlaying||!player)return;var k=e.key.toLowerCase();if(k==='w'||k==='arrowup'){if(roundActive)player.jump();}if(k==='s'||k==='arrowdown')keys.down=true;if(k==='a'||k==='arrowleft'){var now=Date.now();if(now-lastTapTime.left<300){player.dash(-1);lastTapTime.left=0;}else{keys.left=true;lastTapTime.left=now;}}if(k==='d'||k==='arrowright'){var now2=Date.now();if(now2-lastTapTime.right<300){player.dash(1);lastTapTime.right=0;}else{keys.right=true;lastTapTime.right=now2;}}if(k===' '){e.preventDefault();if(roundActive)player.jump();}if(k==='j'){if(roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch');}}if(k==='k'){if(roundActive)player.attack('kick');}if(k==='u'){if(roundActive)player.ult();}if(k==='c'){if(roundActive)player.special();}if(k==='p'||k==='escape'){togglePause();}});
+document.getElementById('btn-punch').addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();if(player&&isPlaying&&roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch');}});
+document.getElementById('btn-kick').addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();if(player&&isPlaying&&roundActive)player.attack('kick');});
+document.getElementById('btn-special').addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();if(player&&isPlaying&&roundActive)player.special();});
+document.getElementById('btn-ult').addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();if(player&&isPlaying&&roundActive)player.ult();});
+document.addEventListener('contextmenu',function(e){e.preventDefault();return false;});
+document.addEventListener('gesturestart',function(e){e.preventDefault();});
+document.addEventListener('gesturechange',function(e){e.preventDefault();});
+document.addEventListener('gestureend',function(e){e.preventDefault();});
+document.addEventListener('dblclick',function(e){e.preventDefault();});
+document.addEventListener('keydown',function(e){if(!isPlaying||!player)return;var k=e.key.toLowerCase();if(k==='w'||k==='arrowup'){if(roundActive)player.jump();}if(k==='s'||k==='arrowdown')keys.down=true;if(k==='a'||k==='arrowleft'){var now=Date.now();if(now-lastTapTime.left<300){player.dash(-1);lastTapTime.left=0;keys.left=false;}else{keys.left=true;lastTapTime.left=now;}}if(k==='d'||k==='arrowright'){var now2=Date.now();if(now2-lastTapTime.right<300){player.dash(1);lastTapTime.right=0;keys.right=false;}else{keys.right=true;lastTapTime.right=now2;}}if(k===' '){e.preventDefault();if(roundActive)player.jump();}if(k==='j'){if(roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch');}}if(k==='k'){if(roundActive)player.attack('kick');}if(k==='u'){if(roundActive)player.ult();}if(k==='c'){if(roundActive)player.special();}if(k==='p'||k==='escape'){togglePause();}});
 document.addEventListener('keyup',function(e){var k=e.key.toLowerCase();if(k==='s'||k==='arrowdown')keys.down=false;if(k==='a'||k==='arrowleft')keys.left=false;if(k==='d'||k==='arrowright')keys.right=false;});
 function updateEnemyAI(e,dt){if(e.state==='dead'||e.state==='hit'||!roundActive)return;var dist=player.x-e.x;var absDist=Math.abs(dist);e.facing=dist>0?1:-1;var ai=e.aiLevel*(0.8+settings.difficulty*0.2);if(e.style==='zombie'){if(absDist>60){e.vx=e.speed*0.6*e.facing;if(e.state==='idle')e.state='run';}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.06*ai)e.attack('punch');}}else if(e.style==='ranged'){if(absDist>150){e.vx=e.speed*0.5*e.facing;if(e.state==='idle')e.state='run';}else if(absDist<100){e.vx=-e.speed*0.6*e.facing;if(e.state==='idle')e.state='run';}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.05*ai){for(var i=0;i<3;i++){particles.push({x:e.x+e.w/2,y:e.y-60,vx:e.facing*(200+Math.random()*100),vy:(Math.random()-0.5)*50,life:0.6,color:'#ff8c00',size:4,grav:100,glow:true});}var dmg=10;if(player.state==='block')dmg*=0.15;player.hp-=dmg;updateHP();if(player.hp<=0){player.hp=0;player.state='dead';player.vy=-350;player.onGround=false;screenShake=25;slowMo=0.2;slowMoTimer=1.5;playSound('ko');checkWin();}}}}else if(e.style==='teleport'){if(e.teleportCooldown<=0&&Math.random()<0.02*ai&&absDist<200){e.x=player.x+(Math.random()>0.5?120:-120);e.x=Math.max(0,Math.min(W-e.w,e.x));e.teleportCooldown=3;for(var i=0;i<15;i++){particles.push({x:e.x+e.w/2,y:e.y-50,vx:(Math.random()-0.5)*100,vy:(Math.random()-0.5)*100,life:0.5,color:'#00ced1',size:4,grav:0,glow:true});}}if(absDist>80){e.vx=e.speed*0.5*e.facing;if(e.state==='idle')e.state='run';}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.06*ai){if(Math.random()>0.4)e.attack('punch');else e.attack('kick');}}}else{if(absDist>100){e.vx=e.speed*0.7*e.facing;if(e.state==='idle')e.state='run';}else if(absDist<60){if(Math.random()<0.1*ai){e.vx=-e.speed*0.5*e.facing;e.state='run';}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.08*ai){if(Math.random()>0.3)e.attack('punch');else e.attack('kick');}}}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.06*ai){if(Math.random()>0.4)e.attack('punch');else e.attack('kick');}}}if(e.isBoss&&e.phase===2&&Math.random()<0.03&&e.teleportCooldown<=0){e.x=player.x+(Math.random()>0.5?150:-150);e.x=Math.max(0,Math.min(W-e.w,e.x));e.teleportCooldown=4;}if(e.dashCooldown<=0&&Math.random()<0.02*ai&&absDist>150){var dashDir=dist>0?1:-1;e.dash(dashDir);}if(e.charId!=='zombie'){if(enemySpecialCharge>=MAX_CHARGE&&e.specialCooldown<=0&&Math.random()<0.03*ai){enemySpecialCharge=0;e.special();}if(enemyUltCharge>=MAX_CHARGE&&e.ultCooldown<=0&&Math.random()<0.02*ai){enemyUltCharge=0;e.ult();}}}
 function processAttack(att,def){if(def.state==='dead')return;if(att.state==='punch'||att.state==='kick'||att.state==='uppercut'){if(att.timer>0.1&&att.timer<0.3){var range=85;var dmg=7;if(att.state==='kick'){range=100;dmg=14;}else if(att.state==='uppercut'){range=70;dmg=12;}if(att.isPlayer&&att.charId==='blue'&&att.comboHits>=2){dmg*=3;att.comboHits=0;}if(att.isPlayer&&att.charId==='brown'){var berserkMult=att.getBerserkMultiplier();dmg*=berserkMult.dmg;if(att.rageMode)dmg*=3;}var hitSide=(att.facing===1&&def.x>att.x)||(att.facing===-1&&def.x<att.x);if(hitSide&&Math.abs(att.x-def.x)<range&&Math.abs((att.y-50)-(def.y-50))<80){if(!att.hasHitThisSwing){def.takeDamage(dmg*att.dmgMult,att,false);att.hasHitThisSwing=true;if(att.isPlayer){att.comboHits=(att.comboHits||0)+1;}updateHP();checkWin();}}}else{att.hasHitThisSwing=false;}}else if(att.state==='ult'){if(att.timer>0.3&&att.timer<0.6){var ultRange=150;var ultDmg=50;var hitSide=(att.facing===1&&def.x>att.x)||(att.facing===-1&&def.x<att.x);if(hitSide&&Math.abs(att.x-def.x)<ultRange&&Math.abs((att.y-50)-(def.y-50))<100){if(!att.hasHitThisSwing){def.takeDamage(ultDmg*att.dmgMult,att,false);att.hasHitThisSwing=true;screenShake=40;slowMo=0.2;slowMoTimer=2;updateHP();checkWin();}}}else{att.hasHitThisSwing=false;}}else if(att.state==='special'){if(att.timer>0.2&&att.timer<0.5){var specRange=120;var specDmg=35;var ignoreBlock=(att.charId==='purple');var hitSide=(att.facing===1&&def.x>att.x)||(att.facing===-1&&def.x<att.x);if(hitSide&&Math.abs(att.x-def.x)<specRange&&Math.abs((att.y-50)-(def.y-50))<90){if(!att.hasHitThisSwing){def.takeDamage(specDmg*att.dmgMult,att,ignoreBlock);att.hasHitThisSwing=true;screenShake=25;slowMo=0.3;slowMoTimer=1;updateHP();checkWin();}}}else{att.hasHitThisSwing=false;}}}
