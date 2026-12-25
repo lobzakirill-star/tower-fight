@@ -88,34 +88,43 @@ input[type="range"]{width:100px;height:6px;background:#333;border-radius:3px}
 .tutorial-title{color:#ffcc00;font-size:20px;margin-bottom:12px;text-align:center}
 .tutorial-text{color:#fff;font-size:14px;line-height:1.5;margin-bottom:15px}
 .tutorial-nav{display:flex;justify-content:space-between;margin-top:15px}
+
+/* ===== LANDSCAPE GAME LAYOUT ===== */
 #game-container{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000}
 #game-container.active{display:block}
 #ui-wrap{position:absolute;top:0;left:0;width:100%;height:100%}
 canvas{display:block;width:100%;height:100%}
-.hud-top{position:absolute;top:15px;left:20px;right:20px;display:flex;justify-content:space-between;z-index:10}
+
+/* HUD сверху — HP бары по краям */
+.hud-top{position:absolute;top:10px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:flex-start;z-index:10}
 .hp-box{width:42%}
-.name-tag{color:white;font-weight:bold;font-size:14px;margin-bottom:5px;text-shadow:2px 2px 0 #000,0 0 10px rgba(255,255,255,0.5);letter-spacing:1px}
-.hp-bar-bg{width:100%;height:20px;background:rgba(0,0,0,0.7);border:2px solid #fff;border-radius:5px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.5)}
+.name-tag{color:white;font-weight:bold;font-size:13px;margin-bottom:4px;text-shadow:2px 2px 0 #000;letter-spacing:1px}
+.hp-bar-bg{width:100%;height:18px;background:rgba(0,0,0,0.7);border:2px solid #fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.5)}
 .hp-fill{height:100%;background:linear-gradient(90deg,#ffcc00,#ff3300);width:100%;transition:width 0.2s;box-shadow:0 0 10px rgba(255,204,0,0.5)}
 .hp-fill.low{background:linear-gradient(90deg,#ff0000,#ff3300);animation:hpPulse 0.5s infinite}
 @keyframes hpPulse{0%,100%{opacity:1}50%{opacity:0.6}}
 .boss-hp{text-align:right}
-#timer{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.85);border:2px solid #ffcc00;border-radius:10px;padding:6px 20px;color:#ffcc00;font-size:24px;font-weight:bold;z-index:10;box-shadow:0 0 15px rgba(255,204,0,0.4)}
-#level-display{position:absolute;top:45px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;z-index:10;text-shadow:2px 2px 0 #000;letter-spacing:2px}
-#wave-display{position:absolute;top:70px;left:50%;transform:translateX(-50%);color:#ff0066;font-size:16px;font-weight:bold;z-index:10;text-shadow:2px 2px 0 #000,0 0 15px rgba(255,0,102,0.5);display:none}
-#combo-display{position:absolute;top:95px;left:50%;transform:translateX(-50%);color:#ffcc00;font-size:28px;font-weight:bold;text-shadow:3px 3px 0 #000,0 0 15px #ff6600;z-index:10;display:none}
-#super-bar-wrap{position:absolute;top:55px;left:20px;width:120px;height:10px;background:rgba(0,0,0,0.7);border:2px solid #fff;border-radius:5px;z-index:15}
-#super-bar{height:100%;width:0%;background:linear-gradient(90deg,#ff00ff,#ffff00);transition:width 0.2s;box-shadow:0 0 10px rgba(255,0,255,0.5)}
-#super-label{position:absolute;top:42px;left:20px;color:#ffcc00;font-size:11px;font-weight:bold;z-index:15;letter-spacing:2px;text-shadow:1px 1px 0 #000}
-#ult-bar-wrap{position:absolute;top:55px;right:20px;width:120px;height:12px;background:rgba(0,0,0,0.7);border:2px solid #ff0066;border-radius:6px;z-index:15}
+#timer{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.85);border:2px solid #ffcc00;border-radius:8px;padding:4px 16px;color:#ffcc00;font-size:22px;font-weight:bold;z-index:10;box-shadow:0 0 15px rgba(255,204,0,0.4)}
+#level-display{position:absolute;top:32px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;z-index:10;text-shadow:2px 2px 0 #000;letter-spacing:2px}
+#wave-display{position:absolute;top:50px;left:50%;transform:translateX(-50%);color:#ff0066;font-size:14px;font-weight:bold;z-index:10;text-shadow:2px 2px 0 #000;display:none}
+#combo-display{position:absolute;top:55px;left:50%;transform:translateX(-50%);color:#ffcc00;font-size:24px;font-weight:bold;text-shadow:3px 3px 0 #000,0 0 15px #ff6600;z-index:10;display:none}
+
+/* SUPER слева, УЛЬТА справа — маленькие индикаторы */
+#super-bar-wrap{position:absolute;top:32px;left:15px;width:100px;height:8px;background:rgba(0,0,0,0.7);border:2px solid #fff;border-radius:4px;z-index:15}
+#super-bar{height:100%;width:0%;background:linear-gradient(90deg,#ff00ff,#ffff00);transition:width 0.2s}
+#super-label{position:absolute;top:20px;left:15px;color:#ffcc00;font-size:10px;font-weight:bold;z-index:15;letter-spacing:1px}
+#ult-bar-wrap{position:absolute;top:32px;right:15px;width:100px;height:8px;background:rgba(0,0,0,0.7);border:2px solid #ff0066;border-radius:4px;z-index:15}
 #ult-bar{height:100%;width:0%;background:linear-gradient(90deg,#ff0066,#ff6600);transition:width 0.2s}
-#ult-label{position:absolute;top:42px;right:20px;color:#ff0066;font-size:12px;font-weight:bold;z-index:15;letter-spacing:2px;text-shadow:1px 1px 0 #000}
-#special-bar-wrap{position:absolute;bottom:130px;left:50%;transform:translateX(-50%);width:180px;height:12px;background:rgba(0,0,0,0.7);border:2px solid #00ffcc;border-radius:6px;z-index:15}
+#ult-label{position:absolute;top:20px;right:15px;color:#ff0066;font-size:10px;font-weight:bold;z-index:15;letter-spacing:1px}
+#special-bar-wrap{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);width:140px;height:10px;background:rgba(0,0,0,0.7);border:2px solid #00ffcc;border-radius:5px;z-index:15}
 #special-bar{height:100%;width:0%;background:linear-gradient(90deg,#00ffcc,#00ccff);transition:width 0.2s}
-#special-label{position:absolute;bottom:146px;left:50%;transform:translateX(-50%);color:#00ffcc;font-size:12px;font-weight:bold;z-index:15;letter-spacing:2px;text-shadow:1px 1px 0 #000}
-.controls-area{position:absolute;bottom:30px;width:100%;display:flex;justify-content:space-between;padding:0 20px;z-index:20}
-.d-pad,.actions{display:flex;gap:10px}
-.game-btn{width:58px;height:58px;border-radius:50%;border:3px solid rgba(255,255,255,0.9);background:rgba(0,0,0,0.6);color:white;font-size:20px;display:flex;justify-content:center;align-items:center;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 12px rgba(0,0,0,0.5),0 0 15px rgba(255,255,255,0.2);backdrop-filter:blur(4px)}
+#special-label{position:absolute;bottom:105px;left:50%;transform:translateX(-50%);color:#00ffcc;font-size:10px;font-weight:bold;z-index:15;letter-spacing:1px}
+
+/* ===== КНОПКИ ПО БОКАМ (LANDSCAPE) ===== */
+.controls-area{position:absolute;bottom:0;left:0;right:0;height:110px;display:flex;justify-content:space-between;align-items:center;padding:0 15px;z-index:20;pointer-events:none}
+.controls-area>*{pointer-events:auto}
+.d-pad,.actions{display:flex;gap:8px;align-items:center}
+.game-btn{width:52px;height:52px;border-radius:50%;border:3px solid rgba(255,255,255,0.9);background:rgba(0,0,0,0.6);color:white;font-size:18px;display:flex;justify-content:center;align-items:center;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 12px rgba(0,0,0,0.5),0 0 15px rgba(255,255,255,0.2);backdrop-filter:blur(4px)}
 .game-btn:active{background:rgba(255,255,255,0.3);transform:scale(0.9)}
 .btn-atk{background:rgba(255,50,50,0.7);border-color:#ff5555}
 .btn-kick{background:rgba(50,150,255,0.7);border-color:#55aaff}
@@ -129,6 +138,7 @@ canvas{display:block;width:100%;height:100%}
 .btn-special.ready{animation:specialPulse 1s infinite}
 @keyframes ultPulse{0%,100%{box-shadow:0 0 20px rgba(255,0,102,0.6)}50%{box-shadow:0 0 40px rgba(255,0,102,1);transform:scale(1.1)}}
 @keyframes specialPulse{0%,100%{box-shadow:0 0 20px rgba(0,255,204,0.6)}50%{box-shadow:0 0 40px rgba(0,255,204,1);transform:scale(1.1)}}
+
 #message{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);color:white;font-size:clamp(36px,10vw,64px);font-weight:900;text-shadow:4px 4px 0 #000,0 0 30px currentColor;display:none;text-align:center;z-index:50}
 #message.show{display:block;animation:msgPop 0.5s ease-out}
 @keyframes msgPop{0%{transform:translate(-50%,-50%) scale(0.3);opacity:0}50%{transform:translate(-50%,-50%) scale(1.2)}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
@@ -138,9 +148,9 @@ canvas{display:block;width:100%;height:100%}
 .modal{background:#1a1a2e;border:3px solid #ffcc00;border-radius:15px;padding:25px;max-width:90%;width:350px;text-align:center;box-shadow:0 0 30px rgba(255,204,0,0.3)}
 .modal-title{color:#ffcc00;font-size:20px;margin-bottom:12px}
 .modal-text{color:#fff;font-size:14px;margin-bottom:15px;line-height:1.4}
-.active-boosters{position:absolute;top:75px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10;flex-wrap:wrap;max-width:80%;justify-content:center}
-.booster-indicator{background:rgba(0,0,0,0.7);border:2px solid #ffcc00;border-radius:15px;padding:4px 10px;color:#ffcc00;font-size:11px;font-weight:bold}
-.pause-btn{position:absolute;top:12px;right:20px;z-index:20;background:rgba(0,0,0,0.7);border:2px solid #fff;color:#fff;width:40px;height:40px;border-radius:10px;font-size:18px;display:flex;justify-content:center;align-items:center;cursor:pointer;touch-action:manipulation;backdrop-filter:blur(10px)}
+.active-boosters{position:absolute;top:55px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:10;flex-wrap:wrap;max-width:60%;justify-content:center}
+.booster-indicator{background:rgba(0,0,0,0.7);border:2px solid #ffcc00;border-radius:12px;padding:3px 8px;color:#ffcc00;font-size:10px;font-weight:bold}
+.pause-btn{position:absolute;top:8px;right:15px;z-index:20;background:rgba(0,0,0,0.7);border:2px solid #fff;color:#fff;width:36px;height:36px;border-radius:8px;font-size:16px;display:flex;justify-content:center;align-items:center;cursor:pointer;touch-action:manipulation;backdrop-filter:blur(10px)}
 .pause-btn:active{transform:scale(0.9)}
 .boost-choice{display:flex;gap:15px;justify-content:center;margin:20px 0;flex-wrap:wrap}
 .boost-card{background:rgba(255,255,255,0.1);border:3px solid #ffcc00;border-radius:15px;padding:20px;width:150px;cursor:pointer;text-align:center;backdrop-filter:blur(10px)}
@@ -151,10 +161,34 @@ canvas{display:block;width:100%;height:100%}
 #room-code-display{font-size:32px;color:#ffcc00;font-weight:bold;letter-spacing:4px;margin:20px 0;padding:15px;background:rgba(0,0,0,0.5);border-radius:10px;border:2px solid #ffcc00}
 #room-code-input{width:100%;padding:15px;font-size:24px;text-align:center;background:rgba(0,0,0,0.5);border:2px solid #fff;border-radius:10px;color:#fff;margin:15px 0;letter-spacing:4px}
 #connection-status{color:#aaa;font-size:14px;margin:10px 0}
-@media (max-width:600px){.char-card,.shop-card{width:140px;padding:10px}.loc-card{width:160px;padding:10px}.game-btn{width:52px;height:52px;font-size:18px}.controls-area{padding:0 15px;bottom:20px}#super-bar-wrap{width:100px}#ult-bar-wrap{width:100px}}
+
+/* ===== PORTRAIT OVERLAY ===== */
+#portrait-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:9999;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+#portrait-overlay.active{display:flex}
+#portrait-overlay .rotate-icon{font-size:80px;margin-bottom:20px;animation:rotateHint 2s ease-in-out infinite}
+@keyframes rotateHint{0%,100%{transform:rotate(0deg)}50%{transform:rotate(90deg)}}
+#portrait-overlay .rotate-text{font-size:24px;color:#ffcc00;font-weight:bold;margin-bottom:10px}
+#portrait-overlay .rotate-sub{font-size:14px;color:#aaa}
+
+@media (orientation:portrait){
+  #portrait-overlay.active{display:flex}
+}
+@media (orientation:landscape){
+  #portrait-overlay.active{display:none}
+}
+
+@media (max-width:600px){.char-card,.shop-card{width:140px;padding:10px}.loc-card{width:160px;padding:10px}.game-btn{width:46px;height:46px;font-size:16px}.controls-area{padding:0 10px;height:100px}#super-bar-wrap{width:80px}#ult-bar-wrap{width:80px}}
 </style>
 </head>
 <body>
+
+<!-- PORTRAIT OVERLAY -->
+<div id="portrait-overlay">
+  <div class="rotate-icon">📱</div>
+  <div class="rotate-text">ПОВЕРНИ ТЕЛЕФОН</div>
+  <div class="rotate-sub">Игра работает только в горизонтальном режиме</div>
+</div>
+
 <div id="main-menu" class="screen active">
 <div class="animated-bg"></div>
 <div class="title-container"><div class="game-title">TOWER FIGHT</div><div class="game-subtitle">CHAMPIONSHIP</div></div>
@@ -256,8 +290,8 @@ canvas{display:block;width:100%;height:100%}
 <button class="back-btn" onclick="showScreen('main-menu')">НАЗАД</button>
 <div class="section-title">ОБУЧЕНИЕ</div>
 <div class="tutorial-container">
-<div class="tutorial-step active" data-step="1"><div class="tutorial-title">УПРАВЛЕНИЕ</div><div class="tutorial-text"><b>Кнопки:</b><br>&lt; &gt; - движение<br>^ - прыжок (двойной = рывок)<br>Щ - блок<br>У - удар (вниз = апперкот)<br>Н - пинок<br>Р - рывок<br>УЛ - ульта<br>С - СПЕЦ<br><br><b>Онлайн:</b><br>Создай комнату → отправь код другу → бой!</div></div>
-<div class="tutorial-step" data-step="2"><div class="tutorial-title">НОВЫЙ ПЕРСОНАЖ</div><div class="tutorial-text"><b>БЕРСЕРК:</b><br>Чем меньше HP — тем сильнее!<br>При 100% HP: обычный урон<br>При 0% HP: x3.5 урон + 70% защита<br><br>СПЕЦ: ЯРОСТЬ — теряет 30% HP но получает x3 урон на 5 сек</div></div>
+<div class="tutorial-step active" data-step="1"><div class="tutorial-title">УПРАВЛЕНИЕ</div><div class="tutorial-text"><b>Телефон (landscape):</b><br>Левая сторона: ◀ ▶ ^ (движение)<br>Правая сторона: Щ С А У Н Р УЛ<br><br><b>ПК:</b> WASD + F/G/H + U/C<br><br><b>Онлайн:</b><br>Создай комнату → код другу → бой!</div></div>
+<div class="tutorial-step" data-step="2"><div class="tutorial-title">БЕРСЕРК</div><div class="tutorial-text"><b>Новый персонаж!</b><br>Чем меньше HP — тем сильнее!<br>При 0% HP: x3.5 урон + 70% защита<br><br>СПЕЦ: ЯРОСТЬ — теряет 30% HP но получает x3 урон на 5 сек</div></div>
 <div class="tutorial-step" data-step="3"><div class="tutorial-title">РЕЖИМЫ</div><div class="tutorial-text">Аркада - 6 уровней<br>Выживание - волны зомби<br>Босс-раш - 5 боссов<br>Онлайн - бой с другом<br>9 персонажей с уникальными чертами!</div></div>
 <div class="tutorial-nav">
 <button class="btn small secondary" id="tut-prev" onclick="changeTutorialStep(-1)">НАЗАД</button>
@@ -281,8 +315,20 @@ canvas{display:block;width:100%;height:100%}
 <div id="ult-label">УЛЬТА</div><div id="ult-bar-wrap"><div id="ult-bar"></div></div>
 <div id="special-label">СПЕЦ</div><div id="special-bar-wrap"><div id="special-bar"></div></div>
 <div class="controls-area">
-<div class="d-pad"><div class="game-btn" id="btn-left">&lt;</div><div class="game-btn" id="btn-right">&gt;</div><div class="game-btn btn-jump" id="btn-jump">^</div></div>
-<div class="actions"><div class="game-btn btn-blk" id="btn-block">Щ</div><div class="game-btn btn-special" id="btn-special">С</div><div class="game-btn btn-upper" id="btn-upper">А</div><div class="game-btn btn-atk" id="btn-punch">У</div><div class="game-btn btn-kick" id="btn-kick">Н</div><div class="game-btn btn-dash" id="btn-dash">Р</div><div class="game-btn btn-ult" id="btn-ult">УЛ</div></div>
+<div class="d-pad" id="left-controls">
+<div class="game-btn" id="btn-left">&lt;</div>
+<div class="game-btn" id="btn-right">&gt;</div>
+<div class="game-btn btn-jump" id="btn-jump">^</div>
+</div>
+<div class="actions" id="right-controls">
+<div class="game-btn btn-blk" id="btn-block">Щ</div>
+<div class="game-btn btn-special" id="btn-special">С</div>
+<div class="game-btn btn-upper" id="btn-upper">А</div>
+<div class="game-btn btn-atk" id="btn-punch">У</div>
+<div class="game-btn btn-kick" id="btn-kick">Н</div>
+<div class="game-btn btn-dash" id="btn-dash">Р</div>
+<div class="game-btn btn-ult" id="btn-ult">УЛ</div>
+</div>
 </div>
 <div id="message"><div id="msg-text"></div><div id="msg-sub"></div></div>
 </div></div>
@@ -464,7 +510,42 @@ function updateGameState(state){if(!player2)return;player2.x=state.x;player2.y=s
 function backFromCharSelect(){if(multiplayerMode){showScreen('multiplayer');}else{showScreen('modes');}}
 function startMode(mode){currentMode=mode;multiplayerMode=false;if(mode==='training'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';startGame();}else if(mode==='survival'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';survivalWave=0;survivalBoosts=[];startGame();}else if(mode==='boss'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';currentLevel=0;startGame();}else{showScreen('char-select');}}
 function confirmStartFight(){if(!selectedChar||!selectedLoc){showModal('OShIBKA','Vyb boyca i arenu');return;}if(multiplayerMode&&!selectedChar2){showModal('OShIBKA','Igrok 2 dolzhen vybrat boyca!');return;}if(multiplayerMode)send({type:'start_game'});startGame();}
-function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;W=canvas.width;H=canvas.height;GROUND_Y=H-100;if(player)player.y=GROUND_Y;if(player2)player2.y=GROUND_Y;if(enemy)enemy.y=GROUND_Y;}
+
+// ===== LANDSCAPE RESIZE =====
+function resize(){
+  // Всегда landscape пропорции
+  var isPortrait = window.innerHeight > window.innerWidth;
+  if(isPortrait){
+    // В портрете canvas всё равно делаем landscape-размер
+    canvas.width = window.innerHeight;
+    canvas.height = window.innerWidth;
+  } else {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  W = canvas.width;
+  H = canvas.height;
+  // GROUND_Y всегда внизу экрана
+  GROUND_Y = H - 90;
+  // Пересчитываем позиции персонажей
+  if(player){
+    player.y = GROUND_Y;
+    if(player.x > W - player.w) player.x = W - player.w;
+  }
+  if(player2){
+    player2.y = GROUND_Y;
+    if(player2.x > W - player2.w) player2.x = W - player2.w;
+  }
+  if(enemy){
+    enemy.y = GROUND_Y;
+    if(enemy.x > W - enemy.w) enemy.x = W - enemy.w;
+  }
+  survivalEnemies.forEach(function(z){
+    z.y = GROUND_Y;
+    if(z.x > W - z.w) z.x = W - z.w;
+  });
+}
+
 function startGame(){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});document.getElementById('game-container').classList.add('active');resize();if(currentMode==='tower')currentLevel=0;if(currentMode==='survival')survivalWave=0;if(currentMode==='boss')currentLevel=0;startLevel();isPlaying=true;isPaused=false;lastTime=performance.now();initAudio();requestAnimationFrame(gameLoop);}
 function startLevel(){var lvlData;
 if(currentMode==='tower'){lvlData=LEVELS[Math.min(currentLevel,LEVELS.length-1)];}
@@ -654,7 +735,7 @@ function toMenu(){isPlaying=false;isPaused=false;saveProgress();document.getElem
 function drawBackground(){var loc=LOCATIONS.filter(function(l){return l.id===selectedLoc;})[0]||LOCATIONS[0];
 var skyGrad=ctx.createLinearGradient(0,0,0,GROUND_Y);skyGrad.addColorStop(0,loc.bg[0]);skyGrad.addColorStop(0.5,loc.bg[1]);skyGrad.addColorStop(1,loc.bg[2]);ctx.fillStyle=skyGrad;ctx.fillRect(0,0,W,GROUND_Y);
 if(loc.id==='arena'){ctx.fillStyle='rgba(255,255,200,0.9)';ctx.shadowBlur=30;ctx.shadowColor='rgba(255,255,200,0.5)';ctx.beginPath();ctx.arc(W*0.8,H*0.2,45,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,200,0.2)';ctx.beginPath();ctx.arc(W*0.8,H*0.2,75,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,255,255,0.7)';for(var i=0;i<40;i++){var sx=(i*137)%W;var sy=(i*89)%Math.floor(GROUND_Y*0.6);ctx.fillRect(sx,sy,2,2);}ctx.fillStyle='#3a2a1a';ctx.fillRect(40,GROUND_Y-160,25,160);ctx.fillRect(W-65,GROUND_Y-160,25,160);ctx.fillStyle='#5a4a3a';ctx.fillRect(35,GROUND_Y-170,35,15);ctx.fillRect(W-70,GROUND_Y-170,35,15);ctx.strokeStyle='#5a4a3a';ctx.lineWidth=12;ctx.beginPath();ctx.arc(W/2,GROUND_Y-160,W/2-65,Math.PI,0);ctx.stroke();}
-else if(loc.id==='dojo'){ctx.fillStyle='rgba(50,100,50,0.7)';for(var i=0;i<8;i++){var bx=(i*W/7)+30;ctx.fillRect(bx,50,8,GROUND_Y-50);ctx.fillStyle='rgba(80,130,80,0.5)';ctx.fillRect(bx-8,100,24,4);ctx.fillRect(bx-8,200,24,4);ctx.fillRect(bx-8,300,24,4);ctx.fillStyle='rgba(50,100,50,0.7)';}for(var i=0;i<3;i++){var lx=W*0.2+i*W*0.3;ctx.fillStyle='#ff4444';ctx.fillRect(lx-15,80,30,40);ctx.fillStyle='#ffcc00';ctx.shadowBlur=15;ctx.shadowColor='#ffcc00';ctx.fillRect(lx-10,85,20,30);ctx.shadowBlur=0;ctx.fillStyle='#000';ctx.fillRect(lx-2,60,4,20);}}
+else if(loc.id==='dojo'){ctx.fillStyle='rgba(50,100,50,0.7)';for(var i=0;i<8;i++){var bx=(i*W/7)+30;ctx.fillRect(bx,50,8,GROUND_Y-50);ctx.fillStyle='rgba(80,130,80,0.5)';ctx.fillRect(bx-8,100,24,4);ctx.fillRect(bx-8,200,24,4);ctx.fillRect(bx-8,300,24,4;ctx.fillStyle='rgba(50,100,50,0.7)';}for(var i=0;i<3;i++){var lx=W*0.2+i*W*0.3;ctx.fillStyle='#ff4444';ctx.fillRect(lx-15,80,30,40);ctx.fillStyle='#ffcc00';ctx.shadowBlur=15;ctx.shadowColor='#ffcc00';ctx.fillRect(lx-10,85,20,30);ctx.shadowBlur=0;ctx.fillStyle='#000';ctx.fillRect(lx-2,60,4,20);}}
 else if(loc.id==='rooftop'){ctx.fillStyle='rgba(255,200,100,0.9)';ctx.shadowBlur=40;ctx.shadowColor='rgba(255,200,100,0.6)';ctx.beginPath();ctx.arc(W*0.5,H*0.3,55,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='rgba(30,30,60,0.8)';for(var i=0;i<W;i+=40){var h=50+Math.sin(i*0.5)*30;ctx.fillRect(i,GROUND_Y-150-h,35,h+50);ctx.fillStyle='rgba(255,255,100,0.5)';for(var wy=GROUND_Y-140-h;wy<GROUND_Y-10;wy+=15){for(var wx=i+5;wx<i+30;wx+=10){if((wx*wy)%7>2)ctx.fillRect(wx,wy,4,6);}}ctx.fillStyle='rgba(30,30,60,0.8)';}}
 else if(loc.id==='volcano'){ctx.fillStyle='rgba(255,100,0,0.4)';ctx.shadowBlur=50;ctx.shadowColor='rgba(255,100,0,0.6)';ctx.beginPath();ctx.arc(W*0.3,H*0.25,65,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#3a1a0a';ctx.beginPath();ctx.moveTo(W*0.4,GROUND_Y-180);ctx.lineTo(W*0.6,GROUND_Y-180);ctx.lineTo(W*0.7,GROUND_Y);ctx.lineTo(W*0.3,GROUND_Y);ctx.fill();ctx.fillStyle='#ff4500';for(var i=0;i<5;i++){ctx.beginPath();ctx.arc(W*0.45+i*20,GROUND_Y-100+Math.sin(Date.now()/500+i)*10,7,0,Math.PI*2);ctx.fill();}}
 else if(loc.id==='space'){ctx.fillStyle='#fff';for(var i=0;i<60;i++){var sx=(i*97)%W;var sy=(i*53)%Math.floor(GROUND_Y*0.7);var ss=1+((i*7)%3);var twinkle=0.5+Math.sin(Date.now()/1000+i)*0.5;ctx.globalAlpha=twinkle;ctx.fillRect(sx,sy,ss,ss);}ctx.globalAlpha=1;ctx.fillStyle='#ffcc00';ctx.shadowBlur=40;ctx.shadowColor='rgba(255,200,100,0.6)';ctx.beginPath();ctx.arc(W*0.2,H*0.25,35,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='rgba(255,200,100,0.3)';ctx.beginPath();ctx.arc(W*0.2,H*0.25,55,0,Math.PI*2);ctx.fill();ctx.fillStyle='#4a0080';ctx.beginPath();ctx.arc(W*0.7,H*0.4,45,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ff0066';ctx.lineWidth=4;ctx.shadowBlur=15;ctx.shadowColor='#ff0066';ctx.beginPath();ctx.ellipse(W*0.7,H*0.4,65,18,0.3,0,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;}
@@ -681,7 +762,20 @@ else if(multiplayerMode){if(player.y<player2.y){player.draw(ctx);player2.draw(ct
 else{if(player.y<enemy.y){player.draw(ctx);enemy.draw(ctx);}else{enemy.draw(ctx);player.draw(ctx);}}
 ctx.restore();requestAnimationFrame(gameLoop);}
 function nearestEnemyX(){if(currentMode==='survival'){var best=999999,bx=player.x;survivalEnemies.forEach(function(z){if(z.state!=='dead'){var d=Math.abs(z.x-player.x);if(d<best){best=d;bx=z.x;}}});return bx;}if(multiplayerMode&&player2)return player2.x;return enemy.x;}
-window.addEventListener('resize',resize);window.addEventListener('orientationchange',function(){setTimeout(resize,200);});document.getElementById('tut-prev').disabled=true;
+
+// ===== PORTRAIT DETECTION =====
+function checkOrientation(){
+  var overlay = document.getElementById('portrait-overlay');
+  if(window.innerHeight > window.innerWidth){
+    overlay.classList.add('active');
+  } else {
+    overlay.classList.remove('active');
+  }
+}
+checkOrientation();
+window.addEventListener('resize',function(){resize();checkOrientation();});
+window.addEventListener('orientationchange',function(){setTimeout(function(){resize();checkOrientation();},200);});
+document.getElementById('tut-prev').disabled=true;
 if('serviceWorker' in navigator){
   var swReg=null;
   navigator.serviceWorker.register('service-worker.js').then(function(reg){
