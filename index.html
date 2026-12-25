@@ -410,8 +410,7 @@ var selectedChar=null,selectedChar2=null,selectedLoc=null,currentMode='tower',cu
 var isHost=false,isClient=false,peer=null,conn=null,multiplayerMode=false;
 var particles=[],floatingTexts=[];
 var settings={volume:70,difficulty:1},stats={total:0,wins:0,losses:0,maxCombo:0,coins:100,levelsCleared:0,achievements:[],specialsUsed:0,shopPurchases:0,lastDailyReward:null,ownedSkins:[],equippedSkin:null,ownedBoosters:{double_coins:0,shield:0,damage_boost:0},finishers:0,survivalRecord:0,online:0,onlineWins:0,berserkWins:0};
-var buttonPositions={left:{x:20,y:0},right:{x:95,y:0},punch:{x:0,y:0},kick:{x:0,y:0},special:{x:0,y:0},ult:{x:0,y:0}};
-
+var buttonPositions=null;
 function loadProgress(){try{var s=localStorage.getItem('tf_settings');if(s)settings=JSON.parse(s);var st=localStorage.getItem('tf_stats');if(st){var parsed=JSON.parse(st);for(var k in parsed)stats[k]=parsed[k];}var c=localStorage.getItem('tf_chars');if(c){var u=JSON.parse(c);CHARACTERS.forEach(function(x){if(u.indexOf(x.id)>=0)x.unlocked=true;});}var sk=localStorage.getItem('tf_skins');if(sk){var os=JSON.parse(sk);stats.ownedSkins=os;}var eq=localStorage.getItem('tf_equipped_skin');if(eq)stats.equippedSkin=eq;var bt=localStorage.getItem('tf_boosters');if(bt){var ob=JSON.parse(bt);for(var k in ob)stats.ownedBoosters[k]=ob[k];}var bp=localStorage.getItem('tf_btn_pos');if(bp)buttonPositions=JSON.parse(bp);}catch(e){}}
 function saveProgress(){try{localStorage.setItem('tf_settings',JSON.stringify(settings));localStorage.setItem('tf_stats',JSON.stringify(stats));localStorage.setItem('tf_chars',JSON.stringify(CHARACTERS.filter(function(c){return c.unlocked;}).map(function(c){return c.id;})));localStorage.setItem('tf_skins',JSON.stringify(stats.ownedSkins||[]));localStorage.setItem('tf_equipped_skin',stats.equippedSkin||'');localStorage.setItem('tf_boosters',JSON.stringify(stats.ownedBoosters||{}));localStorage.setItem('tf_btn_pos',JSON.stringify(buttonPositions));}catch(e){}}
 loadProgress();
