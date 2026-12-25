@@ -20,9 +20,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;position:fixed;
 .screen.active{display:flex}
 .animated-bg{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#1a0033 0%,#0f0f2e 50%,#2e001a 100%);z-index:0}
 .title-container{position:relative;z-index:2;text-align:center;margin-bottom:20px}
-.game-title{font-size:clamp(32px,8vw,56px);font-weight:900;text-transform:uppercase;background:linear-gradient(135deg,#ffcc00 0%,#ff6600 50%,#ff0066 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;text-shadow:0 0 30px rgba(255,102,0,0.5)}
+.game-title{font-size:clamp(32px,8vw,56px);font-weight:900;text-transform:uppercase;background:linear-gradient(135deg,#ffcc00 0%,#ff6600 50%,#ff0066 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px}
 .game-subtitle{font-size:clamp(12px,3vw,14px);color:#ffcc00;letter-spacing:4px;margin-top:5px}
-.section-title{font-size:clamp(24px,6vw,36px);font-weight:900;text-transform:uppercase;color:#fff;text-shadow:0 0 20px #e94560,0 0 40px rgba(233,69,96,0.5);letter-spacing:2px;margin-bottom:20px;text-align:center;position:relative;z-index:2}
+.section-title{font-size:clamp(24px,6vw,36px);font-weight:900;text-transform:uppercase;color:#fff;text-shadow:0 0 20px #e94560;letter-spacing:2px;margin-bottom:20px;text-align:center;position:relative;z-index:2}
 .btn{background:linear-gradient(135deg,#e94560,#c23152);color:white;border:none;padding:clamp(14px,3vw,18px) clamp(30px,8vw,40px);font-size:clamp(14px,3.5vw,18px);font-weight:bold;border-radius:30px;margin:5px;min-width:200px;letter-spacing:1px;cursor:pointer;position:relative;z-index:2;touch-action:manipulation;box-shadow:0 4px 15px rgba(233,69,96,0.4)}
 .btn:active{transform:scale(0.95)}
 .btn.secondary{background:linear-gradient(135deg,#444,#222)}
@@ -89,13 +89,11 @@ input[type="range"]{width:100px;height:6px;background:#333;border-radius:3px}
 .tutorial-text{color:#fff;font-size:14px;line-height:1.5;margin-bottom:15px}
 .tutorial-nav{display:flex;justify-content:space-between;margin-top:15px}
 
-/* ===== LANDSCAPE GAME LAYOUT ===== */
 #game-container{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000}
 #game-container.active{display:block}
 #ui-wrap{position:absolute;top:0;left:0;width:100%;height:100%}
 canvas{display:block;width:100%;height:100%}
 
-/* HUD сверху — HP бары по краям */
 .hud-top{position:absolute;top:10px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:flex-start;z-index:10}
 .hp-box{width:42%}
 .name-tag{color:white;font-weight:bold;font-size:13px;margin-bottom:4px;text-shadow:2px 2px 0 #000;letter-spacing:1px}
@@ -109,35 +107,27 @@ canvas{display:block;width:100%;height:100%}
 #wave-display{position:absolute;top:50px;left:50%;transform:translateX(-50%);color:#ff0066;font-size:14px;font-weight:bold;z-index:10;text-shadow:2px 2px 0 #000;display:none}
 #combo-display{position:absolute;top:55px;left:50%;transform:translateX(-50%);color:#ffcc00;font-size:24px;font-weight:bold;text-shadow:3px 3px 0 #000,0 0 15px #ff6600;z-index:10;display:none}
 
-/* SUPER слева, УЛЬТА справа — маленькие индикаторы */
-#super-bar-wrap{position:absolute;top:32px;left:15px;width:100px;height:8px;background:rgba(0,0,0,0.7);border:2px solid #fff;border-radius:4px;z-index:15}
-#super-bar{height:100%;width:0%;background:linear-gradient(90deg,#ff00ff,#ffff00);transition:width 0.2s}
-#super-label{position:absolute;top:20px;left:15px;color:#ffcc00;font-size:10px;font-weight:bold;z-index:15;letter-spacing:1px}
-#ult-bar-wrap{position:absolute;top:32px;right:15px;width:100px;height:8px;background:rgba(0,0,0,0.7);border:2px solid #ff0066;border-radius:4px;z-index:15}
-#ult-bar{height:100%;width:0%;background:linear-gradient(90deg,#ff0066,#ff6600);transition:width 0.2s}
-#ult-label{position:absolute;top:20px;right:15px;color:#ff0066;font-size:10px;font-weight:bold;z-index:15;letter-spacing:1px}
-#special-bar-wrap{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);width:140px;height:10px;background:rgba(0,0,0,0.7);border:2px solid #00ffcc;border-radius:5px;z-index:15}
-#special-bar{height:100%;width:0%;background:linear-gradient(90deg,#00ffcc,#00ccff);transition:width 0.2s}
-#special-label{position:absolute;bottom:105px;left:50%;transform:translateX(-50%);color:#00ffcc;font-size:10px;font-weight:bold;z-index:15;letter-spacing:1px}
+/* КРУЖКИ ЗАРЯДА */
+.charge-circles{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:15}
+.charge-circles#super-circles{top:12px}
+.charge-circles#ult-circles{top:42px}
+.charge-circle{width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,0.5);transition:all 0.3s}
+.charge-circle.filled-super{background:linear-gradient(135deg,#00ffcc,#00ccff);border-color:#00ffcc;box-shadow:0 0 12px rgba(0,255,204,0.8)}
+.charge-circle.filled-ult{background:linear-gradient(135deg,#ff0066,#ff6600);border-color:#ff0066;box-shadow:0 0 12px rgba(255,0,102,0.8)}
 
-/* ===== КНОПКИ ПО БОКАМ (LANDSCAPE) ===== */
-.controls-area{position:absolute;bottom:0;left:0;right:0;height:110px;display:flex;justify-content:space-between;align-items:center;padding:0 15px;z-index:20;pointer-events:none}
-.controls-area>*{pointer-events:auto}
-.d-pad,.actions{display:flex;gap:8px;align-items:center}
-.game-btn{width:52px;height:52px;border-radius:50%;border:3px solid rgba(255,255,255,0.9);background:rgba(0,0,0,0.6);color:white;font-size:18px;display:flex;justify-content:center;align-items:center;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 12px rgba(0,0,0,0.5),0 0 15px rgba(255,255,255,0.2);backdrop-filter:blur(4px)}
-.game-btn:active{background:rgba(255,255,255,0.3);transform:scale(0.9)}
-.btn-atk{background:rgba(255,50,50,0.7);border-color:#ff5555}
-.btn-kick{background:rgba(50,150,255,0.7);border-color:#55aaff}
-.btn-blk{background:rgba(50,255,100,0.7);border-color:#55ffaa}
-.btn-jump{background:rgba(200,100,255,0.7);border-color:#cc66ff}
-.btn-upper{background:rgba(255,150,50,0.7);border-color:#ffaa33}
-.btn-dash{background:rgba(100,200,255,0.7);border-color:#66ccff}
-.btn-ult{background:rgba(255,0,102,0.8);border-color:#ff0066;box-shadow:0 0 20px rgba(255,0,102,0.6)}
-.btn-ult.ready{animation:ultPulse 1s infinite}
-.btn-special{background:rgba(0,255,204,0.7);border-color:#00ffcc;box-shadow:0 0 20px rgba(0,255,204,0.6)}
-.btn-special.ready{animation:specialPulse 1s infinite}
+/* DRAGGABLE BUTTONS */
+.draggable-btn{position:absolute;width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,0.9);color:white;font-size:28px;display:flex;justify-content:center;align-items:center;cursor:move;touch-action:none;box-shadow:0 4px 12px rgba(0,0,0,0.5),0 0 15px rgba(255,255,255,0.2);backdrop-filter:blur(4px);z-index:20;user-select:none;-webkit-user-drag:none}
+.draggable-btn:active{cursor:grabbing}
+.draggable-btn.btn-punch{background:rgba(255,50,50,0.7);border-color:#ff5555}
+.draggable-btn.btn-kick{background:rgba(50,150,255,0.7);border-color:#55aaff}
+.draggable-btn.btn-left{background:rgba(100,100,100,0.7);border-color:#aaa}
+.draggable-btn.btn-right{background:rgba(100,100,100,0.7);border-color:#aaa}
+.draggable-btn.btn-special{background:rgba(0,255,204,0.7);border-color:#00ffcc;box-shadow:0 0 20px rgba(0,255,204,0.6)}
+.draggable-btn.btn-special.ready{animation:specPulse 1s infinite}
+.draggable-btn.btn-ult{background:rgba(255,0,102,0.8);border-color:#ff0066;box-shadow:0 0 20px rgba(255,0,102,0.6)}
+.draggable-btn.btn-ult.ready{animation:ultPulse 1s infinite}
+@keyframes specPulse{0%,100%{box-shadow:0 0 20px rgba(0,255,204,0.6)}50%{box-shadow:0 0 40px rgba(0,255,204,1);transform:scale(1.1)}}
 @keyframes ultPulse{0%,100%{box-shadow:0 0 20px rgba(255,0,102,0.6)}50%{box-shadow:0 0 40px rgba(255,0,102,1);transform:scale(1.1)}}
-@keyframes specialPulse{0%,100%{box-shadow:0 0 20px rgba(0,255,204,0.6)}50%{box-shadow:0 0 40px rgba(0,255,204,1);transform:scale(1.1)}}
 
 #message{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);color:white;font-size:clamp(36px,10vw,64px);font-weight:900;text-shadow:4px 4px 0 #000,0 0 30px currentColor;display:none;text-align:center;z-index:50}
 #message.show{display:block;animation:msgPop 0.5s ease-out}
@@ -162,7 +152,6 @@ canvas{display:block;width:100%;height:100%}
 #room-code-input{width:100%;padding:15px;font-size:24px;text-align:center;background:rgba(0,0,0,0.5);border:2px solid #fff;border-radius:10px;color:#fff;margin:15px 0;letter-spacing:4px}
 #connection-status{color:#aaa;font-size:14px;margin:10px 0}
 
-/* ===== PORTRAIT OVERLAY ===== */
 #portrait-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:9999;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
 #portrait-overlay.active{display:flex}
 #portrait-overlay .rotate-icon{font-size:80px;margin-bottom:20px;animation:rotateHint 2s ease-in-out infinite}
@@ -170,19 +159,13 @@ canvas{display:block;width:100%;height:100%}
 #portrait-overlay .rotate-text{font-size:24px;color:#ffcc00;font-weight:bold;margin-bottom:10px}
 #portrait-overlay .rotate-sub{font-size:14px;color:#aaa}
 
-@media (orientation:portrait){
-  #portrait-overlay.active{display:flex}
-}
-@media (orientation:landscape){
-  #portrait-overlay.active{display:none}
-}
-
-@media (max-width:600px){.char-card,.shop-card{width:140px;padding:10px}.loc-card{width:160px;padding:10px}.game-btn{width:46px;height:46px;font-size:16px}.controls-area{padding:0 10px;height:100px}#super-bar-wrap{width:80px}#ult-bar-wrap{width:80px}}
+@media (orientation:portrait){#portrait-overlay.active{display:flex}}
+@media (orientation:landscape){#portrait-overlay.active{display:none}}
+@media (max-width:600px){.char-card,.shop-card{width:140px;padding:10px}.loc-card{width:160px;padding:10px}.draggable-btn{width:58px;height:58px;font-size:24px}}
 </style>
 </head>
 <body>
 
-<!-- PORTRAIT OVERLAY -->
 <div id="portrait-overlay">
   <div class="rotate-icon">📱</div>
   <div class="rotate-text">ПОВЕРНИ ТЕЛЕФОН</div>
@@ -290,7 +273,7 @@ canvas{display:block;width:100%;height:100%}
 <button class="back-btn" onclick="showScreen('main-menu')">НАЗАД</button>
 <div class="section-title">ОБУЧЕНИЕ</div>
 <div class="tutorial-container">
-<div class="tutorial-step active" data-step="1"><div class="tutorial-title">УПРАВЛЕНИЕ</div><div class="tutorial-text"><b>Телефон (landscape):</b><br>Левая сторона: ◀ ▶ ^ (движение)<br>Правая сторона: Щ С А У Н Р УЛ<br><br><b>ПК:</b> WASD + F/G/H + U/C<br><br><b>Онлайн:</b><br>Создай комнату → код другу → бой!</div></div>
+<div class="tutorial-step active" data-step="1"><div class="tutorial-title">УПРАВЛЕНИЕ</div><div class="tutorial-text"><b>6 КНОПОК (перетаскивай!):</b><br>◀ ▶ - движение<br>👊 УДАР<br>🦶 НОГА<br>⚡ СПЕЦ (3 заряда)<br>💥 УЛЬТА (3 заряда)<br><br>Двойной тап ◀ или ▶ = РЫВОК 💨</div></div>
 <div class="tutorial-step" data-step="2"><div class="tutorial-title">БЕРСЕРК</div><div class="tutorial-text"><b>Новый персонаж!</b><br>Чем меньше HP — тем сильнее!<br>При 0% HP: x3.5 урон + 70% защита<br><br>СПЕЦ: ЯРОСТЬ — теряет 30% HP но получает x3 урон на 5 сек</div></div>
 <div class="tutorial-step" data-step="3"><div class="tutorial-title">РЕЖИМЫ</div><div class="tutorial-text">Аркада - 6 уровней<br>Выживание - волны зомби<br>Босс-раш - 5 боссов<br>Онлайн - бой с другом<br>9 персонажей с уникальными чертами!</div></div>
 <div class="tutorial-nav">
@@ -300,9 +283,10 @@ canvas{display:block;width:100%;height:100%}
 </div>
 </div>
 </div>
+
 <div id="game-container"><div id="ui-wrap">
 <canvas id="gameCanvas"></canvas>
-<div class="pause-btn" id="pause-btn" onclick="togglePause()">II</div>
+<div class="pause-btn" id="pause-btn" onclick="togglePause()">⏸</div>
 <div class="active-boosters" id="active-boosters"></div>
 <div class="hud-top">
 <div class="hp-box"><div class="name-tag" id="p1-name">ИГРОК 1</div><div class="hp-bar-bg"><div class="hp-fill" id="p1-hp"></div></div></div>
@@ -311,27 +295,28 @@ canvas{display:block;width:100%;height:100%}
 <div id="timer">90</div><div id="level-display">БОЙ</div>
 <div id="wave-display">ВОЛНА 1</div>
 <div id="combo-display">COMBO x<span id="combo-count">0</span>!</div>
-<div id="super-label">SUPER</div><div id="super-bar-wrap"><div id="super-bar"></div></div>
-<div id="ult-label">УЛЬТА</div><div id="ult-bar-wrap"><div id="ult-bar"></div></div>
-<div id="special-label">СПЕЦ</div><div id="special-bar-wrap"><div id="special-bar"></div></div>
-<div class="controls-area">
-<div class="d-pad" id="left-controls">
-<div class="game-btn" id="btn-left">&lt;</div>
-<div class="game-btn" id="btn-right">&gt;</div>
-<div class="game-btn btn-jump" id="btn-jump">^</div>
+
+<div class="charge-circles" id="super-circles">
+<div class="charge-circle" id="spec-1"></div>
+<div class="charge-circle" id="spec-2"></div>
+<div class="charge-circle" id="spec-3"></div>
 </div>
-<div class="actions" id="right-controls">
-<div class="game-btn btn-blk" id="btn-block">Щ</div>
-<div class="game-btn btn-special" id="btn-special">С</div>
-<div class="game-btn btn-upper" id="btn-upper">А</div>
-<div class="game-btn btn-atk" id="btn-punch">У</div>
-<div class="game-btn btn-kick" id="btn-kick">Н</div>
-<div class="game-btn btn-dash" id="btn-dash">Р</div>
-<div class="game-btn btn-ult" id="btn-ult">УЛ</div>
+<div class="charge-circles" id="ult-circles">
+<div class="charge-circle" id="ult-1"></div>
+<div class="charge-circle" id="ult-2"></div>
+<div class="charge-circle" id="ult-3"></div>
 </div>
-</div>
+
+<div class="draggable-btn btn-left" id="btn-left" style="left:20px;bottom:20px">◀</div>
+<div class="draggable-btn btn-right" id="btn-right" style="left:95px;bottom:20px">▶</div>
+<div class="draggable-btn btn-punch" id="btn-punch" style="right:200px;bottom:20px">👊</div>
+<div class="draggable-btn btn-kick" id="btn-kick" style="right:130px;bottom:20px">🦶</div>
+<div class="draggable-btn btn-special" id="btn-special" style="right:60px;bottom:20px">⚡</div>
+<div class="draggable-btn btn-ult" id="btn-ult" style="right:20px;bottom:100px">💥</div>
+
 <div id="message"><div id="msg-text"></div><div id="msg-sub"></div></div>
 </div></div>
+
 <div id="pause-overlay" class="modal-overlay"><div class="modal">
 <div class="modal-title">ПАУЗА</div>
 <div class="modal-text">Что делаем?</div>
@@ -345,45 +330,46 @@ canvas{display:block;width:100%;height:100%}
 <div class="boost-choice" id="boost-choice"></div>
 </div></div>
 <div class="modal-overlay" id="modal"><div class="modal"><div class="modal-title" id="modal-title">ВНИМАНИЕ</div><div class="modal-text" id="modal-text">Текст</div><button class="btn small" onclick="closeModal()">OK</button></div></div>
+
 <script>
 var CHARACTERS=[
-{id:'custom',name:'IMBA',color:'#ff0066',emoji:'E',hp:300,speed:380,dmg:2.5,desc:'Regeneraciya HP',stats:{hp:4,spd:5,dmg:4},unlocked:true,imba:true,bonus:'Regen 1HP/sek',special:'Energo-vzryv',hat:'crown'},
-{id:'blue',name:'BOEC',color:'#3498db',emoji:'K',hp:100,speed:220,dmg:1.0,desc:'Balans',stats:{hp:3,spd:3,dmg:3},unlocked:true,bonus:'Net',special:'Kombo x3',hat:'bandana'},
-{id:'red',name:'NINDZYA',color:'#e74c3c',emoji:'N',hp:80,speed:280,dmg:0.9,desc:'Bystriy',stats:{hp:2,spd:5,dmg:2},unlocked:true,bonus:'+20% skorosti',special:'Teleport',hat:'mask'},
-{id:'green',name:'GROMILA',color:'#27ae60',emoji:'G',hp:130,speed:180,dmg:1.3,desc:'Moshchniy',stats:{hp:5,spd:2,dmg:4},unlocked:true,bonus:'+30% HP',special:'Zemletryasenie',hat:'helm'},
-{id:'purple',name:'TEN',color:'#9b59b6',emoji:'T',hp:90,speed:250,dmg:1.1,desc:'Kombo-master',stats:{hp:2,spd:4,dmg:3},unlocked:false,cost:500,bonus:'+15% kombo',special:'Ignor blok',hat:'hood'},
-{id:'gold',name:'CHEMPION',color:'#f39c12',emoji:'C',hp:110,speed:240,dmg:1.2,desc:'Legenda',stats:{hp:4,spd:4,dmg:4},unlocked:false,cost:1000,bonus:'+25% monet',special:'Udar+lechenie',hat:'crown'},
-{id:'orange',name:'LUCHNIK',color:'#ff8c00',emoji:'L',hp:90,speed:230,dmg:1.1,desc:'Dalniy boy',stats:{hp:3,spd:3,dmg:4},unlocked:false,cost:700,bonus:'+20% dalnost',special:'Zalp strel',hat:'hood'},
-{id:'cyan',name:'MAG',color:'#00ced1',emoji:'M',hp:85,speed:260,dmg:1.2,desc:'Teleportaciya',stats:{hp:3,spd:4,dmg:3},unlocked:false,cost:800,bonus:'+15% shans krit',special:'Teleport+udar',hat:'wizard'},
-{id:'brown',name:'BERSERK',color:'#8B0000',emoji:'B',hp:110,speed:240,dmg:1.0,desc:'Menyshe HP = silnee!',stats:{hp:3,spd:4,dmg:3},unlocked:false,cost:600,bonus:'Yarost pri nizkom HP',special:'Yarost x3',hat:'berserker'}
+{id:'custom',name:'IMBA',color:'#ff0066',emoji:'⚡',hp:300,speed:380,dmg:2.5,desc:'Regeneraciya HP',stats:{hp:4,spd:5,dmg:4},unlocked:true,imba:true,bonus:'Regen 1HP/sek',special:'Energo-vzryv',hat:'crown'},
+{id:'blue',name:'BOEC',color:'#3498db',emoji:'🥋',hp:100,speed:220,dmg:1.0,desc:'Balans',stats:{hp:3,spd:3,dmg:3},unlocked:true,bonus:'Net',special:'Kombo x3',hat:'bandana'},
+{id:'red',name:'NINDZYA',color:'#e74c3c',emoji:'🥷',hp:80,speed:280,dmg:0.9,desc:'Bystriy',stats:{hp:2,spd:5,dmg:2},unlocked:true,bonus:'+20% skorosti',special:'Teleport',hat:'mask'},
+{id:'green',name:'GROMILA',color:'#27ae60',emoji:'💪',hp:130,speed:180,dmg:1.3,desc:'Moshchniy',stats:{hp:5,spd:2,dmg:4},unlocked:true,bonus:'+30% HP',special:'Zemletryasenie',hat:'helm'},
+{id:'purple',name:'TEN',color:'#9b59b6',emoji:'👤',hp:90,speed:250,dmg:1.1,desc:'Kombo-master',stats:{hp:2,spd:4,dmg:3},unlocked:false,cost:500,bonus:'+15% kombo',special:'Ignor blok',hat:'hood'},
+{id:'gold',name:'CHEMPION',color:'#f39c12',emoji:'👑',hp:110,speed:240,dmg:1.2,desc:'Legenda',stats:{hp:4,spd:4,dmg:4},unlocked:false,cost:1000,bonus:'+25% monet',special:'Udar+lechenie',hat:'crown'},
+{id:'orange',name:'LUCHNIK',color:'#ff8c00',emoji:'🏹',hp:90,speed:230,dmg:1.1,desc:'Dalniy boy',stats:{hp:3,spd:3,dmg:4},unlocked:false,cost:700,bonus:'+20% dalnost',special:'Zalp strel',hat:'hood'},
+{id:'cyan',name:'MAG',color:'#00ced1',emoji:'🔮',hp:85,speed:260,dmg:1.2,desc:'Teleportaciya',stats:{hp:3,spd:4,dmg:3},unlocked:false,cost:800,bonus:'+15% shans krit',special:'Teleport+udar',hat:'wizard'},
+{id:'brown',name:'BERSERK',color:'#8B0000',emoji:'🪓',hp:110,speed:240,dmg:1.0,desc:'Menyshe HP = silnee!',stats:{hp:3,spd:4,dmg:3},unlocked:false,cost:600,bonus:'Yarost pri nizkom HP',special:'Yarost x3',hat:'berserker'}
 ];
 var SKINS=[
-{id:'skin_blue_fire',charId:'blue',name:'OGNENNIY',color:'#ff4500',cost:300,desc:'Ognenniy boec',emoji:'F'},
-{id:'skin_blue_ice',charId:'blue',name:'LEDYANOY',color:'#00ccff',cost:300,desc:'Ledyanoy boec',emoji:'I'},
-{id:'skin_blue_gold',charId:'blue',name:'ZOLOTOY',color:'#ffd700',cost:500,desc:'Zolotoy boec',emoji:'G'},
-{id:'skin_red_shadow',charId:'red',name:'TEN',color:'#4a0080',cost:400,desc:'Ten nindzya',emoji:'S'},
-{id:'skin_red_blood',charId:'red',name:'KROVAVIY',color:'#8b0000',cost:400,desc:'Krovaviy nindzya',emoji:'B'},
-{id:'skin_green_titan',charId:'green',name:'TITAN',color:'#556b2f',cost:500,desc:'Titan gromila',emoji:'T'},
-{id:'skin_green_radio',charId:'green',name:'RADIOAKTIVNIY',color:'#39ff14',cost:600,desc:'Radioaktivniy',emoji:'R'},
-{id:'skin_purple_void',charId:'purple',name:'PUSTOTA',color:'#1a0033',cost:700,desc:'Pustota ten',emoji:'V'},
-{id:'skin_gold_royal',charId:'gold',name:'KOROLEVSKIY',color:'#ff1493',cost:800,desc:'Korolevskiy chempion',emoji:'K'},
-{id:'skin_imba_cosmic',charId:'custom',name:'KOSMIK',color:'#9400d3',cost:1000,desc:'Kosmicheskaya imba',emoji:'C'},
-{id:'skin_orange_phoenix',charId:'orange',name:'FENIKS',color:'#ff4500',cost:600,desc:'Feniks luchnik',emoji:'P'},
-{id:'skin_cyan_storm',charId:'cyan',name:'SHTORM',color:'#008b8b',cost:700,desc:'Shtormovoy mag',emoji:'S'},
-{id:'skin_brown_rage',charId:'brown',name:'YAROSTNIY',color:'#4a0000',cost:500,desc:'Yarostniy berserk',emoji:'R'}
+{id:'skin_blue_fire',charId:'blue',name:'OGNENNIY',color:'#ff4500',cost:300,desc:'Ognenniy boec',emoji:'🔥'},
+{id:'skin_blue_ice',charId:'blue',name:'LEDYANOY',color:'#00ccff',cost:300,desc:'Ledyanoy boec',emoji:'❄️'},
+{id:'skin_blue_gold',charId:'blue',name:'ZOLOTOY',color:'#ffd700',cost:500,desc:'Zolotoy boec',emoji:'✨'},
+{id:'skin_red_shadow',charId:'red',name:'TEN',color:'#4a0080',cost:400,desc:'Ten nindzya',emoji:'🌑'},
+{id:'skin_red_blood',charId:'red',name:'KROVAVIY',color:'#8b0000',cost:400,desc:'Krovaviy nindzya',emoji:'🩸'},
+{id:'skin_green_titan',charId:'green',name:'TITAN',color:'#556b2f',cost:500,desc:'Titan gromila',emoji:'🗿'},
+{id:'skin_green_radio',charId:'green',name:'RADIOAKTIVNIY',color:'#39ff14',cost:600,desc:'Radioaktivniy',emoji:'☢️'},
+{id:'skin_purple_void',charId:'purple',name:'PUSTOTA',color:'#1a0033',cost:700,desc:'Pustota ten',emoji:'🕳️'},
+{id:'skin_gold_royal',charId:'gold',name:'KOROLEVSKIY',color:'#ff1493',cost:800,desc:'Korolevskiy chempion',emoji:'💎'},
+{id:'skin_imba_cosmic',charId:'custom',name:'KOSMIK',color:'#9400d3',cost:1000,desc:'Kosmicheskaya imba',emoji:'🌌'},
+{id:'skin_orange_phoenix',charId:'orange',name:'FENIKS',color:'#ff4500',cost:600,desc:'Feniks luchnik',emoji:'🦅'},
+{id:'skin_cyan_storm',charId:'cyan',name:'SHTORM',color:'#008b8b',cost:700,desc:'Shtormovoy mag',emoji:'⛈️'},
+{id:'skin_brown_rage',charId:'brown',name:'YAROSTNIY',color:'#4a0000',cost:500,desc:'Yarostniy berserk',emoji:'😡'}
 ];
 var BOOSTERS=[
-{id:'double_coins',name:'X2 MONETI',cost:100,desc:'Dvoynie moneti za boy',emoji:'2',type:'coins'},
-{id:'shield',name:'SCHIT',cost:150,desc:'Blokiruet 1 porazhenie',emoji:'S',type:'shield'},
-{id:'damage_boost',name:'+50% URON',cost:200,desc:'+50% urona na 1 boy',emoji:'D',type:'damage'}
+{id:'double_coins',name:'X2 MONETI',cost:100,desc:'Dvoynie moneti za boy',emoji:'💰',type:'coins'},
+{id:'shield',name:'SCHIT',cost:150,desc:'Blokiruet 1 porazhenie',emoji:'🛡️',type:'shield'},
+{id:'damage_boost',name:'+50% URON',cost:200,desc:'+50% urona na 1 boy',emoji:'⚔️',type:'damage'}
 ];
 var SURVIVAL_BOOSTS=[
-{id:'hp_up',name:'+50 HP',desc:'Maksimum HP +50',emoji:'+',apply:function(p){p.maxHp+=50;p.hp+=50;}},
-{id:'dmg_up',name:'+20% URON',desc:'Uron +20%',emoji:'!',apply:function(p){p.dmgMult*=1.2;}},
-{id:'spd_up',name:'+15% SKR',desc:'Skorost +15%',emoji:'>',apply:function(p){p.speed*=1.15;}},
-{id:'regen',name:'REGEN',desc:'+2 HP/sek',emoji:'H',apply:function(p){p.regenRate=(p.regenRate||0)+2;}},
-{id:'crit',name:'+25% KRIT',desc:'Shans krit +25%',emoji:'*',apply:function(p){p.critChance=(p.critChance||0)+0.25;}},
-{id:'cooldown',name:'-20% CD',desc:'Kuldau -20%',emoji:'C',apply:function(p){p.cooldownMult=(p.cooldownMult||1)*0.8;}}
+{id:'hp_up',name:'+50 HP',desc:'Maksimum HP +50',emoji:'❤️',apply:function(p){p.maxHp+=50;p.hp+=50;}},
+{id:'dmg_up',name:'+20% URON',desc:'Uron +20%',emoji:'⚔️',apply:function(p){p.dmgMult*=1.2;}},
+{id:'spd_up',name:'+15% SKR',desc:'Skorost +15%',emoji:'💨',apply:function(p){p.speed*=1.15;}},
+{id:'regen',name:'REGEN',desc:'+2 HP/sek',emoji:'💚',apply:function(p){p.regenRate=(p.regenRate||0)+2;}},
+{id:'crit',name:'+25% KRIT',desc:'Shans krit +25%',emoji:'💥',apply:function(p){p.critChance=(p.critChance||0)+0.25;}},
+{id:'cooldown',name:'-20% CD',desc:'Kuldau -20%',emoji:'⏱️',apply:function(p){p.cooldownMult=(p.cooldownMult||1)*0.8;}}
 ];
 var LOCATIONS=[
 {id:'arena',name:'ARENA',desc:'Klassika',bg:['#1a1a3e','#4a2a5e','#e94560'],bonus:'Net'},
@@ -410,22 +396,24 @@ var BOSS_RASH=[
 {type:'boss',hp:400,speed:240,dmg:1.6,ai:0.93,name:'FINAL BOSS',boss:true}
 ];
 var ACHIEVEMENTS=[
-{id:'first_win',name:'PERVAYA KROV',desc:'Vigrai perviy boy',icon:'R',check:function(s){return s.wins>=1}},
-{id:'combo5',name:'KOMBO-MASTER',desc:'Soberi kombo x5',icon:'F',check:function(s){return s.maxCombo>=5}},
-{id:'tower_clear',name:'POKORITEL',desc:'Proidi vse 6 urovney',icon:'W',check:function(s){return s.levelsCleared>=6}},
-{id:'wins10',name:'VETERAN',desc:'Vigrai 10 boyev',icon:'S',check:function(s){return s.wins>=10}},
-{id:'use_special',name:'SPETSNAZ',desc:'Ispolzuy specialniy priem',icon:'Z',check:function(s){return (s.specialsUsed||0)>=1}},
-{id:'shop_buy',name:'POKUPATEL',desc:'Kupi chto-nibud v magazine',icon:'P',check:function(s){return (s.shopPurchases||0)>=1}},
-{id:'survive10',name:'VYZHIVSHIY',desc:'Dostigni volny 10',icon:'V',check:function(s){return (s.survivalRecord||0)>=10}},
-{id:'online_win',name:'ONLINE BOEC',desc:'Vigrai online boy',icon:'O',check:function(s){return (s.onlineWins||0)>=1}},
-{id:'berserk_win',name:'BERSERK',desc:'Vigrai kak Berserk',icon:'B',check:function(s){return (s.berserkWins||0)>=1}}
+{id:'first_win',name:'PERVAYA KROV',desc:'Vigrai perviy boy',icon:'🩸',check:function(s){return s.wins>=1}},
+{id:'combo5',name:'KOMBO-MASTER',desc:'Soberi kombo x5',icon:'🔥',check:function(s){return s.maxCombo>=5}},
+{id:'tower_clear',name:'POKORITEL',desc:'Proidi vse 6 urovney',icon:'🏆',check:function(s){return s.levelsCleared>=6}},
+{id:'wins10',name:'VETERAN',desc:'Vigrai 10 boyev',icon:'⭐',check:function(s){return s.wins>=10}},
+{id:'use_special',name:'SPETSNAZ',desc:'Ispolzuy specialniy priem',icon:'⚡',check:function(s){return (s.specialsUsed||0)>=1}},
+{id:'shop_buy',name:'POKUPATEL',desc:'Kupi chto-nibud v magazine',icon:'🛒',check:function(s){return (s.shopPurchases||0)>=1}},
+{id:'survive10',name:'VYZHIVSHIY',desc:'Dostigni volny 10',icon:'🏅',check:function(s){return (s.survivalRecord||0)>=10}},
+{id:'online_win',name:'ONLINE BOEC',desc:'Vigrai online boy',icon:'🌐',check:function(s){return (s.onlineWins||0)>=1}},
+{id:'berserk_win',name:'BERSERK',desc:'Vigrai kak Berserk',icon:'🪓',check:function(s){return (s.berserkWins||0)>=1}}
 ];
-var selectedChar=null,selectedChar2=null,selectedLoc=null,currentMode='tower',currentLevel=0,survivalCount=0,survivalWave=0,survivalEnemies=[],survivalBoosts=[],player,player2,enemy,screenShake=0,slowMo=1,slowMoTimer=0,roundTimer=90,roundTimerAccum=0,roundActive=false,comboCount=0,comboTimer=0,superCharge=0,ultCharge=0,specialCharge=0,enemyUltCharge=0,enemySpecialCharge=0,specialsUsed=0,keys={left:false,right:false,up:false,down:false},keys2={left:false,right:false,up:false,down:false},isPlaying=false,isPaused=false,lastTime=0,W,H,GROUND_Y,lastTapTime={left:0,right:0},lastTapTime2={left:0,right:0},tutorialStep=1,currentShopTab='skins';
+var selectedChar=null,selectedChar2=null,selectedLoc=null,currentMode='tower',currentLevel=0,survivalCount=0,survivalWave=0,survivalEnemies=[],survivalBoosts=[],player,player2,enemy,screenShake=0,slowMo=1,slowMoTimer=0,roundTimer=90,roundTimerAccum=0,roundActive=false,comboCount=0,comboTimer=0,superCharge=0,ultCharge=0,specialsUsed=0,keys={left:false,right:false},isPlaying=false,isPaused=false,lastTime=0,W,H,GROUND_Y,lastTapTime={left:0,right:0},tutorialStep=1,currentShopTab='skins';
 var isHost=false,isClient=false,peer=null,conn=null,multiplayerMode=false;
 var particles=[],floatingTexts=[];
 var settings={volume:70,difficulty:1},stats={total:0,wins:0,losses:0,maxCombo:0,coins:100,levelsCleared:0,achievements:[],specialsUsed:0,shopPurchases:0,lastDailyReward:null,ownedSkins:[],equippedSkin:null,ownedBoosters:{double_coins:0,shield:0,damage_boost:0},finishers:0,survivalRecord:0,online:0,onlineWins:0,berserkWins:0};
-function loadProgress(){try{var s=localStorage.getItem('tf_settings');if(s)settings=JSON.parse(s);var st=localStorage.getItem('tf_stats');if(st){var parsed=JSON.parse(st);for(var k in parsed)stats[k]=parsed[k];}var c=localStorage.getItem('tf_chars');if(c){var u=JSON.parse(c);CHARACTERS.forEach(function(x){if(u.indexOf(x.id)>=0)x.unlocked=true;});}var sk=localStorage.getItem('tf_skins');if(sk){var os=JSON.parse(sk);stats.ownedSkins=os;}var eq=localStorage.getItem('tf_equipped_skin');if(eq)stats.equippedSkin=eq;var bt=localStorage.getItem('tf_boosters');if(bt){var ob=JSON.parse(bt);for(var k in ob)stats.ownedBoosters[k]=ob[k];}}catch(e){}}
-function saveProgress(){try{localStorage.setItem('tf_settings',JSON.stringify(settings));localStorage.setItem('tf_stats',JSON.stringify(stats));localStorage.setItem('tf_chars',JSON.stringify(CHARACTERS.filter(function(c){return c.unlocked;}).map(function(c){return c.id;})));localStorage.setItem('tf_skins',JSON.stringify(stats.ownedSkins||[]));localStorage.setItem('tf_equipped_skin',stats.equippedSkin||'');localStorage.setItem('tf_boosters',JSON.stringify(stats.ownedBoosters||{}));}catch(e){}}
+var buttonPositions={left:{x:20,y:0},right:{x:95,y:0},punch:{x:0,y:0},kick:{x:0,y:0},special:{x:0,y:0},ult:{x:0,y:0}};
+
+function loadProgress(){try{var s=localStorage.getItem('tf_settings');if(s)settings=JSON.parse(s);var st=localStorage.getItem('tf_stats');if(st){var parsed=JSON.parse(st);for(var k in parsed)stats[k]=parsed[k];}var c=localStorage.getItem('tf_chars');if(c){var u=JSON.parse(c);CHARACTERS.forEach(function(x){if(u.indexOf(x.id)>=0)x.unlocked=true;});}var sk=localStorage.getItem('tf_skins');if(sk){var os=JSON.parse(sk);stats.ownedSkins=os;}var eq=localStorage.getItem('tf_equipped_skin');if(eq)stats.equippedSkin=eq;var bt=localStorage.getItem('tf_boosters');if(bt){var ob=JSON.parse(bt);for(var k in ob)stats.ownedBoosters[k]=ob[k];}var bp=localStorage.getItem('tf_btn_pos');if(bp)buttonPositions=JSON.parse(bp);}catch(e){}}
+function saveProgress(){try{localStorage.setItem('tf_settings',JSON.stringify(settings));localStorage.setItem('tf_stats',JSON.stringify(stats));localStorage.setItem('tf_chars',JSON.stringify(CHARACTERS.filter(function(c){return c.unlocked;}).map(function(c){return c.id;})));localStorage.setItem('tf_skins',JSON.stringify(stats.ownedSkins||[]));localStorage.setItem('tf_equipped_skin',stats.equippedSkin||'');localStorage.setItem('tf_boosters',JSON.stringify(stats.ownedBoosters||{}));localStorage.setItem('tf_btn_pos',JSON.stringify(buttonPositions));}catch(e){}}
 loadProgress();
 var canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d');
 var audioCtx=null;
@@ -436,155 +424,128 @@ function switchShopTab(tab){currentShopTab=tab;document.querySelectorAll('.shop-
 function renderShop(){document.getElementById('shop-coin-count').innerText=stats.coins;renderShopContent();}
 function renderShopContent(){var content=document.getElementById('shop-content');content.innerHTML='';
 if(currentShopTab==='skins'){
-SKINS.forEach(function(skin){var owned=(stats.ownedSkins||[]).indexOf(skin.id)>=0;var equipped=stats.equippedSkin===skin.id;var card=document.createElement('div');card.className='shop-card';var tag=owned?(equipped?'<div class="owned-tag">EQ</div>':'<div class="owned-tag">OK</div>'):'<div class="lock-icon">LOCK</div>';var price=owned?'':('<div class="shop-price">'+skin.cost+' MONET</div>');var eqText=equipped?'<div class="shop-equipped">NADET</div>':(owned?'<div class="shop-owned">KUPILENO</div>':'');card.innerHTML=tag+'<div class="shop-preview" style="background:linear-gradient(135deg,'+skin.color+','+skin.color+'88)">'+skin.emoji+'</div><div class="shop-name">'+skin.name+'</div><div class="shop-desc">'+skin.desc+'</div>'+eqText+price;
+SKINS.forEach(function(skin){var owned=(stats.ownedSkins||[]).indexOf(skin.id)>=0;var equipped=stats.equippedSkin===skin.id;var card=document.createElement('div');card.className='shop-card';var tag=owned?(equipped?'<div class="owned-tag">EQ</div>':'<div class="owned-tag">OK</div>'):'<div class="lock-icon">🔒</div>';var price=owned?'':('<div class="shop-price">'+skin.cost+' 💰</div>');var eqText=equipped?'<div class="shop-equipped">✅ NADET</div>':(owned?'<div class="shop-owned">✅ KUPILENO</div>':'');card.innerHTML=tag+'<div class="shop-preview" style="background:linear-gradient(135deg,'+skin.color+','+skin.color+'88)">'+skin.emoji+'</div><div class="shop-name">'+skin.name+'</div><div class="shop-desc">'+skin.desc+'</div>'+eqText+price;
 if(!owned){card.addEventListener('click',function(){buySkin(skin);});}
 else if(!equipped){card.addEventListener('click',function(){equipSkin(skin);});}
 content.appendChild(card);});}
 else if(currentShopTab==='boosters'){
-BOOSTERS.forEach(function(b){var count=stats.ownedBoosters[b.id]||0;var card=document.createElement('div');card.className='shop-card';card.innerHTML='<div class="shop-preview" style="background:linear-gradient(135deg,#ff0066,#ff6600)">'+b.emoji+'</div><div class="shop-name">'+b.name+'</div><div class="shop-desc">'+b.desc+'</div><div class="shop-owned">x'+count+'</div><div class="shop-price">'+b.cost+' MONET</div>';
+BOOSTERS.forEach(function(b){var count=stats.ownedBoosters[b.id]||0;var card=document.createElement('div');card.className='shop-card';card.innerHTML='<div class="shop-preview" style="background:linear-gradient(135deg,#ff0066,#ff6600)">'+b.emoji+'</div><div class="shop-name">'+b.name+'</div><div class="shop-desc">'+b.desc+'</div><div class="shop-owned">x'+count+'</div><div class="shop-price">'+b.cost+' 💰</div>';
 card.addEventListener('click',function(){buyBooster(b);});
 content.appendChild(card);});}
 else if(currentShopTab==='daily'){
 var today=new Date().toDateString();var lastDaily=stats.lastDailyReward;var canClaim=!lastDaily||lastDaily!==today;
 var dailyDiv=document.createElement('div');dailyDiv.style.textAlign='center';dailyDiv.style.padding='20px';
-dailyDiv.innerHTML='<div style="font-size:60px;margin-bottom:20px">🎁</div><div style="font-size:24px;color:#ffcc00;margin-bottom:15px">EZHE-DNEVNAYA NAGRADA</div><div style="font-size:16px;color:#fff;margin-bottom:20px">Poluchi 50 monet kazhdiy den!</div><div style="font-size:14px;color:#aaa;margin-bottom:20px">Posledniy raz: '+(lastDaily||'Nikogda')+'</div>'+(canClaim?'<button class="btn gold" id="claim-daily">POLUCHIT 50 MONET</button>':'<div style="color:#2ecc71;font-size:16px">Uzhe polucheno segodnya!</div>');
+dailyDiv.innerHTML='<div style="font-size:60px;margin-bottom:20px">🎁</div><div style="font-size:24px;color:#ffcc00;margin-bottom:15px">ЕЖЕДНЕВНАЯ НАГРАДА</div><div style="font-size:16px;color:#fff;margin-bottom:20px">Получи 50 монет каждый день!</div><div style="font-size:14px;color:#aaa;margin-bottom:20px">Последний раз: '+(lastDaily||'Никогда')+'</div>'+(canClaim?'<button class="btn gold" id="claim-daily">ПОЛУЧИТЬ 50 💰</button>':'<div style="color:#2ecc71;font-size:16px">✅ Уже получено сегодня!</div>');
 content.appendChild(dailyDiv);
 if(canClaim){setTimeout(function(){var btn=document.getElementById('claim-daily');if(btn){btn.addEventListener('click',function(){claimDaily();});}},100);}}}
-function buySkin(skin){if(stats.coins>=skin.cost){if(confirm('Kupit skin '+skin.name+' za '+skin.cost+' monet?')){stats.coins-=skin.cost;if(!stats.ownedSkins)stats.ownedSkins=[];stats.ownedSkins.push(skin.id);stats.shopPurchases=(stats.shopPurchases||0)+1;saveProgress();playSound('buy');showModal('KUPLENO!','Skin '+skin.name+' kuplen!');renderShop();checkAchievements();}}else{showModal('NE HVATAET','Nuzhno '+skin.cost+' monet. U tebya: '+stats.coins);}}
-function equipSkin(skin){stats.equippedSkin=skin.id;saveProgress();playSound('click');showModal('NADETO!','Skin '+skin.name+' nadet');renderShopContent();}
-function buyBooster(b){if(stats.coins>=b.cost){if(confirm('Kupit '+b.name+' za '+b.cost+' monet?')){stats.coins-=b.cost;if(!stats.ownedBoosters[b.id])stats.ownedBoosters[b.id]=0;stats.ownedBoosters[b.id]++;stats.shopPurchases=(stats.shopPurchases||0)+1;saveProgress();playSound('buy');showModal('KUPLENO!','Polucheno: '+b.name+' (x'+stats.ownedBoosters[b.id]+')');renderShopContent();checkAchievements();}}else{showModal('NE HVATAET','Nuzhno '+b.cost+' monet. U tebya: '+stats.coins);}}
-function claimDaily(){var today=new Date().toDateString();if(stats.lastDailyReward===today)return;stats.lastDailyReward=today;stats.coins+=50;saveProgress();playSound('super');showModal('NAGRADA!','Polucheno 50 monet!');renderShopContent();checkAchievements();}
+function buySkin(skin){if(stats.coins>=skin.cost){if(confirm('Купить '+skin.name+' за '+skin.cost+' монет?')){stats.coins-=skin.cost;if(!stats.ownedSkins)stats.ownedSkins=[];stats.ownedSkins.push(skin.id);stats.shopPurchases=(stats.shopPurchases||0)+1;saveProgress();playSound('buy');showModal('🎉 КУПЛЕНО!','Скин '+skin.name+' куплен!');renderShop();checkAchievements();}}else{showModal('❌ НЕ ХВАТАЕТ','Нужно '+skin.cost+' монет. У тебя: '+stats.coins);}}
+function equipSkin(skin){stats.equippedSkin=skin.id;saveProgress();playSound('click');showModal('✅ НАДЕТО!','Скин '+skin.name+' надет');renderShopContent();}
+function buyBooster(b){if(stats.coins>=b.cost){if(confirm('Купить '+b.name+' за '+b.cost+' монет?')){stats.coins-=b.cost;if(!stats.ownedBoosters[b.id])stats.ownedBoosters[b.id]=0;stats.ownedBoosters[b.id]++;stats.shopPurchases=(stats.shopPurchases||0)+1;saveProgress();playSound('buy');showModal('🎉 КУПЛЕНО!','Получено: '+b.name+' (x'+stats.ownedBoosters[b.id]+')');renderShopContent();checkAchievements();}}else{showModal('❌ НЕ ХВАТАЕТ','Нужно '+b.cost+' монет. У тебя: '+stats.coins);}}
+function claimDaily(){var today=new Date().toDateString();if(stats.lastDailyReward===today)return;stats.lastDailyReward=today;stats.coins+=50;saveProgress();playSound('super');showModal('🎁 НАГРАДА!','Получено 50 монет!');renderShopContent();checkAchievements();}
 function getEquippedSkin(charId){if(!stats.equippedSkin)return null;var skin=SKINS.filter(function(s){return s.id===stats.equippedSkin&&s.charId===charId;})[0];return skin||null;}
-function renderCharSelect(){var grid=document.getElementById('char-grid');grid.innerHTML='';document.getElementById('coin-count').innerText='МОНЕТЫ: '+stats.coins;
+function renderCharSelect(){var grid=document.getElementById('char-grid');grid.innerHTML='';document.getElementById('coin-count').innerText='💰 '+stats.coins;
 var title='ВЫБЕРИ БОЙЦА';
 if(multiplayerMode){
 if(!selectedChar)title='ИГРОК 1: ВЫБЕРИ БОЙЦА';
 else if(!selectedChar2)title='ИГРОК 2: ВЫБЕРИ БОЙЦА';
-else title='ОБА ВЫБРАЛИ!';
+else title='✅ ОБА ВЫБРАЛИ!';
 }
 document.getElementById('char-select-title').innerText=title;
 CHARACTERS.forEach(function(c){var card=document.createElement('div');var selectedClass='';
 if(multiplayerMode){if(selectedChar===c.id)selectedClass='p1-selected';else if(selectedChar2===c.id)selectedClass='p2-selected';}
 else{if(selectedChar===c.id)selectedClass='selected';}
 card.className='char-card'+selectedClass+(!c.unlocked?' char-locked':'')+(c.imba?' char-imba':'');
-var lock=!c.unlocked?'<div class="lock-icon">LOCK</div>':'';var tag=c.imba?'<div class="imba-tag">IMBA</div>':'';
-var price=!c.unlocked?'<div style="margin-top:8px;color:#ffcc00;font-size:12px;font-weight:bold">COST '+c.cost+'</div>':'';
-var skin=getEquippedSkin(c.id);var skinInfo=skin?'<div class="char-bonus">SKIN: '+skin.name+'</div>':'';
-card.innerHTML=lock+tag+'<div class="char-preview" style="background:linear-gradient(135deg,'+(skin?skin.color:c.color)+','+(skin?skin.color:c.color)+'88)">'+c.emoji+'</div><div class="char-name">'+c.name+'</div><div class="char-desc">'+c.desc+'</div><div class="stat-row"><span>HP</span><div class="stat-bar"><div class="stat-fill" style="width:'+(c.stats.hp*20)+'%"></div></div></div><div class="stat-row"><span>SKR</span><div class="stat-bar"><div class="stat-fill" style="width:'+(c.stats.spd*20)+'%"></div></div></div><div class="stat-row"><span>URN</span><div class="stat-bar"><div class="stat-fill" style="width:'+(c.stats.dmg*20)+'%"></div></div></div><div class="char-bonus">BONUS: '+c.bonus+'</div><div class="char-special">SPEC: '+c.special+'</div>'+skinInfo+price;
+var lock=!c.unlocked?'<div class="lock-icon">🔒</div>':'';var tag=c.imba?'<div class="imba-tag">⚡ IMBA</div>':'';
+var price=!c.unlocked?'<div style="margin-top:8px;color:#ffcc00;font-size:12px;font-weight:bold">💰 '+c.cost+'</div>':'';
+var skin=getEquippedSkin(c.id);var skinInfo=skin?'<div class="char-bonus">🎨 '+skin.name+'</div>':'';
+card.innerHTML=lock+tag+'<div class="char-preview" style="background:linear-gradient(135deg,'+(skin?skin.color:c.color)+','+(skin?skin.color:c.color)+'88)">'+c.emoji+'</div><div class="char-name">'+c.name+'</div><div class="char-desc">'+c.desc+'</div><div class="stat-row"><span>❤️</span><div class="stat-bar"><div class="stat-fill" style="width:'+(c.stats.hp*20)+'%"></div></div></div><div class="stat-row"><span>💨</span><div class="stat-bar"><div class="stat-fill" style="width:'+(c.stats.spd*20)+'%"></div></div></div><div class="stat-row"><span>⚔️</span><div class="stat-bar"><div class="stat-fill" style="width:'+(c.stats.dmg*20)+'%"></div></div></div><div class="char-bonus">✨ '+c.bonus+'</div><div class="char-special">⚡ '+c.special+'</div>'+skinInfo+price;
 card.addEventListener('click',function(){selectChar(c);});grid.appendChild(card);});}
-function selectChar(c){if(!c.unlocked){if(stats.coins>=c.cost){if(confirm('Kupit '+c.name+' za '+c.cost+' monet?')){stats.coins-=c.cost;c.unlocked=true;saveProgress();playSound('super');showModal('KUPLENO!',c.name+' dostupen! Ostalos: '+stats.coins);renderCharSelect();}}else{showModal('NE HVATAET','Nuzhno '+c.cost+' monet. U tebya: '+stats.coins);}return;}
+function selectChar(c){if(!c.unlocked){if(stats.coins>=c.cost){if(confirm('Купить '+c.name+' за '+c.cost+' монет?')){stats.coins-=c.cost;c.unlocked=true;saveProgress();playSound('super');showModal('🎉 КУПЛЕНО!',c.name+' доступен! Осталось: '+stats.coins);renderCharSelect();}}else{showModal('❌ НЕ ХВАТАЕТ','Нужно '+c.cost+' монет. У тебя: '+stats.coins);}return;}
 if(multiplayerMode){
 if(!selectedChar){selectedChar=c.id;send({type:'char_select',charId:c.id});renderCharSelect();}
 else if(!selectedChar2&&c.id!==selectedChar){selectedChar2=c.id;send({type:'char_select',charId:c.id});renderCharSelect();if(selectedChar&&selectedChar2)document.getElementById('to-loc-btn').disabled=false;}
 }else{selectedChar=c.id;renderCharSelect();document.getElementById('to-loc-btn').disabled=false;}
 playSound('click');}
-function renderLocSelect(){var grid=document.getElementById('loc-grid');grid.innerHTML='';LOCATIONS.forEach(function(l){var card=document.createElement('div');card.className='loc-card'+(selectedLoc===l.id?' selected':'');card.innerHTML='<div class="loc-preview" style="background:linear-gradient(180deg,'+l.bg[0]+','+l.bg[1]+','+l.bg[2]+')"></div><div class="loc-name">'+l.name+'</div><div class="loc-desc">'+l.desc+'</div><div class="loc-bonus">BONUS: '+l.bonus+'</div>';card.addEventListener('click',function(){selectLoc(l);});grid.appendChild(card);});}
+function renderLocSelect(){var grid=document.getElementById('loc-grid');grid.innerHTML='';LOCATIONS.forEach(function(l){var card=document.createElement('div');card.className='loc-card'+(selectedLoc===l.id?' selected':'');card.innerHTML='<div class="loc-preview" style="background:linear-gradient(180deg,'+l.bg[0]+','+l.bg[1]+','+l.bg[2]+')"></div><div class="loc-name">'+l.name+'</div><div class="loc-desc">'+l.desc+'</div><div class="loc-bonus">✨ '+l.bonus+'</div>';card.addEventListener('click',function(){selectLoc(l);});grid.appendChild(card);});}
 function selectLoc(l){selectedLoc=l.id;if(multiplayerMode)send({type:'loc_select',locId:l.id});renderLocSelect();document.getElementById('start-fight-btn').disabled=false;playSound('click');}
-function renderStats(){document.getElementById('stat-total').innerText=stats.total;document.getElementById('stat-wins').innerText=stats.wins;document.getElementById('stat-combo').innerText=stats.maxCombo;document.getElementById('stat-record').innerText=stats.survivalRecord||0;document.getElementById('stat-online').innerText=stats.online||0;document.getElementById('stat-coins').innerText=stats.coins;var list=document.getElementById('achievements-list');list.innerHTML='';ACHIEVEMENTS.forEach(function(a){var u=stats.achievements.indexOf(a.id)>=0;var div=document.createElement('div');div.className='achievement'+(u?' unlocked':'');div.innerHTML='<div class="achievement-icon">'+(u?a.icon:'LOCK')+'</div><div class="achievement-info"><div class="achievement-name">'+a.name+'</div><div class="achievement-desc">'+a.desc+'</div></div>';list.appendChild(div);});}
-function checkAchievements(){ACHIEVEMENTS.forEach(function(a){if(stats.achievements.indexOf(a.id)<0&&a.check(stats)){stats.achievements.push(a.id);showModal('DOSTIZHENIE!',a.icon+' '+a.name+' - '+a.desc);stats.coins+=50;}});saveProgress();}
-function cycleDifficulty(){settings.difficulty=(settings.difficulty+1)%3;saveProgress();var diffs=['LEGKAYA','SREDNYAYA','SLOZHAYA'];document.getElementById('diff-toggle').innerText=diffs[settings.difficulty];}
-function resetProgress(){if(confirm('Sbroshit progress?')){localStorage.removeItem('tf_settings');localStorage.removeItem('tf_stats');localStorage.removeItem('tf_chars');localStorage.removeItem('tf_skins');localStorage.removeItem('tf_equipped_skin');localStorage.removeItem('tf_boosters');stats={total:0,wins:0,losses:0,maxCombo:0,coins:100,levelsCleared:0,achievements:[],specialsUsed:0,shopPurchases:0,lastDailyReward:null,ownedSkins:[],equippedSkin:null,ownedBoosters:{double_coins:0,shield:0,damage_boost:0},finishers:0,survivalRecord:0,online:0,onlineWins:0,berserkWins:0};CHARACTERS.forEach(function(c){c.unlocked=(c.id==='custom'||c.id==='blue'||c.id==='red'||c.id==='green');});saveProgress();renderStats();playSound('click');}}
+function renderStats(){document.getElementById('stat-total').innerText=stats.total;document.getElementById('stat-wins').innerText=stats.wins;document.getElementById('stat-combo').innerText=stats.maxCombo;document.getElementById('stat-record').innerText=stats.survivalRecord||0;document.getElementById('stat-online').innerText=stats.online||0;document.getElementById('stat-coins').innerText=stats.coins;var list=document.getElementById('achievements-list');list.innerHTML='';ACHIEVEMENTS.forEach(function(a){var u=stats.achievements.indexOf(a.id)>=0;var div=document.createElement('div');div.className='achievement'+(u?' unlocked':'');div.innerHTML='<div class="achievement-icon">'+(u?a.icon:'🔒')+'</div><div class="achievement-info"><div class="achievement-name">'+a.name+'</div><div class="achievement-desc">'+a.desc+'</div></div>';list.appendChild(div);});}
+function checkAchievements(){ACHIEVEMENTS.forEach(function(a){if(stats.achievements.indexOf(a.id)<0&&a.check(stats)){stats.achievements.push(a.id);showModal('🏆 ДОСТИЖЕНИЕ!',a.icon+' '+a.name+' - '+a.desc);stats.coins+=50;}});saveProgress();}
+function cycleDifficulty(){settings.difficulty=(settings.difficulty+1)%3;saveProgress();var diffs=['ЛЕГКО','СРЕДНЕ','СЛОЖНО'];document.getElementById('diff-toggle').innerText=diffs[settings.difficulty];}
+function resetProgress(){if(confirm('Сбросить прогресс?')){localStorage.removeItem('tf_settings');localStorage.removeItem('tf_stats');localStorage.removeItem('tf_chars');localStorage.removeItem('tf_skins');localStorage.removeItem('tf_equipped_skin');localStorage.removeItem('tf_boosters');localStorage.removeItem('tf_btn_pos');stats={total:0,wins:0,losses:0,maxCombo:0,coins:100,levelsCleared:0,achievements:[],specialsUsed:0,shopPurchases:0,lastDailyReward:null,ownedSkins:[],equippedSkin:null,ownedBoosters:{double_coins:0,shield:0,damage_boost:0},finishers:0,survivalRecord:0,online:0,onlineWins:0,berserkWins:0};CHARACTERS.forEach(function(c){c.unlocked=(c.id==='custom'||c.id==='blue'||c.id==='red'||c.id==='green');});saveProgress();renderStats();playSound('click');}}
 document.getElementById('vol-slider').addEventListener('input',function(e){settings.volume=parseInt(e.target.value);saveProgress();});
-function changeTutorialStep(dir){tutorialStep=Math.max(1,Math.min(3,tutorialStep+dir));document.querySelectorAll('.tutorial-step').forEach(function(s){s.classList.remove('active');});document.querySelector('.tutorial-step[data-step="'+tutorialStep+'"]').classList.add('active');document.getElementById('tut-counter').innerText=tutorialStep+' / 3';document.getElementById('tut-prev').disabled=(tutorialStep===1);document.getElementById('tut-next').innerText=(tutorialStep===3?'V MENYU':'DALEE');playSound('click');}
+function changeTutorialStep(dir){tutorialStep=Math.max(1,Math.min(3,tutorialStep+dir));document.querySelectorAll('.tutorial-step').forEach(function(s){s.classList.remove('active');});document.querySelector('.tutorial-step[data-step="'+tutorialStep+'"]').classList.add('active');document.getElementById('tut-counter').innerText=tutorialStep+' / 3';document.getElementById('tut-prev').disabled=(tutorialStep===1);document.getElementById('tut-next').innerText=(tutorialStep===3?'В МЕНЮ':'ДАЛЕЕ');playSound('click');}
 document.getElementById('tut-next').onclick=function(){if(tutorialStep===3)showScreen('main-menu');else changeTutorialStep(1);};
 function showModal(title,text){document.getElementById('modal-title').innerText=title;document.getElementById('modal-text').innerText=text;document.getElementById('modal').classList.add('active');}
 function closeModal(){document.getElementById('modal').classList.remove('active');}
 function togglePause(){if(!isPlaying)return;isPaused=!isPaused;document.getElementById('pause-overlay').classList.toggle('active',isPaused);playSound('pause');}
 function restartFight(){isPaused=false;document.getElementById('pause-overlay').classList.remove('active');if(currentMode==='survival'){survivalWave=0;survivalBoosts=[];}startLevel();}
 function toMenuFromPause(){isPaused=false;isPlaying=false;document.getElementById('pause-overlay').classList.remove('active');document.getElementById('game-container').classList.remove('active');document.getElementById('wave-display').style.display='none';showScreen('main-menu');}
-function createRoom(){if(!peer){peer=new Peer();peer.on('open',function(id){showRoomCode(id);});peer.on('error',function(err){showModal('OShIBKA','Ne udalos sozdat komnatu');});}else{showRoomCode(peer.id);}}
-function showRoomCode(id){document.getElementById('room-info').style.display='block';document.getElementById('room-code-display').innerText=id.toUpperCase();document.getElementById('connection-status').innerText='Ozhidanie igroka...';isHost=true;peer.on('connection',function(c){conn=c;conn.on('open',function(){document.getElementById('connection-status').innerText='Igrok podkluchen!';setTimeout(function(){showScreen('char-select');},1000);});conn.on('data',function(data){handleData(data);});});}
+function createRoom(){if(!peer){peer=new Peer();peer.on('open',function(id){showRoomCode(id);});peer.on('error',function(err){showModal('❌ ОШИБКА','Не удалось создать комнату');});}else{showRoomCode(peer.id);}}
+function showRoomCode(id){document.getElementById('room-info').style.display='block';document.getElementById('room-code-display').innerText=id.toUpperCase();document.getElementById('connection-status').innerText='Ожидание игрока...';isHost=true;peer.on('connection',function(c){conn=c;conn.on('open',function(){document.getElementById('connection-status').innerText='✅ Игрок подключён!';setTimeout(function(){showScreen('char-select');},1000);});conn.on('data',function(data){handleData(data);});});}
 function cancelRoom(){document.getElementById('room-info').style.display='none';if(peer){peer.destroy();peer=null;}isHost=false;}
 function showJoinRoom(){document.getElementById('join-info').style.display='block';}
 function cancelJoin(){document.getElementById('join-info').style.display='none';}
-function joinRoom(){var code=document.getElementById('room-code-input').value.trim().toLowerCase();if(!code){showModal('OShIBKA','Vvedi kod komnaty!');return;}if(!peer){peer=new Peer();peer.on('open',function(){connectToRoom(code);});peer.on('error',function(err){showModal('OShIBKA','Oshibka');});}else{connectToRoom(code);}}
-function connectToRoom(code){conn=peer.connect(code);conn.on('open',function(){isClient=true;document.getElementById('join-info').style.display='none';showScreen('char-select');});conn.on('data',function(data){handleData(data);});conn.on('error',function(err){showModal('OShIBKA','Oshibka soedineniya');});}
+function joinRoom(){var code=document.getElementById('room-code-input').value.trim().toLowerCase();if(!code){showModal('❌ ОШИБКА','Введи код комнаты!');return;}if(!peer){peer=new Peer();peer.on('open',function(){connectToRoom(code);});peer.on('error',function(err){showModal('❌ ОШИБКА','Ошибка');});}else{connectToRoom(code);}}
+function connectToRoom(code){conn=peer.connect(code);conn.on('open',function(){isClient=true;document.getElementById('join-info').style.display='none';showScreen('char-select');});conn.on('data',function(data){handleData(data);});conn.on('error',function(err){showModal('❌ ОШИБКА','Ошибка соединения');});}
 function handleData(data){if(data.type==='char_select'){if(isHost){if(!selectedChar)selectedChar=data.charId;else if(!selectedChar2)selectedChar2=data.charId;}else{selectedChar2=data.charId;}renderCharSelect();if(selectedChar&&selectedChar2)document.getElementById('to-loc-btn').disabled=false;}
 else if(data.type==='loc_select'){selectedLoc=data.locId;renderLocSelect();document.getElementById('start-fight-btn').disabled=false;}
 else if(data.type==='start_game'){startGame();}
 else if(data.type==='game_state'){updateGameState(data.state);}
 else if(data.type==='input'){handleRemoteInput(data.input);}}
 function send(data){if(conn&&conn.open)conn.send(data);}
-function handleRemoteInput(input){if(!player2)return;if(input.left)keys2.left=true;if(input.right)keys2.right=true;if(input.jump&&player2.onGround)player2.jump();if(input.attack)player2.attack('punch');if(input.kick)player2.attack('kick');if(input.dash){var dir=input.left?-1:(input.right?1:player2.facing);player2.dash(dir);}if(input.block)player2.state='block';}
+function handleRemoteInput(input){if(!player2)return;if(input.left)keys.left=true;if(input.right)keys.right=true;if(input.jump&&player2.onGround)player2.jump();if(input.attack)player2.attack('punch');if(input.kick)player2.attack('kick');if(input.special&&player2)player2.special();if(input.ult&&player2)player2.ult();}
 function updateGameState(state){if(!player2)return;player2.x=state.x;player2.y=state.y;player2.hp=state.hp;player2.state=state.state;player2.facing=state.facing;}
 function backFromCharSelect(){if(multiplayerMode){showScreen('multiplayer');}else{showScreen('modes');}}
 function startMode(mode){currentMode=mode;multiplayerMode=false;if(mode==='training'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';startGame();}else if(mode==='survival'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';survivalWave=0;survivalBoosts=[];startGame();}else if(mode==='boss'){selectedChar=selectedChar||'custom';selectedLoc=selectedLoc||'arena';currentLevel=0;startGame();}else{showScreen('char-select');}}
-function confirmStartFight(){if(!selectedChar||!selectedLoc){showModal('OShIBKA','Vyb boyca i arenu');return;}if(multiplayerMode&&!selectedChar2){showModal('OShIBKA','Igrok 2 dolzhen vybrat boyca!');return;}if(multiplayerMode)send({type:'start_game'});startGame();}
-
-// ===== LANDSCAPE RESIZE =====
+function confirmStartFight(){if(!selectedChar||!selectedLoc){showModal('❌ ОШИБКА','Выбери бойца и арену!');return;}if(multiplayerMode&&!selectedChar2){showModal('❌ ОШИБКА','Игрок 2 должен выбрать бойца!');return;}if(multiplayerMode)send({type:'start_game'});startGame();}
 function resize(){
-  // Всегда landscape пропорции
   var isPortrait = window.innerHeight > window.innerWidth;
-  if(isPortrait){
-    // В портрете canvas всё равно делаем landscape-размер
-    canvas.width = window.innerHeight;
-    canvas.height = window.innerWidth;
-  } else {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  W = canvas.width;
-  H = canvas.height;
-  // GROUND_Y всегда внизу экрана
+  if(isPortrait){canvas.width = window.innerHeight;canvas.height = window.innerWidth;}
+  else {canvas.width = window.innerWidth;canvas.height = window.innerHeight;}
+  W = canvas.width;H = canvas.height;
   GROUND_Y = H - 90;
-  // Пересчитываем позиции персонажей
-  if(player){
-    player.y = GROUND_Y;
-    if(player.x > W - player.w) player.x = W - player.w;
-  }
-  if(player2){
-    player2.y = GROUND_Y;
-    if(player2.x > W - player2.w) player2.x = W - player2.w;
-  }
-  if(enemy){
-    enemy.y = GROUND_Y;
-    if(enemy.x > W - enemy.w) enemy.x = W - enemy.w;
-  }
-  survivalEnemies.forEach(function(z){
-    z.y = GROUND_Y;
-    if(z.x > W - z.w) z.x = W - z.w;
-  });
+  if(player){player.y = GROUND_Y;if(player.x > W - player.w) player.x = W - player.w;}
+  if(player2){player2.y = GROUND_Y;if(player2.x > W - player2.w) player2.x = W - player2.w;}
+  if(enemy){enemy.y = GROUND_Y;if(enemy.x > W - enemy.w) enemy.x = W - enemy.w;}
+  survivalEnemies.forEach(function(z){z.y = GROUND_Y;if(z.x > W - z.w) z.x = W - z.w;});
 }
-
 function startGame(){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});document.getElementById('game-container').classList.add('active');resize();if(currentMode==='tower')currentLevel=0;if(currentMode==='survival')survivalWave=0;if(currentMode==='boss')currentLevel=0;startLevel();isPlaying=true;isPaused=false;lastTime=performance.now();initAudio();requestAnimationFrame(gameLoop);}
 function startLevel(){var lvlData;
 if(currentMode==='tower'){lvlData=LEVELS[Math.min(currentLevel,LEVELS.length-1)];}
 else if(currentMode==='survival'){survivalWave++;lvlData={type:'zombie',hp:80+survivalWave*15,speed:150+survivalWave*5,dmg:0.8+survivalWave*0.1,ai:0.5,name:'ZOMBI',boss:false};}
-else if(currentMode==='boss'){if(currentLevel>=BOSS_RASH.length){stats.levelsCleared=Math.max(stats.levelsCleared,5);var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');txt.innerText='BOSS RASH PROYDEN!';txt.style.color='#ffcc00';sub.innerText='Najmi OK';msg.onclick=function(){msg.onclick=null;toMenu();};return;}lvlData=BOSS_RASH[currentLevel];}
-else{lvlData={type:'brawler',hp:999,speed:150,dmg:0.5,ai:0,name:'TRENAZHER'};}
+else if(currentMode==='boss'){if(currentLevel>=BOSS_RASH.length){stats.levelsCleared=Math.max(stats.levelsCleared,5);var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');txt.innerText='🏆 БОСС-РАШ ПРОЙДЕН!';txt.style.color='#ffcc00';sub.innerText='Нажми OK';msg.onclick=function(){msg.onclick=null;toMenu();};return;}lvlData=BOSS_RASH[currentLevel];}
+else{lvlData={type:'brawler',hp:999,speed:150,dmg:0.5,ai:0,name:'ТРЕНАЖЁР'};}
 var charData=CHARACTERS.filter(function(c){return c.id===selectedChar;})[0];var charData2=multiplayerMode?CHARACTERS.filter(function(c){return c.id===selectedChar2;})[0]:null;var enemyType=ENEMY_TYPES[lvlData.type]||ENEMY_TYPES.brawler;var skin=getEquippedSkin(charData.id);var charColor=skin?skin.color:charData.color;
 player=new Fighter(W*0.25,charColor,charData.name,true,charData.hp,charData.speed,charData.dmg,charData.id);
 player.y=GROUND_Y;
 if(multiplayerMode){var skin2=getEquippedSkin(charData2.id);var charColor2=skin2?skin2.color:charData2.color;player2=new Fighter(W*0.75,charColor2,charData2.name,false,charData2.hp,charData2.speed,charData2.dmg,charData2.id);player2.y=GROUND_Y;enemy=null;}
 else{survivalEnemies=[];if(currentMode==='survival'){var zombieCount=2+Math.floor(survivalWave/2);for(var i=0;i<zombieCount;i++){var zx=W*0.65+(i%4)*70;if(zx>W-50)zx=W-50-(i%4)*70;var z=new Fighter(zx,enemyType.color,'ZOMBI',false,lvlData.hp,lvlData.speed,lvlData.dmg,'zombie');z.aiLevel=lvlData.ai;z.style=enemyType.style;z.y=GROUND_Y;survivalEnemies.push(z);}enemy=survivalEnemies[0];}
 else{enemy=new Fighter(W*0.65,enemyType.color,lvlData.name,false,lvlData.hp,lvlData.speed,lvlData.dmg,'enemy');enemy.aiLevel=lvlData.ai;enemy.style=enemyType.style;enemy.isBoss=lvlData.boss||false;enemy.maxHp=lvlData.hp;enemy.phase=1;enemy.y=GROUND_Y;}}
-screenShake=0;slowMo=1;slowMoTimer=0;comboCount=0;comboTimer=0;superCharge=0;ultCharge=0;specialCharge=0;enemyUltCharge=0;enemySpecialCharge=0;particles=[];floatingTexts=[];
+screenShake=0;slowMo=1;slowMoTimer=0;comboCount=0;comboTimer=0;superCharge=0;ultCharge=0;particles=[];floatingTexts=[];
 roundTimer=(currentMode==='survival'||currentMode==='boss'||multiplayerMode)?90:120;roundTimerAccum=0;roundActive=false;
 var activeBoosters=[];
-if(!multiplayerMode){if((stats.ownedBoosters||{}).double_coins>0){activeBoosters.push('X2 MONETI');stats.ownedBoosters.double_coins--;}
-if((stats.ownedBoosters||{}).shield>0){activeBoosters.push('SCHIT');stats.ownedBoosters.shield--;}
-if((stats.ownedBoosters||{}).damage_boost>0){activeBoosters.push('+50% URON');stats.ownedBoosters.damage_boost--;player.dmgMult*=1.5;}
+if(!multiplayerMode){if((stats.ownedBoosters||{}).double_coins>0){activeBoosters.push('💰x2');stats.ownedBoosters.double_coins--;}
+if((stats.ownedBoosters||{}).shield>0){activeBoosters.push('🛡️');stats.ownedBoosters.shield--;}
+if((stats.ownedBoosters||{}).damage_boost>0){activeBoosters.push('⚔️+50%');stats.ownedBoosters.damage_boost--;player.dmgMult*=1.5;}
 survivalBoosts.forEach(function(b){activeBoosters.push(b.name);b.apply(player);});}
 saveProgress();
 var boostersDiv=document.getElementById('active-boosters');boostersDiv.innerHTML='';activeBoosters.forEach(function(b){var ind=document.createElement('div');ind.className='booster-indicator';ind.innerText=b;boostersDiv.appendChild(ind);});
-document.getElementById('p1-name').innerText=charData.name+(charData.imba?' *':'');
-document.getElementById('p2-name').innerText=multiplayerMode?charData2.name:(lvlData.name+(enemy.isBoss?' #':''));
-var lvlText;if(currentMode==='tower')lvlText='UROVEN '+(currentLevel+1)+' / '+LEVELS.length;else if(currentMode==='survival')lvlText='VOLNA '+survivalWave;else if(currentMode==='boss')lvlText='BOSS '+(currentLevel+1)+' / '+BOSS_RASH.length;else if(currentMode==='training')lvlText='TRENIROVKA';else if(multiplayerMode)lvlText='ONLINE BOY';else lvlText='BITVA';
+document.getElementById('p1-name').innerText=charData.name+(charData.imba?' ⚡':'');
+document.getElementById('p2-name').innerText=multiplayerMode?charData2.name:(lvlData.name+(enemy.isBoss?' 👑':''));
+var lvlText;if(currentMode==='tower')lvlText='УРОВЕНЬ '+(currentLevel+1)+' / '+LEVELS.length;else if(currentMode==='survival')lvlText='ВОЛНА '+survivalWave;else if(currentMode==='boss')lvlText='БОСС '+(currentLevel+1)+' / '+BOSS_RASH.length;else if(currentMode==='training')lvlText='ТРЕНИРОВКА';else if(multiplayerMode)lvlText='ОНЛАЙН БОЙ';else lvlText='БИТВА';
 document.getElementById('level-display').innerText=lvlText;
 document.getElementById('wave-display').style.display=(currentMode==='survival')?'block':'none';
-document.getElementById('wave-display').innerText='VOLNA '+survivalWave;
+document.getElementById('wave-display').innerText='ВОЛНА '+survivalWave;
 document.getElementById('message').style.display='none';document.getElementById('message').classList.remove('show');
 document.getElementById('combo-display').style.display='none';
-if(multiplayerMode){document.getElementById('super-bar-wrap').style.display='none';document.getElementById('ult-bar-wrap').style.display='none';document.getElementById('special-bar-wrap').style.display='none';}
-else{document.getElementById('super-bar-wrap').style.display='block';document.getElementById('ult-bar-wrap').style.display='block';document.getElementById('special-bar-wrap').style.display='block';}
-updateHP();updateSuperBar();updateUltBar();updateSpecialBar();updateTimer();showRoundMessage();}
+updateHP();updateChargeCircles();updateTimer();showRoundMessage();}
 function showRoundMessage(){var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');
-if(currentMode==='tower'){txt.innerText='UROVEN '+(currentLevel+1);sub.innerText=LEVELS[Math.min(currentLevel,LEVELS.length-1)].name;}
-else if(currentMode==='survival'){txt.innerText='VOLNA '+survivalWave;sub.innerText='Zombi: '+(2+Math.floor(survivalWave/2));}
-else if(currentMode==='boss'){txt.innerText='BOSS '+(currentLevel+1);sub.innerText=BOSS_RASH[currentLevel].name;}
-else{txt.innerText='FIGHT!';sub.innerText='';}
+if(currentMode==='tower'){txt.innerText='УРОВЕНЬ '+(currentLevel+1);sub.innerText=LEVELS[Math.min(currentLevel,LEVELS.length-1)].name;}
+else if(currentMode==='survival'){txt.innerText='ВОЛНА '+survivalWave;sub.innerText='Зомби: '+(2+Math.floor(survivalWave/2));}
+else if(currentMode==='boss'){txt.innerText='БОСС '+(currentLevel+1);sub.innerText=BOSS_RASH[currentLevel].name;}
+else{txt.innerText='⚔️ FIGHT!';sub.innerText='';}
 txt.style.color='#ffcc00';
-setTimeout(function(){txt.innerText='FIGHT!';txt.style.color='#ff3333';sub.innerText='';setTimeout(function(){msg.style.display='none';msg.classList.remove('show');roundActive=true;},800);},1200);}
+setTimeout(function(){txt.innerText='⚔️ FIGHT!';txt.style.color='#ff3333';sub.innerText='';setTimeout(function(){msg.style.display='none';msg.classList.remove('show');roundActive=true;},800);},1200);}
 function showBoostChoice(){var overlay=document.getElementById('boost-select-overlay');var choice=document.getElementById('boost-choice');choice.innerHTML='';var available=SURVIVAL_BOOSTS.slice();var chosen=[];for(var i=0;i<3&&available.length>0;i++){var idx=Math.floor(Math.random()*available.length);chosen.push(available[idx]);available.splice(idx,1);}
 chosen.forEach(function(boost){var card=document.createElement('div');card.className='boost-card';card.innerHTML='<div class="boost-icon">'+boost.emoji+'</div><div class="boost-name">'+boost.name+'</div><div class="boost-desc">'+boost.desc+'</div>';card.addEventListener('click',function(){survivalBoosts.push(boost);overlay.classList.remove('active');roundActive=false;startLevel();});choice.appendChild(card);});
 overlay.classList.add('active');}
@@ -592,8 +553,8 @@ function Fighter(x,color,name,isPlayer,hp,speed,dmg,charId){this.x=x;this.y=0;th
 Fighter.prototype.getBerserkMultiplier=function(){if(this.charId!=='brown')return{dmg:1,def:0};var hpPercent=this.hp/this.maxHp;var missingHP=1-hpPercent;var dmgMult=1+missingHP*2.5;var defMult=missingHP*0.7;return{dmg:dmgMult,def:defMult};};
 Fighter.prototype.jump=function(){if(this.onGround&&(this.state==='idle'||this.state==='run')){this.vy=this.jumpForce;this.onGround=false;this.state='jump';for(var i=0;i<8;i++){particles.push({x:this.x+this.w/2,y:this.y,vx:(Math.random()-0.5)*120,vy:Math.random()*60,life:0.5,color:'#aaa',size:5,grav:200,glow:true});}}};
 Fighter.prototype.dash=function(dir){if(this.dashCooldown>0||this.state==='hit'||this.state==='dead')return;this.vx=dir*this.speed*3.0;this.dashCooldown=1.2;this.state='dash';this.timer=0.2;playSound('dash');for(var i=0;i<12;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:-dir*Math.random()*120,vy:(Math.random()-0.5)*60,life:0.5,color:'#66ccff',size:5,grav:0,glow:true});}};
-Fighter.prototype.ult=function(){if(this.isPlayer?ultCharge<100:enemyUltCharge<100||this.ultCooldown>0||this.state==='dead')return;if(this.isPlayer){ultCharge=0;}else{enemyUltCharge=0;}this.ultCooldown=5*this.cooldownMult;this.state='ult';this.timer=0.8;playSound('ult');screenShake=20;slowMo=0.3;slowMoTimer=1;this.glowIntensity=1;for(var i=0;i<40;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:this.facing*(Math.random()*250+100),vy:(Math.random()-0.5)*250,life:1.2,color:'#ff0066',size:7,grav:100,glow:true});}updateUltBar();};
-Fighter.prototype.special=function(){if(this.isPlayer?specialCharge<100:enemySpecialCharge<100||this.specialCooldown>0||this.state==='dead')return;if(this.isPlayer){specialCharge=0;}else{enemySpecialCharge=0;}this.specialCooldown=8*this.cooldownMult;this.state='special';this.timer=0.6;playSound('special');if(this.isPlayer){specialsUsed++;stats.specialsUsed=(stats.specialsUsed||0)+1;checkAchievements();}
+Fighter.prototype.ult=function(){if(this.isPlayer?ultCharge<3:enemyUltCharge<3||this.ultCooldown>0||this.state==='dead')return;if(this.isPlayer){ultCharge=0;}else{enemyUltCharge=0;}this.ultCooldown=5*this.cooldownMult;this.state='ult';this.timer=0.8;playSound('ult');screenShake=20;slowMo=0.3;slowMoTimer=1;this.glowIntensity=1;for(var i=0;i<40;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:this.facing*(Math.random()*250+100),vy:(Math.random()-0.5)*250,life:1.2,color:'#ff0066',size:7,grav:100,glow:true});}updateChargeCircles();};
+Fighter.prototype.special=function(){if(this.isPlayer?superCharge<3:enemySpecialCharge<3||this.specialCooldown>0||this.state==='dead')return;if(this.isPlayer){superCharge=0;}else{enemySpecialCharge=0;}this.specialCooldown=8*this.cooldownMult;this.state='special';this.timer=0.6;playSound('special');if(this.isPlayer){specialsUsed++;stats.specialsUsed=(stats.specialsUsed||0)+1;checkAchievements();}
 if(this.charId==='custom'){for(var i=0;i<50;i++){var angle=(Math.PI*2/50)*i;particles.push({x:this.x+this.w/2,y:this.y-50,vx:Math.cos(angle)*250,vy:Math.sin(angle)*250,life:1.2,color:'#ff0066',size:9,grav:0,glow:true});}screenShake=30;slowMo=0.2;slowMoTimer=1.5;}
 else if(this.charId==='blue'){this.comboHits=2;}
 else if(this.charId==='red'){var target=this.isPlayer?(multiplayerMode?player2:enemy):player;this.x=target.x+(target.facing===1?-60:60);this.y=target.y;for(var i=0;i<25;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:(Math.random()-0.5)*180,vy:(Math.random()-0.5)*180,life:0.7,color:'#e74c3c',size:6,grav:0,glow:true});}}
@@ -603,7 +564,7 @@ else if(this.charId==='gold'){this.hp=Math.min(this.maxHp,this.hp+30);updateHP()
 else if(this.charId==='orange'){for(var i=0;i<10;i++){var angle=(Math.PI/8)*(i-4.5);particles.push({x:this.x+this.w/2,y:this.y-60,vx:this.facing*(Math.cos(angle)*350+120),vy:Math.sin(angle)*120-60,life:0.9,color:'#ff8c00',size:6,grav:150,glow:true});}screenShake=15;}
 else if(this.charId==='cyan'){var target=this.isPlayer?(multiplayerMode?player2:enemy):player;this.x=target.x+(target.facing===1?-80:80);this.y=target.y;for(var i=0;i<30;i++){var angle=(Math.PI*2/30)*i;particles.push({x:this.x+this.w/2,y:this.y-50,vx:Math.cos(angle)*180,vy:Math.sin(angle)*180,life:0.8,color:'#00ced1',size:6,grav:0,glow:true});}screenShake=20;slowMo=0.4;slowMoTimer=0.8;}
 else if(this.charId==='brown'){this.hp=Math.max(1,this.hp-this.maxHp*0.3);this.rageMode=true;this.rageTimer=5;updateHP();for(var i=0;i<30;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:(Math.random()-0.5)*200,vy:(Math.random()-0.5)*200,life:1,color:'#ff0000',size:6,grav:0,glow:true});}screenShake=20;}
-updateSpecialBar();};
+updateChargeCircles();};
 Fighter.prototype.update=function(dt){if(this.state==='dead'){this.vy+=this.gravity*dt;this.y+=this.vy*dt;if(this.y>=GROUND_Y){this.y=GROUND_Y;this.vy=0;}return;}this.animTime+=dt;this.breathOffset=Math.sin(this.animTime*3)*2;
 if(this.glowIntensity>0)this.glowIntensity=Math.max(0,this.glowIntensity-dt*2);
 if(this.rageMode){this.rageTimer-=dt;if(this.rageTimer<=0)this.rageMode=false;}
@@ -659,32 +620,132 @@ c.restore();};
 Fighter.prototype.getSpecialColor=function(){if(this.charId==='custom')return '#ff0066';if(this.charId==='blue')return '#3498db';if(this.charId==='red')return '#e74c3c';if(this.charId==='green')return '#8B4513';if(this.charId==='purple')return '#9b59b6';if(this.charId==='gold')return '#ffcc00';if(this.charId==='orange')return '#ff8c00';if(this.charId==='cyan')return '#00ced1';if(this.charId==='brown')return '#8B0000';return '#00ffcc';};
 Fighter.prototype.darkenColor=function(color,percent){var num=parseInt(color.replace('#',''),16);var amt=Math.round(2.55*percent);var R=Math.max(0,(num>>16)-amt);var G=Math.max(0,(num>>8&0x00FF)-amt);var B=Math.max(0,(num&0x0000FF)-amt);return '#'+(0x1000000+R*0x10000+G*0x100+B).toString(16).slice(1);};
 Fighter.prototype.attack=function(type){if(this.state!=='idle'&&this.state!=='run'&&this.state!=='jump')return;this.state=type;this.timer=type==='uppercut'?0.45:0.4;if(this.onGround)this.vx=0;this.hasHitThisSwing=false;playSound(type);for(var i=0;i<8;i++){particles.push({x:this.x+(this.facing===1?this.w:0),y:this.y-80,vx:this.facing*(Math.random()*180+60),vy:(Math.random()-0.5)*120,life:0.5,color:'#fa0',size:4,grav:200,glow:true});}};
-Fighter.prototype.takeDamage=function(amount,attacker,ignoreBlock){if(this.state==='block'&&!ignoreBlock){var berserkDef=this.getBerserkMultiplier().def;amount*=0.15*(1-berserkDef);playSound('block');for(var i=0;i<6;i++){particles.push({x:this.x+this.w/2,y:this.y-60,vx:(Math.random()-0.5)*120,vy:(Math.random()-0.5)*120,life:0.4,color:'#55ffaa',size:4,grav:100,glow:true});}}else{playSound('hit');if(attacker&&attacker.isPlayer){comboCount++;comboTimer=1.5;superCharge=Math.min(100,superCharge+15);ultCharge=Math.min(100,ultCharge+10);specialCharge=Math.min(100,specialCharge+8);if(comboCount>stats.maxCombo)stats.maxCombo=comboCount;updateComboDisplay();updateSuperBar();updateUltBar();updateSpecialBar();if(!multiplayerMode){enemyUltCharge=Math.min(100,enemyUltCharge+8);enemySpecialCharge=Math.min(100,enemySpecialCharge+5);}}else if(!multiplayerMode){enemyUltCharge=Math.min(100,enemyUltCharge+5);enemySpecialCharge=Math.min(100,enemySpecialCharge+3);}screenShake=8;for(var i=0;i<10;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:(Math.random()-0.5)*250,vy:(Math.random()-0.5)*250-50,life:0.7,color:'#f00',size:4,grav:300,glow:true});}
+Fighter.prototype.takeDamage=function(amount,attacker,ignoreBlock){if(this.state==='block'&&!ignoreBlock){var berserkDef=this.getBerserkMultiplier().def;amount*=0.15*(1-berserkDef);playSound('block');for(var i=0;i<6;i++){particles.push({x:this.x+this.w/2,y:this.y-60,vx:(Math.random()-0.5)*120,vy:(Math.random()-0.5)*120,life:0.4,color:'#55ffaa',size:4,grav:100,glow:true});}}else{playSound('hit');if(attacker&&attacker.isPlayer){comboCount++;comboTimer=1.5;if(this.charId!=='brown'||!attacker.rageMode){superCharge=Math.min(3,superCharge+1);ultCharge=Math.min(3,ultCharge+1);}else{superCharge=3;ultCharge=3;}if(comboCount>stats.maxCombo)stats.maxCombo=comboCount;updateComboDisplay();updateChargeCircles();if(!multiplayerMode){enemyUltCharge=Math.min(3,enemyUltCharge+1);enemySpecialCharge=Math.min(3,enemySpecialCharge+1);}}else if(!multiplayerMode){enemyUltCharge=Math.min(3,enemyUltCharge+1);enemySpecialCharge=Math.min(3,enemySpecialCharge+1);}screenShake=8;for(var i=0;i<10;i++){particles.push({x:this.x+this.w/2,y:this.y-50,vx:(Math.random()-0.5)*250,vy:(Math.random()-0.5)*250-50,life:0.7,color:'#f00',size:4,grav:300,glow:true});}
 floatingTexts.push({x:this.x+this.w/2,y:this.y-80,text:'-'+Math.round(amount),color:'#ff3300',life:1,vy:-80,size:20});}this.hp-=amount;if(this.hp<=0){this.hp=0;this.state='dead';this.vy=-350;this.onGround=false;screenShake=25;slowMo=0.2;slowMoTimer=1.5;playSound('ko');}else{this.state='hit';this.timer=0.3;this.hitStun=0.2;this.x-=this.facing*35;}};
-function setupButtons(){var buttons={'btn-left':{start:function(){var now=Date.now();if(now-lastTapTime.left<300){if(player)player.dash(-1);lastTapTime.left=0;}else{keys.left=true;lastTapTime.left=now;}},end:function(){keys.left=false;}},'btn-right':{start:function(){var now=Date.now();if(now-lastTapTime.right<300){if(player)player.dash(1);lastTapTime.right=0;}else{keys.right=true;lastTapTime.right=now;}},end:function(){keys.right=false;}},'btn-jump':{start:function(){if(player&&isPlaying)player.jump();},end:null},'btn-punch':{start:function(){if(player&&isPlaying&&roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch');}},end:null},'btn-kick':{start:function(){if(player&&isPlaying&&roundActive)player.attack('kick');},end:null},'btn-upper':{start:function(){if(player&&isPlaying&&roundActive)player.attack('uppercut');},end:null},'btn-dash':{start:function(){if(!player||!isPlaying||!roundActive)return;var dir=keys.left?-1:(keys.right?1:player.facing);player.dash(dir);},end:null},'btn-block':{start:function(){if(player&&isPlaying&&roundActive&&(player.state==='idle'||player.state==='run'||player.state==='jump'))player.state='block';},end:function(){if(player&&player.state==='block')player.state=player.onGround?'idle':'jump';}},'btn-ult':{start:function(){if(player&&isPlaying&&roundActive&&!multiplayerMode)player.ult();},end:null},'btn-special':{start:function(){if(player&&isPlaying&&roundActive&&!multiplayerMode)player.special();},end:null}};Object.keys(buttons).forEach(function(id){var el=document.getElementById(id);if(!el)return;var h=buttons[id];el.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();if(h.start)h.start();},{passive:false});el.addEventListener('pointerup',function(e){e.preventDefault();e.stopPropagation();if(h.end)h.end();},{passive:false});el.addEventListener('pointerleave',function(e){if(h.end)h.end();});el.addEventListener('touchstart',function(e){e.preventDefault();if(h.start)h.start();},{passive:false});el.addEventListener('touchend',function(e){e.preventDefault();if(h.end)h.end();},{passive:false});});}
-setupButtons();
-document.addEventListener('keydown',function(e){if(!isPlaying||!player)return;var k=e.key.toLowerCase();if(k==='w'||k==='arrowup'){keys.up=true;if(roundActive)player.jump();}if(k==='s'||k==='arrowdown')keys.down=true;if(k==='a'||k==='arrowleft'){var now=Date.now();if(now-lastTapTime.left<300){player.dash(-1);lastTapTime.left=0;}else{keys.left=true;lastTapTime.left=now;}}if(k==='d'||k==='arrowright'){var now2=Date.now();if(now2-lastTapTime.right<300){player.dash(1);lastTapTime.right=0;}else{keys.right=true;lastTapTime.right=now2;}}if(k===' '){e.preventDefault();if(roundActive)player.jump();}if(k==='j'){if(roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch');}}if(k==='k'){if(roundActive)player.attack('kick');}if(k==='l'){if(roundActive){var dir=keys.left?-1:(keys.right?1:player.facing);player.dash(dir);}}if(k==='u'){if(roundActive&&!multiplayerMode)player.ult();}if(k==='c'){if(roundActive&&!multiplayerMode)player.special();}if(k==='p'||k==='escape'){togglePause();}
-if(multiplayerMode&&player2){if(k==='arrowup'){keys2.up=true;if(roundActive)player2.jump();}if(k==='arrowdown')keys2.down=true;if(k==='arrowleft'){var now=Date.now();if(now-lastTapTime2.left<300){player2.dash(-1);lastTapTime2.left=0;}else{keys2.left=true;lastTapTime2.left=now;}}if(k==='arrowright'){var now2=Date.now();if(now2-lastTapTime2.right<300){player2.dash(1);lastTapTime2.right=0;}else{keys2.right=true;lastTapTime2.right=now2;}}if(k==='1'){if(roundActive){if(keys2.down)player2.attack('uppercut');else player2.attack('punch');}}if(k==='2'){if(roundActive)player2.attack('kick');}if(k==='3'){if(roundActive){var dir=keys2.left?-1:(keys2.right?1:player2.facing);player2.dash(dir);}}}});
-document.addEventListener('keyup',function(e){var k=e.key.toLowerCase();if(k==='w'||k==='arrowup')keys.up=false;if(k==='s'||k==='arrowdown')keys.down=false;if(k==='a'||k==='arrowleft')keys.left=false;if(k==='d'||k==='arrowright')keys.right=false;if(multiplayerMode&&player2){if(k==='arrowup')keys2.up=false;if(k==='arrowdown')keys2.down=false;if(k==='arrowleft')keys2.left=false;if(k==='arrowright')keys2.right=false;}});
+
+// DRAG & DROP
+var draggedBtn=null,dragOffsetX=0,dragOffsetY=0,dragStarted=false,dragStartX=0,dragStartY=0;
+document.querySelectorAll('.draggable-btn').forEach(function(btn){
+  btn.addEventListener('pointerdown',function(e){
+    e.preventDefault();e.stopPropagation();
+    draggedBtn=btn;
+    var rect=btn.getBoundingClientRect();
+    dragOffsetX=e.clientX-rect.left;
+    dragOffsetY=e.clientY-rect.top;
+    dragStarted=false;
+    dragStartX=e.clientX;
+    dragStartY=e.clientY;
+    btn.style.transition='none';
+  },{passive:false});
+});
+document.addEventListener('pointermove',function(e){
+  if(draggedBtn){
+    var dx=e.clientX-dragStartX;
+    var dy=e.clientY-dragStartY;
+    if(Math.abs(dx)>5||Math.abs(dy)>5)dragStarted=true;
+    if(dragStarted){
+      e.preventDefault();
+      var x=e.clientX-dragOffsetX;
+      var y=e.clientY-dragOffsetY;
+      draggedBtn.style.left=x+'px';
+      draggedBtn.style.top=y+'px';
+      draggedBtn.style.right='auto';
+      draggedBtn.style.bottom='auto';
+    }
+  }
+},{passive:false});
+document.addEventListener('pointerup',function(e){
+  if(draggedBtn){
+    if(!dragStarted){
+      // Это был клик - выполняем действие
+      var id=draggedBtn.id;
+      if(id==='btn-punch'&&player&&isPlaying&&roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch');}
+      else if(id==='btn-kick'&&player&&isPlaying&&roundActive)player.attack('kick');
+      else if(id==='btn-special'&&player&&isPlaying&&roundActive)player.special();
+      else if(id==='btn-ult'&&player&&isPlaying&&roundActive)player.ult();
+      else if(id==='btn-left'){var now=Date.now();if(now-lastTapTime.left<300){if(player)player.dash(-1);lastTapTime.left=0;}else{keys.left=true;lastTapTime.left=now;}}
+      else if(id==='btn-right'){var now=Date.now();if(now-lastTapTime.right<300){if(player)player.dash(1);lastTapTime.right=0;}else{keys.right=true;lastTapTime.right=now;}}
+    }
+    // Сохраняем позиции
+    var rect=draggedBtn.getBoundingClientRect();
+    var btnId=draggedBtn.id.replace('btn-','');
+    if(buttonPositions[btnId]){buttonPositions[btnId].x=rect.left;buttonPositions[btnId].y=rect.top;}
+    saveProgress();
+    draggedBtn.style.transition='';
+    draggedBtn=null;
+    dragStarted=false;
+  }
+});
+document.addEventListener('pointercancel',function(){if(draggedBtn){draggedBtn.style.transition='';draggedBtn=null;dragStarted=false;}});
+
+// Обработчики удержания для движения
+document.getElementById('btn-left').addEventListener('pointerdown',function(e){
+  if(dragStarted)return;
+  var now=Date.now();
+  if(now-lastTapTime.left<300){if(player)player.dash(-1);lastTapTime.left=0;}
+  else{keys.left=true;lastTapTime.left=now;}
+});
+document.getElementById('btn-left').addEventListener('pointerup',function(){keys.left=false;});
+document.getElementById('btn-left').addEventListener('pointerleave',function(){keys.left=false;});
+document.getElementById('btn-right').addEventListener('pointerdown',function(e){
+  if(dragStarted)return;
+  var now=Date.now();
+  if(now-lastTapTime.right<300){if(player)player.dash(1);lastTapTime.right=0;}
+  else{keys.right=true;lastTapTime.right=now;}
+});
+document.getElementById('btn-right').addEventListener('pointerup',function(){keys.right=false;});
+document.getElementById('btn-right').addEventListener('pointerleave',function(){keys.right=false;});
+document.getElementById('btn-punch').addEventListener('pointerdown',function(e){
+  if(dragStarted)return;
+  if(player&&isPlaying&&roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch');}
+});
+document.getElementById('btn-kick').addEventListener('pointerdown',function(e){
+  if(dragStarted)return;
+  if(player&&isPlaying&&roundActive)player.attack('kick');
+});
+document.getElementById('btn-special').addEventListener('pointerdown',function(e){
+  if(dragStarted)return;
+  if(player&&isPlaying&&roundActive)player.special();
+});
+document.getElementById('btn-ult').addEventListener('pointerdown',function(e){
+  if(dragStarted)return;
+  if(player&&isPlaying&&roundActive)player.ult();
+});
+
+function restoreButtonPositions(){
+  var btns={left:document.getElementById('btn-left'),right:document.getElementById('btn-right'),punch:document.getElementById('btn-punch'),kick:document.getElementById('btn-kick'),special:document.getElementById('btn-special'),ult:document.getElementById('btn-ult')};
+  for(var id in buttonPositions){
+    if(btns[id]&&buttonPositions[id].x!==undefined){
+      btns[id].style.left=buttonPositions[id].x+'px';
+      btns[id].style.top=buttonPositions[id].y+'px';
+      btns[id].style.right='auto';
+      btns[id].style.bottom='auto';
+    }
+  }
+}
+
+document.addEventListener('keydown',function(e){if(!isPlaying||!player)return;var k=e.key.toLowerCase();if(k==='w'||k==='arrowup'){if(roundActive)player.jump();}if(k==='s'||k==='arrowdown')keys.down=true;if(k==='a'||k==='arrowleft'){var now=Date.now();if(now-lastTapTime.left<300){player.dash(-1);lastTapTime.left=0;}else{keys.left=true;lastTapTime.left=now;}}if(k==='d'||k==='arrowright'){var now2=Date.now();if(now2-lastTapTime.right<300){player.dash(1);lastTapTime.right=0;}else{keys.right=true;lastTapTime.right=now2;}}if(k===' '){e.preventDefault();if(roundActive)player.jump();}if(k==='j'){if(roundActive){if(keys.down)player.attack('uppercut');else player.attack('punch');}}if(k==='k'){if(roundActive)player.attack('kick');}if(k==='u'){if(roundActive)player.ult();}if(k==='c'){if(roundActive)player.special();}if(k==='p'||k==='escape'){togglePause();}});
+document.addEventListener('keyup',function(e){var k=e.key.toLowerCase();if(k==='s'||k==='arrowdown')keys.down=false;if(k==='a'||k==='arrowleft')keys.left=false;if(k==='d'||k==='arrowright')keys.right=false;});
 function updateEnemyAI(e,dt){if(e.state==='dead'||e.state==='hit'||!roundActive)return;var dist=player.x-e.x;var absDist=Math.abs(dist);e.facing=dist>0?1:-1;var ai=e.aiLevel*(0.8+settings.difficulty*0.2);
 if(e.style==='zombie'){if(absDist>60){e.vx=e.speed*0.6*e.facing;if(e.state==='idle')e.state='run';}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.06*ai)e.attack('punch');}}
 else if(e.style==='ranged'){if(absDist>150){e.vx=e.speed*0.5*e.facing;if(e.state==='idle')e.state='run';}else if(absDist<100){e.vx=-e.speed*0.6*e.facing;if(e.state==='idle')e.state='run';}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.05*ai){for(var i=0;i<3;i++){particles.push({x:e.x+e.w/2,y:e.y-60,vx:e.facing*(200+Math.random()*100),vy:(Math.random()-0.5)*50,life:0.6,color:'#ff8c00',size:4,grav:100,glow:true});}var dmg=10;if(player.state==='block')dmg*=0.15;player.hp-=dmg;updateHP();if(player.hp<=0){player.hp=0;player.state='dead';player.vy=-350;player.onGround=false;screenShake=25;slowMo=0.2;slowMoTimer=1.5;playSound('ko');checkWin();}}}}
 else if(e.style==='teleport'){if(e.teleportCooldown<=0&&Math.random()<0.02*ai&&absDist<200){e.x=player.x+(Math.random()>0.5?120:-120);e.x=Math.max(0,Math.min(W-e.w,e.x));e.teleportCooldown=3;for(var i=0;i<15;i++){particles.push({x:e.x+e.w/2,y:e.y-50,vx:(Math.random()-0.5)*100,vy:(Math.random()-0.5)*100,life:0.5,color:'#00ced1',size:4,grav:0,glow:true});}}
 if(absDist>80){e.vx=e.speed*0.5*e.facing;if(e.state==='idle')e.state='run';}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.06*ai){if(Math.random()>0.4)e.attack('punch');else e.attack('kick');}}}
-else{if(absDist>100){e.vx=e.speed*0.7*e.facing;if(e.state==='idle'||e.state==='block')e.state='run';}
+else{if(absDist>100){e.vx=e.speed*0.7*e.facing;if(e.state==='idle')e.state='run';}
 else if(absDist<60){if(Math.random()<0.1*ai){e.vx=-e.speed*0.5*e.facing;e.state='run';}else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.08*ai){if(Math.random()>0.3)e.attack('punch');else e.attack('kick');}}}
-else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.06*ai){if(Math.random()>0.4)e.attack('punch');else e.attack('kick');}
-if(player.state==='punch'||player.state==='kick'||player.state==='uppercut'){if(Math.random()<0.4*ai)e.state='block';}else{if(e.state==='block'&&Math.random()<0.15)e.state='idle';}
-if(Math.random()<0.02*ai&&e.onGround)e.jump();}}
+else{e.vx=0;if(e.state==='run')e.state='idle';if(Math.random()<0.06*ai){if(Math.random()>0.4)e.attack('punch');else e.attack('kick');}}}
 if(e.isBoss&&e.phase===2&&Math.random()<0.03&&e.teleportCooldown<=0){e.x=player.x+(Math.random()>0.5?150:-150);e.x=Math.max(0,Math.min(W-e.w,e.x));e.teleportCooldown=4;}
+// AI использует рывок
+if(e.dashCooldown<=0&&Math.random()<0.02*ai&&absDist>150){var dashDir=dist>0?1:-1;e.dash(dashDir);}
+// AI использует спец и ульту
 if(e.charId!=='zombie'){
-if(enemyUltCharge>=100&&e.ultCooldown<=0&&Math.random()<0.01*ai){enemyUltCharge=0;e.ult();}
-if(enemySpecialCharge>=100&&e.specialCooldown<=0&&Math.random()<0.008*ai){enemySpecialCharge=0;e.special();}}}
+if(enemySpecialCharge>=3&&e.specialCooldown<=0&&Math.random()<0.03*ai){enemySpecialCharge=0;e.special();}
+if(enemyUltCharge>=3&&e.ultCooldown<=0&&Math.random()<0.02*ai){enemyUltCharge=0;e.ult();}}}
 function processAttack(att,def){if(def.state==='dead')return;
 if(att.state==='punch'||att.state==='kick'||att.state==='uppercut'){if(att.timer>0.1&&att.timer<0.3){var range=85;var dmg=7;if(att.state==='kick'){range=100;dmg=14;}else if(att.state==='uppercut'){range=70;dmg=12;}
 if(att.isPlayer&&att.charId==='blue'&&att.comboHits>=2){dmg*=3;att.comboHits=0;}
 if(att.isPlayer&&att.charId==='brown'){var berserkMult=att.getBerserkMultiplier();dmg*=berserkMult.dmg;if(att.rageMode)dmg*=3;}
-var hitSide=(att.facing===1&&def.x>att.x)||(att.facing===-1&&def.x<att.x);if(hitSide&&Math.abs(att.x-def.x)<range&&Math.abs((att.y-50)-(def.y-50))<80){if(!att.hasHitThisSwing){def.takeDamage(dmg*att.dmgMult,att,false);att.hasHitThisSwing=true;if(att.isPlayer){att.comboHits=(att.comboHits||0)+1;}if(att.isPlayer&&superCharge>=100&&!multiplayerMode){superCharge=0;updateSuperBar();slowMo=0.3;slowMoTimer=0.5;screenShake=30;}updateHP();checkWin();}}}else{att.hasHitThisSwing=false;}}
+var hitSide=(att.facing===1&&def.x>att.x)||(att.facing===-1&&def.x<att.x);if(hitSide&&Math.abs(att.x-def.x)<range&&Math.abs((att.y-50)-(def.y-50))<80){if(!att.hasHitThisSwing){def.takeDamage(dmg*att.dmgMult,att,false);att.hasHitThisSwing=true;if(att.isPlayer){att.comboHits=(att.comboHits||0)+1;}updateHP();checkWin();}}}else{att.hasHitThisSwing=false;}}
 else if(att.state==='ult'){if(att.timer>0.3&&att.timer<0.6){var ultRange=150;var ultDmg=50;var hitSide=(att.facing===1&&def.x>att.x)||(att.facing===-1&&def.x<att.x);if(hitSide&&Math.abs(att.x-def.x)<ultRange&&Math.abs((att.y-50)-(def.y-50))<100){if(!att.hasHitThisSwing){def.takeDamage(ultDmg*att.dmgMult,att,false);att.hasHitThisSwing=true;screenShake=40;slowMo=0.2;slowMoTimer=2;updateHP();checkWin();}}}else{att.hasHitThisSwing=false;}}
 else if(att.state==='special'){if(att.timer>0.2&&att.timer<0.5){var specRange=120;var specDmg=35;var ignoreBlock=(att.charId==='purple');var hitSide=(att.facing===1&&def.x>att.x)||(att.facing===-1&&def.x<att.x);if(hitSide&&Math.abs(att.x-def.x)<specRange&&Math.abs((att.y-50)-(def.y-50))<90){if(!att.hasHitThisSwing){def.takeDamage(specDmg*att.dmgMult,att,ignoreBlock);att.hasHitThisSwing=true;screenShake=25;slowMo=0.3;slowMoTimer=1;updateHP();checkWin();}}}else{att.hasHitThisSwing=false;}}}
 function checkCollisions(){if(!roundActive)return;
@@ -699,14 +760,23 @@ function updateHP(){var p1=document.getElementById('p1-hp');var p2=document.getE
 if(multiplayerMode&&player2){p2.style.width=(player2.hp/player2.maxHp*100)+'%';p2.classList.toggle('low',player2.hp/player2.maxHp<0.2);}
 else if(currentMode==='survival'){var target=null;var minD=999999;survivalEnemies.forEach(function(z){var d=Math.abs(z.x-player.x);if(z.state!=='dead'&&d<minD){minD=d;target=z;}});if(target){p2.style.width=(target.hp/target.maxHp*100)+'%';p2.classList.toggle('low',target.hp/target.maxHp<0.2);}else{p2.style.width='0%';}}
 else{p2.style.width=(enemy.hp/enemy.maxHp*100)+'%';p2.classList.toggle('low',enemy.hp/enemy.maxHp<0.2);}}
+function updateChargeCircles(){
+  for(var i=1;i<=3;i++){
+    var sc=document.getElementById('spec-'+i);
+    var uc=document.getElementById('ult-'+i);
+    if(sc)sc.className='charge-circle'+(i<=superCharge?' filled-super':'');
+    if(uc)uc.className='charge-circle'+(i<=ultCharge?' filled-ult':'');
+  }
+  var specBtn=document.getElementById('btn-special');
+  var ultBtn=document.getElementById('btn-ult');
+  if(specBtn){if(superCharge>=3)specBtn.classList.add('ready');else specBtn.classList.remove('ready');}
+  if(ultBtn){if(ultCharge>=3)ultBtn.classList.add('ready');else ultBtn.classList.remove('ready');}
+}
 function updateComboDisplay(){var el=document.getElementById('combo-display');var cnt=document.getElementById('combo-count');if(comboCount>=2){el.style.display='block';cnt.innerText=comboCount;}else{el.style.display='none';}}
-function updateSuperBar(){document.getElementById('super-bar').style.width=superCharge+'%';}
-function updateUltBar(){document.getElementById('ult-bar').style.width=ultCharge+'%';var ultBtn=document.getElementById('btn-ult');if(ultCharge>=100){ultBtn.classList.add('ready');}else{ultBtn.classList.remove('ready');}}
-function updateSpecialBar(){document.getElementById('special-bar').style.width=specialCharge+'%';var specBtn=document.getElementById('btn-special');if(specialCharge>=100){specBtn.classList.add('ready');}else{specBtn.classList.remove('ready');}}
-function updateTimer(){document.getElementById('timer').innerText=roundTimer===999?'INF':Math.ceil(roundTimer);}
+function updateTimer(){document.getElementById('timer').innerText=roundTimer===999?'∞':Math.ceil(roundTimer);}
 function checkWin(){
 if(currentMode==='survival'){
-if(player.hp<=0){roundActive=false;stats.total++;stats.losses++;if(survivalWave>stats.survivalRecord)stats.survivalRecord=survivalWave;var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');txt.innerText='PORAZHENIE';txt.style.color='#ff3333';sub.innerText='Volna: '+survivalWave+' | Rekord: '+stats.survivalRecord;msg.onclick=function(){msg.onclick=null;toMenu();};saveProgress();checkAchievements();return;}
+if(player.hp<=0){roundActive=false;stats.total++;stats.losses++;if(survivalWave>stats.survivalRecord)stats.survivalRecord=survivalWave;var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');txt.innerText='💀 ПОРАЖЕНИЕ';txt.style.color='#ff3333';sub.innerText='Волна: '+survivalWave+' | Рекорд: '+stats.survivalRecord;msg.onclick=function(){msg.onclick=null;toMenu();};saveProgress();checkAchievements();return;}
 var alive=survivalEnemies.filter(function(z){return z.state!=='dead';});
 if(alive.length===0&&roundActive){stats.wins++;stats.coins+=10+survivalWave*2;if(survivalWave>stats.survivalRecord)stats.survivalRecord=survivalWave;saveProgress();checkAchievements();if(survivalWave%5===0){showBoostChoice();}else{setTimeout(function(){startLevel();},1000);}}
 return;}
@@ -715,22 +785,22 @@ if(player.hp<=0||player2.hp<=0||roundTimer<=0){roundActive=false;stats.online++;
 var winner=player.hp>player2.hp?1:(player2.hp>player.hp?2:0);
 var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');
 msg.style.display='block';msg.classList.add('show');
-if(winner===1){txt.innerText='IGROK 1 POBEDIL!';txt.style.color='#3498db';stats.wins++;stats.onlineWins=(stats.onlineWins||0)+1;}
-else if(winner===2){txt.innerText='IGROK 2 POBEDIL!';txt.style.color='#e74c3c';}
-else{txt.innerText='NICHYA!';txt.style.color='#ffcc00';}
-sub.innerText='Najmi OK';
+if(winner===1){txt.innerText='🏆 ИГРОК 1 ПОБЕДИЛ!';txt.style.color='#3498db';stats.wins++;stats.onlineWins=(stats.onlineWins||0)+1;}
+else if(winner===2){txt.innerText='🏆 ИГРОК 2 ПОБЕДИЛ!';txt.style.color='#e74c3c';}
+else{txt.innerText='🤝 НИЧЬЯ!';txt.style.color='#ffcc00';}
+sub.innerText='Нажми OK';
 msg.onclick=function(){msg.onclick=null;toMenu();};
 saveProgress();checkAchievements();}
 return;}
 if(player.hp<=0||enemy.hp<=0||(roundTimer<=0&&currentMode!=='boss'&&currentMode!=='training')){roundActive=false;stats.total++;
 var shieldActive=(stats.ownedBoosters||{}).shield>0;
-if(player.hp<=0&&shieldActive){stats.ownedBoosters.shield--;player.hp=player.maxHp*0.3;player.state='idle';roundActive=true;showModal('SCHIT!','Schit aktivirovan! HP vosstanovleno!');saveProgress();return;}
-setTimeout(function(){var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');if(player.hp<=0){txt.innerText='PORAZHENIE';txt.style.color='#ff3333';sub.innerText='Najmi OK';stats.losses++;msg.onclick=function(){msg.onclick=null;toMenu();};}else{handleVictory('POBEDA!');}saveProgress();checkAchievements();},1500);}}
+if(player.hp<=0&&shieldActive){stats.ownedBoosters.shield--;player.hp=player.maxHp*0.3;player.state='idle';roundActive=true;showModal('🛡️ ЩИТ!','Щит активирован! HP восстановлено!');saveProgress();return;}
+setTimeout(function(){var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');if(player.hp<=0){txt.innerText='💀 ПОРАЖЕНИЕ';txt.style.color='#ff3333';sub.innerText='Нажми OK';stats.losses++;msg.onclick=function(){msg.onclick=null;toMenu();};}else{handleVictory('🏆 ПОБЕДА!');}saveProgress();checkAchievements();},1500);}}
 function handleVictory(text){stats.wins++;var coinsEarned=30+currentLevel*10;if((stats.ownedBoosters||{}).double_coins>0){coinsEarned*=2;stats.ownedBoosters.double_coins--;}stats.coins+=coinsEarned;
 if(selectedChar==='brown')stats.berserkWins=(stats.berserkWins||0)+1;
-if(currentMode==='tower'){if(currentLevel+1>=LEVELS.length){stats.levelsCleared=Math.max(stats.levelsCleared,6);var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');txt.innerText='BASHNYA PROYDENA!';txt.style.color='#ffcc00';sub.innerText='Najmi OK';msg.onclick=function(){msg.onclick=null;toMenu();};}else{var msg2=document.getElementById('message');var txt2=document.getElementById('msg-text');var sub2=document.getElementById('msg-sub');msg2.style.display='block';msg2.classList.add('show');txt2.innerText=text;txt2.style.color='#4cd137';sub2.innerText='Sleduyushiy...';setTimeout(function(){currentLevel++;msg2.style.display='none';msg2.classList.remove('show');startLevel();},2000);}}
-else if(currentMode==='boss'){currentLevel++;var msg2=document.getElementById('message');var txt2=document.getElementById('msg-text');var sub2=document.getElementById('msg-sub');msg2.style.display='block';msg2.classList.add('show');txt2.innerText=text;txt2.style.color='#4cd137';sub2.innerText='Sleduyushiy boss...';setTimeout(function(){msg2.style.display='none';msg2.classList.remove('show');startLevel();},2000);}
-else{var msg3=document.getElementById('message');var txt3=document.getElementById('msg-text');var sub3=document.getElementById('msg-sub');msg3.style.display='block';msg3.classList.add('show');txt3.innerText=text;txt3.style.color='#4cd137';sub3.innerText='Najmi OK';msg3.onclick=function(){msg3.onclick=null;toMenu();};}}
+if(currentMode==='tower'){if(currentLevel+1>=LEVELS.length){stats.levelsCleared=Math.max(stats.levelsCleared,6);var msg=document.getElementById('message');var txt=document.getElementById('msg-text');var sub=document.getElementById('msg-sub');msg.style.display='block';msg.classList.add('show');txt.innerText='🏆 БАШНЯ ПРОЙДЕНА!';txt.style.color='#ffcc00';sub.innerText='Нажми OK';msg.onclick=function(){msg.onclick=null;toMenu();};}else{var msg2=document.getElementById('message');var txt2=document.getElementById('msg-text');var sub2=document.getElementById('msg-sub');msg2.style.display='block';msg2.classList.add('show');txt2.innerText=text;txt2.style.color='#4cd137';sub2.innerText='Следующий...';setTimeout(function(){currentLevel++;msg2.style.display='none';msg2.classList.remove('show');startLevel();},2000);}}
+else if(currentMode==='boss'){currentLevel++;var msg2=document.getElementById('message');var txt2=document.getElementById('msg-text');var sub2=document.getElementById('msg-sub');msg2.style.display='block';msg2.classList.add('show');txt2.innerText=text;txt2.style.color='#4cd137';sub2.innerText='Следующий босс...';setTimeout(function(){msg2.style.display='none';msg2.classList.remove('show');startLevel();},2000);}
+else{var msg3=document.getElementById('message');var txt3=document.getElementById('msg-text');var sub3=document.getElementById('msg-sub');msg3.style.display='block';msg3.classList.add('show');txt3.innerText=text;txt3.style.color='#4cd137';sub3.innerText='Нажми OK';msg3.onclick=function(){msg3.onclick=null;toMenu();};}}
 function toMenu(){isPlaying=false;isPaused=false;saveProgress();document.getElementById('game-container').classList.remove('active');document.getElementById('pause-overlay').classList.remove('active');document.getElementById('boost-select-overlay').classList.remove('active');document.getElementById('wave-display').style.display='none';if(multiplayerMode){if(conn){conn.close();conn=null;}if(peer){peer.destroy();peer=null;}isHost=false;isClient=false;selectedChar=null;selectedChar2=null;selectedLoc=null;}showScreen('main-menu');}
 function drawBackground(){var loc=LOCATIONS.filter(function(l){return l.id===selectedLoc;})[0]||LOCATIONS[0];
 var skyGrad=ctx.createLinearGradient(0,0,0,GROUND_Y);skyGrad.addColorStop(0,loc.bg[0]);skyGrad.addColorStop(0.5,loc.bg[1]);skyGrad.addColorStop(1,loc.bg[2]);ctx.fillStyle=skyGrad;ctx.fillRect(0,0,W,GROUND_Y);
@@ -750,9 +820,8 @@ var rawDt=(timestamp-lastTime)/1000;lastTime=timestamp;if(slowMoTimer>0){slowMoT
 if(roundActive&&currentMode!=='survival'&&currentMode!=='boss'&&currentMode!=='training'&&!multiplayerMode){roundTimerAccum+=rawDt;if(roundTimerAccum>=1){roundTimerAccum-=1;roundTimer--;updateTimer();if(roundTimer<=0)checkWin();}}
 if(comboTimer>0){comboTimer-=rawDt;if(comboTimer<=0){comboCount=0;updateComboDisplay();}}
 if(player.state!=='hit'&&player.state!=='dead'&&player.state!=='punch'&&player.state!=='kick'&&player.state!=='uppercut'&&player.state!=='dash'&&player.state!=='ult'&&player.state!=='special'&&roundActive){if(keys.left){player.vx=-player.speed;if(player.state!=='block')player.state='run';}else if(keys.right){player.vx=player.speed;if(player.state!=='block')player.state='run';}else{player.vx=0;if(player.state==='run')player.state=player.onGround?'idle':'jump';}if(player.state!=='block')player.facing=(player.x<nearestEnemyX())?1:-1;}
-if(multiplayerMode&&player2&&player2.state!=='hit'&&player2.state!=='dead'&&player2.state!=='punch'&&player2.state!=='kick'&&player2.state!=='uppercut'&&player2.state!=='dash'&&player2.state!=='ult'&&player2.state!=='special'&&roundActive){if(keys2.left){player2.vx=-player2.speed;if(player2.state!=='block')player2.state='run';}else if(keys2.right){player2.vx=player2.speed;if(player2.state!=='block')player2.state='run';}else{player2.vx=0;if(player2.state==='run')player2.state=player2.onGround?'idle':'jump';}if(player2.state!=='block')player2.facing=(player2.x<player.x)?1:-1;}
 if(currentMode==='survival'){survivalEnemies.forEach(function(z){updateEnemyAI(z,dt);z.update(dt);});player.update(dt);}
-else if(multiplayerMode){player.update(dt);player2.update(dt);if(isHost){send({type:'game_state',state:{x:player.x,y:player.y,hp:player.hp,state:player.state,facing:player.facing}});}}
+else if(multiplayerMode){player.update(dt);if(player2)player2.update(dt);if(isHost){send({type:'game_state',state:{x:player.x,y:player.y,hp:player.hp,state:player.state,facing:player.facing}});}}
 else{updateEnemyAI(enemy,dt);enemy.update(dt);player.update(dt);}
 updateParticles(dt);checkCollisions();ctx.save();if(screenShake>0){var sx=(Math.random()-0.5)*screenShake;var sy=(Math.random()-0.5)*screenShake;ctx.translate(sx,sy);screenShake*=0.85;if(screenShake<0.5)screenShake=0;}
 if(slowMo<1){ctx.globalAlpha=0.3;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
@@ -763,19 +832,19 @@ else{if(player.y<enemy.y){player.draw(ctx);enemy.draw(ctx);}else{enemy.draw(ctx)
 ctx.restore();requestAnimationFrame(gameLoop);}
 function nearestEnemyX(){if(currentMode==='survival'){var best=999999,bx=player.x;survivalEnemies.forEach(function(z){if(z.state!=='dead'){var d=Math.abs(z.x-player.x);if(d<best){best=d;bx=z.x;}}});return bx;}if(multiplayerMode&&player2)return player2.x;return enemy.x;}
 
-// ===== PORTRAIT DETECTION =====
 function checkOrientation(){
   var overlay = document.getElementById('portrait-overlay');
-  if(window.innerHeight > window.innerWidth){
-    overlay.classList.add('active');
-  } else {
-    overlay.classList.remove('active');
-  }
+  if(window.innerHeight > window.innerWidth){overlay.classList.add('active');}
+  else {overlay.classList.remove('active');}
 }
 checkOrientation();
 window.addEventListener('resize',function(){resize();checkOrientation();});
 window.addEventListener('orientationchange',function(){setTimeout(function(){resize();checkOrientation();},200);});
 document.getElementById('tut-prev').disabled=true;
+
+// Восстановить позиции кнопок после загрузки
+setTimeout(function(){restoreButtonPositions();},100);
+
 if('serviceWorker' in navigator){
   var swReg=null;
   navigator.serviceWorker.register('service-worker.js').then(function(reg){
@@ -784,15 +853,11 @@ if('serviceWorker' in navigator){
       var newWorker = reg.installing;
       newWorker.addEventListener('statechange', function(){
         if(newWorker.state === 'installed' && navigator.serviceWorker.controller){
-          if(confirm('Dostupno novoe obnovlenie! Obnovit seychas?')){
-            window.location.reload();
-          }
+          if(confirm('Доступно обновление! Обновить сейчас?')){window.location.reload();}
         }
       });
     });
-    setInterval(function(){
-      if(swReg){swReg.update().catch(function(){});}
-    }, 30000);
+    setInterval(function(){if(swReg){swReg.update().catch(function(){});}}, 30000);
   }).catch(function(){});
   window.addEventListener('load', function(){
     navigator.serviceWorker.getRegistrations().then(function(registrations){
