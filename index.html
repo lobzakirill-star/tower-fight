@@ -299,7 +299,24 @@ function processAttack(att,def){if(def.state==='dead')return;if(att.state==='pun
 function checkCollisions(){if(!roundActive)return;if(currentMode==='survival')survivalEnemies.forEach(function(z){if(z.state!=='dead'){processAttack(player,z);processAttack(z,player);}});else if(multiplayerMode){processAttack(localPlayer,remotePlayer);}else{processAttack(player,enemy);processAttack(enemy,player);}}
 function updateParticles(dt){for(var i=particles.length-1;i>=0;i--){var p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.grav||200)*dt;p.life-=dt;if(p.life<=0)particles.splice(i,1);}for(var i=floatingTexts.length-1;i>=0;i--){var ft=floatingTexts[i];ft.y+=ft.vy*dt;ft.life-=dt;if(ft.life<=0)floatingTexts.splice(i,1);}}
 function drawParticles(){particles.forEach(function(p){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;if(p.glow){ctx.shadowBlur=15;ctx.shadowColor=p.color;}ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;});ctx.globalAlpha=1.0;floatingTexts.forEach(function(ft){ctx.globalAlpha=Math.max(0,ft.life);ctx.fillStyle=ft.color;ctx.font='bold '+ft.size+'px Arial';ctx.textAlign='center';ctx.shadowBlur=10;ctx.shadowColor=ft.color;ctx.fillText(ft.text,ft.x,ft.y);ctx.shadowBlur=0;});ctx.globalAlpha=1.0;}
-function updateHP(){var p1=document.getElementById('p1-hp');var p2=document.getElementById('p2-hp');p1.style.width=(player.hp/player.maxHp*100)+'%';p1.classList.toggle('low',player.hp/player.maxHp<0.2);if(multiplayerMode&&player2){p2.style.width=(player2.hp/player2.maxHp*100)+'%';p2.classList.toggle('low',player2.hp/player2.maxHp<0.2);}else if(currentMode==='survival'){var target=null;var minD=999999;survivalEnemies.forEach(function(z){var d=Math.abs(z.x-player.x);if(z.state!=='dead'&&d<minD){minD=d;target=z;}});if(target){p2.style.width=(target.hp/target.maxHp*100)+'%';p2.classList.toggle('low',target.hp/target.maxHp<0.2);}else p2.style.width='0%';}else if(enemy){p2.style.width=(enemy.hp/enemy.maxHp*100)+'%';p2.classList.toggle('low',enemy.hp/enemy.maxHp<0.2);}}
+function updateHP(){
+  var p1=document.getElementById('p1-hp');
+  var p2=document.getElementById('p2-hp');
+  if(multiplayerMode){
+    p1.style.width=(localPlayer.hp/localPlayer.maxHp*100)+'%';
+    p1.classList.toggle('low',localPlayer.hp/localPlayer.maxHp<0.2);
+    p2.style.width=(remotePlayer.hp/remotePlayer.maxHp*100)+'%';
+    p2.classList.toggle('low',remotePlayer.hp/remotePlayer.maxHp<0.2);
+  }else if(currentMode==='survival'){
+    var target=null;var minD=999999;
+    survivalEnemies.forEach(function(z){var d=Math.abs(z.x-player.x);if(z.state!=='dead'&&d<minD){minD=d;target=z;}});
+    if(target){p1.style.width=(player.hp/player.maxHp*100)+'%';p1.classList.toggle('low',player.hp/player.maxHp<0.2);p2.style.width=(target.hp/target.maxHp*100)+'%';p2.classList.toggle('low',target.hp/target.maxHp<0.2);}
+    else{p1.style.width=(player.hp/player.maxHp*100)+'%';p2.style.width='0%';}
+  }else if(enemy){
+    p1.style.width=(player.hp/player.maxHp*100)+'%';p1.classList.toggle('low',player.hp/player.maxHp<0.2);
+    p2.style.width=(enemy.hp/enemy.maxHp*100)+'%';p2.classList.toggle('low',enemy.hp/enemy.maxHp<0.2);
+  }
+}
 function updateChargeIndicators(){var circ=2*Math.PI*36;var specPct=superCharge/MAX_CHARGE;var ultPct=ultCharge/MAX_CHARGE;document.getElementById('spec-progress').setAttribute('stroke-dashoffset',circ*(1-specPct));document.getElementById('ult-progress').setAttribute('stroke-dashoffset',circ*(1-ultPct));var specInd=document.getElementById('spec-indicator');var ultInd=document.getElementById('ult-indicator');if(specPct>=1)specInd.classList.add('ready');else specInd.classList.remove('ready');if(ultPct>=1)ultInd.classList.add('ready');else ultInd.classList.remove('ready');}
 function updateComboDisplay(){var el=document.getElementById('combo-display');var cnt=document.getElementById('combo-count');if(comboCount>=2){el.style.display='block';cnt.innerText=comboCount;}else el.style.display='none';}
 function updateTimer(){document.getElementById('timer').innerText=roundTimer===999?'∞':Math.ceil(roundTimer);}
