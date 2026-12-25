@@ -712,6 +712,17 @@ document.getElementById('btn-ult').addEventListener('pointerdown',function(e){
 });
 
 function restoreButtonPositions(){
+  if(!buttonPositions)return;
+  var btns={left:document.getElementById('btn-left'),right:document.getElementById('btn-right'),punch:document.getElementById('btn-punch'),kick:document.getElementById('btn-kick'),special:document.getElementById('btn-special'),ult:document.getElementById('btn-ult')};
+  for(var id in buttonPositions){
+    if(btns[id]&&buttonPositions[id].b!==undefined){
+      btns[id].style.left=buttonPositions[id].l+'px';
+      btns[id].style.bottom=buttonPositions[id].b+'px';
+      btns[id].style.top='auto';
+      btns[id].style.right='auto';
+    }
+  }
+}
   var btns={left:document.getElementById('btn-left'),right:document.getElementById('btn-right'),punch:document.getElementById('btn-punch'),kick:document.getElementById('btn-kick'),special:document.getElementById('btn-special'),ult:document.getElementById('btn-ult')};
   for(var id in buttonPositions){
     if(btns[id]&&buttonPositions[id].x!==undefined){
