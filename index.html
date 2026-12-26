@@ -141,6 +141,12 @@ input[type="range"]{width:100px;height:6px;background:#333;border-radius:3px}
 .anim-glow{animation:pixelGlow 2s ease-in-out infinite}
 .anim-shake{animation:pixelShake 0.5s ease-in-out infinite}
 @media (orientation:portrait){#portrait-overlay.active{display:flex}}@media (orientation:landscape){#portrait-overlay.active{display:none}}@media (max-width:600px){.char-card,.shop-card{width:140px;padding:10px}.loc-card{width:160px;padding:10px}.game-btn{width:58px;height:58px;font-size:24px}.charge-indicator{width:70px;height:70px}}
+  .char-card.rarity-common{border-color:#888}
+.char-card.rarity-rare{border-color:#3498db;box-shadow:0 0 12px rgba(52,152,219,0.5)}
+.char-card.rarity-epic{border-color:#9b59b6;box-shadow:0 0 18px rgba(155,89,182,0.6);animation:epicPulse 2s infinite}
+.char-card.rarity-legendary{border-color:#ffcc00;box-shadow:0 0 22px rgba(255,204,0,0.8);animation:legendaryGlow 1.5s infinite}
+.char-card.rarity-mythic{border-color:#ff0066;box-shadow:0 0 28px rgba(255,0,102,0.9);animation:mythicGlow 1s infinite}
+.loc-card .badge{position:absolute;top:6px;right:6px;padding:2px 7px;border-radius:10px;font-size:9px;font-weight:bold;color:#fff;z-index:5;letter-spacing:1px;text-shadow:1px 1px 0 rgba(0,0,0,0.5)}
 </style>
 </head>
 <body>
