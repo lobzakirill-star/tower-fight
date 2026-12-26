@@ -1,4 +1,4 @@
-var CACHE_NAME = 'tower-fight-v32';
+var CACHE_NAME = 'tower-fight-v33';
 
 self.addEventListener('install', function(event) {
   self.skipWaiting();
